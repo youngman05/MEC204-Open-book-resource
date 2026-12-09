@@ -20,9 +20,10 @@ build/
 *.nav
 *.snm
 
-# Only the reviewed release PDF is tracked; ignore source and intermediate PDFs.
+# Track the paired review and final slide booklet; ignore other PDFs.
 *.pdf
 !MEC204-Exam-Review.pdf
+!MEC204-Lecture-Slides.pdf
 
 # Local inputs, extraction output, and print experiments
 .venv/

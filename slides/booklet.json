@@ -1,0 +1,135 @@
+{
+  "output_filename": "MEC204-Lecture-Slides.pdf",
+  "pdf_pages": 247,
+  "source_slide_pages": 918,
+  "original_sha256": "d29325dd678172bea2c9e4e874a32143e361919fd5cff519b26f398acbfc1ba2",
+  "layout": {
+    "outer_margin": 8.0,
+    "inner_margin": 46.0,
+    "top_margin": 8.0,
+    "bottom_margin": 34.0,
+    "gutter": 8.0,
+    "title_pages": true,
+    "toc": true
+  },
+  "page_numbers": {
+    "start": 1,
+    "font_size": 10.0,
+    "bottom_margin": 10.0,
+    "color": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "inputs": [
+    {
+      "topic": "Topic 1",
+      "source_filename": "Topic 1-Force Analysis-Update2026.pdf",
+      "source_pages": 91,
+      "source_sha256": "b144343980d93e6ac1e0ee969d8a7576f8e49ecaa26aa930f0b41cd97ec681d7",
+      "title_page": 2,
+      "first_slide_page": 3,
+      "last_slide_page": 25
+    },
+    {
+      "topic": "Topic 2",
+      "source_filename": "Topic 2-Stress Analysis-update.pdf",
+      "source_pages": 90,
+      "source_sha256": "72bca751b6bc5a2a5bbd06f41d7ee988abad4412002fe568a866a893fad23269",
+      "title_page": 26,
+      "first_slide_page": 27,
+      "last_slide_page": 49
+    },
+    {
+      "topic": "Topic 3",
+      "source_filename": "Topic 3-Mechanical properties of material-update26.pdf",
+      "source_pages": 57,
+      "source_sha256": "20626acc9f7fe26c2583323c8c65fa640a0c81f9efdc78a53e72b211a1a72300",
+      "title_page": 50,
+      "first_slide_page": 51,
+      "last_slide_page": 65
+    },
+    {
+      "topic": "Topic 4",
+      "source_filename": "Topic 4-Mechanical Failures and failure criteria-update26.pdf",
+      "source_pages": 78,
+      "source_sha256": "52fd27d8d854a107218d3f844d4be2ecc0836a68546e0688b013e5219bc87f88",
+      "title_page": 66,
+      "first_slide_page": 67,
+      "last_slide_page": 86
+    },
+    {
+      "topic": "Topic 5",
+      "source_filename": "Topic 5-Fatigue Analysis-update26.pdf",
+      "source_pages": 131,
+      "source_sha256": "04032ee5d0934c9eb9b1a22d65aab03dcb9b99e6dc5c1596fb80761ab0d566db",
+      "title_page": 87,
+      "first_slide_page": 88,
+      "last_slide_page": 120
+    },
+    {
+      "topic": "Topic 6",
+      "source_filename": "Topic 6-Shafts update26.pdf",
+      "source_pages": 87,
+      "source_sha256": "a566c6206dc8cbc7a29dfed055f03275ae66c234f46e64099c7b47828d0a0db6",
+      "title_page": 121,
+      "first_slide_page": 122,
+      "last_slide_page": 143
+    },
+    {
+      "topic": "Topic 7 Bearing 1",
+      "source_filename": "Topic 7-Bearing1-update2026 (2).pdf",
+      "source_pages": 86,
+      "source_sha256": "63e4f841d5b5ec64b85ae4cc9a67ef1f517ed899cb76596b30eb7b2a50e560d1",
+      "title_page": 144,
+      "first_slide_page": 145,
+      "last_slide_page": 166
+    },
+    {
+      "topic": "Topic 7 Bearing 2",
+      "source_filename": "Topic 7-Bearing2-lubrication-update26.pdf",
+      "source_pages": 29,
+      "source_sha256": "747c6c39eaa76d606b22049d775f237c2db844ae6f812be14e9006409259c8cb",
+      "title_page": 167,
+      "first_slide_page": 168,
+      "last_slide_page": 175
+    },
+    {
+      "topic": "Topic 8",
+      "source_filename": "Topic 8-Gear-update26.pdf",
+      "source_pages": 88,
+      "source_sha256": "3569e4e47bfe3da936907f111e0886b24d8d07952cba620a73a2b35af18dae99",
+      "title_page": 176,
+      "first_slide_page": 177,
+      "last_slide_page": 198
+    },
+    {
+      "topic": "Topic 9",
+      "source_filename": "Topic 9-Belts-update26.pdf",
+      "source_pages": 51,
+      "source_sha256": "9f92190d16584c4b24c083bf5dd4f955c82361cd3cc2c99fa57f53648092332b",
+      "title_page": 199,
+      "first_slide_page": 200,
+      "last_slide_page": 212
+    },
+    {
+      "topic": "Topic 10",
+      "source_filename": "Topic 10-Springs-update26.pdf",
+      "source_pages": 50,
+      "source_sha256": "94d8bdcb53659542b4ed2884913e8dc5c13a0ff02b5d587e8f78251f934e0840",
+      "title_page": 213,
+      "first_slide_page": 214,
+      "last_slide_page": 226
+    },
+    {
+      "topic": "Topic 11",
+      "source_filename": "Topic 11-Screws-update26.pdf",
+      "source_pages": 80,
+      "source_sha256": "1b9e6bd312b21d9ad50679a583f961f6049959573296d5186e4370595e6d8153",
+      "title_page": 227,
+      "first_slide_page": 228,
+      "last_slide_page": 247
+    }
+  ]
+}
