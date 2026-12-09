@@ -1,0 +1,173 @@
+\chapter{考试索引与使用方法}
+
+\section{这份资料怎么用}
+
+本 PDF 不是逐页 PPT 复印版，而是按考试检索方式整理的开卷资料。每一章优先保留：
+
+\begin{itemize}
+  \item 看到题目时用于识别题型的关键词；
+  \item 可直接代入的核心公式；
+  \item 概念题的中文解释和英文答案句，方便考试时直接改写；
+  \item 解题步骤和容易漏掉的判断；
+  \item 必要的 PPT 原图页，便于回看图示；
+  \item 来源 Topic 和页码，避免公式来源不清。
+\end{itemize}
+
+\section{计算大题轮换规律}
+
+\sourcepage{Final Review page 5；Past papers 2022--23 Q2--Q5, 2023--24 Q2--Q6, 2024--25 Q2--Q6}
+
+Final Review 第 5 页右侧把 calculation 大题范围收得很明确：shaft fatigue analysis、force analysis of gears、bearing selection（ball bearing / tapered roller bearing）、spring design、fasteners design。也就是说，计算题不是无限题库，而是在几个固定模块之间轮换组合。
+
+\noindent\examtag{先校正一个判断}
+2024--25 并不是完全没有 shaft fatigue 和 bearing selection。OCR 版 2024--25 显示：Q3 是简化的 fully reversed bending / Goodman 轴疲劳判断题；Q6 是 constrained housing 下的 direct-mounted tapered roller bearing 选型题。更准确的规律是：\textbf{每年会覆盖 3--5 个计算模块，但同一模块的深度会轮换}，例如有时是完整轴径设计，有时是简化疲劳安全判断；有时是球轴承，有时是圆锥滚子轴承。
+
+\begingroup
+\footnotesize
+\setlength{\LTpre}{0.2em}
+\setlength{\LTpost}{0.2em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+年份 & 计算大题实际覆盖 & 当年较弱/未作为主计算大题的模块 \\
+\midrule
+\endfirsthead
+\toprule
+年份 & 计算大题实际覆盖 & 当年较弱/未作为主计算大题的模块 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+2022--23
+& Q2 旋转轴静强度 + ASME 疲劳轴径；Q3 齿轮受力；Q4 深沟球轴承可靠性选型；Q5 压力容器螺栓连接。
+& 弹簧未作为主计算大题；圆锥滚子轴承未出现。\\
+2023--24
+& Q2 实心轴扭转直径；Q3 小弹簧计算；Q4 轴疲劳/Modified Goodman + yielding；Q5 完整弹簧设计；Q6 圆锥滚子轴承选型。
+& 齿轮受力和螺栓连接未作为主计算大题。\\
+2024--25
+& Q2 齿轮几何 + FBD；Q3 简化轴疲劳/Goodman 无限寿命判断；Q4 弹簧计算；Q5 压力容器螺栓连接；Q6 圆锥滚子轴承选型。
+& 球轴承选型未出现；完整复杂轴径设计深度低于 2022--23 / 2023--24。\\
+\end{longtable}
+\endgroup
+
+\noindent\examtag{考场预警}
+不要因为某一年没有完整考某个模块就跳过它。更合理的复习策略是：把 Final Review 第 5 页右侧列出的所有计算模块都视为候选大题；其中 \textbf{shaft fatigue analysis} 和 \textbf{bearing selection} 最容易变成 15--20 分压轴题，因为它们能同时考受力分析、寿命/可靠性、查表和安全系数。
+
+\begin{itemize}
+  \item \textbf{轴疲劳优先准备：} 会从 Topic 5/6 串起 $S'_e$、Marin 修正、$K_t/K_{ts}\rightarrow K_f/K_{fs}$、$\sigma_a/\sigma_m$、von Mises 合成、Goodman/ASME 和 yielding check。
+  \item \textbf{轴承优先准备：} 球轴承重点是 $F_e$、$C_{10}$、可靠性和 Table 11--1/11--2；圆锥滚子轴承重点是 $F_i$、净轴向载荷判断、$C_{10,A/B}$、Weibull 参数和 Table Q6--2。
+  \item \textbf{齿轮、弹簧、螺栓不能放弃：} 这三类在 2024--25 同时出现，说明老师会用它们填满计算题拼盘；它们通常步骤短，但容易因为单位、查表或漏项丢分。
+\end{itemize}
+
+\section{计算题快速定位表}
+
+\noindent\examtag{大题先看这里}
+看到下面这些 calculation / design 题型时，先按本表翻到对应 Topic，再在该 Topic 内找公式框和截图。若题目同时涉及多个部件，先做受力分析，再进入对应零件设计公式。
+
+\begingroup
+\footnotesize
+\setlength{\LTpre}{0.3em}
+\setlength{\LTpost}{0.3em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+计算题类型 & 优先翻到 & 在该章节找什么 \\
+\midrule
+\endfirsthead
+\toprule
+计算题类型 & 优先翻到 & 在该章节找什么 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Shaft fatigue analysis 轴疲劳分析
+& Topic 5 疲劳分析；Topic 6 轴设计
+& 先看 Topic 5：$S'_e$、Marin 修正 $S_e$、$K_t/K_{ts}\rightarrow K_f/K_{fs}$、$\sigma_a,\sigma_m,\tau_a,\tau_m$、von Mises 合成、Goodman/Soderberg/Gerber/ASME、first-cycle yielding。再看 Topic 6：rotating shaft、fully reversed bending、steady torque、static yield analysis 的 $\sigma'_{\max}$、DE-Goodman、轴直径设计。\\
+Force analysis of gears 齿轮受力分析
+& Topic 8 齿轮；必要时 Topic 1/6
+& Topic 8 找 train value、gear ratio、pitch diameter、module、center distance、pitch-line velocity、$W_t=H/V$、$W_r=W_t\tan\phi$、gear FBD。若齿轮力要传到轴承或轴上，回 Topic 1 画 FBD / 支反力，或进 Topic 6 做轴弯矩和疲劳。\\
+Bearing selection: ball bearing 球轴承选型
+& Topic 7 轴承
+& 找 $L_{10}$、$C_{10}$、rating life、reliability factor、equivalent radial load。球轴承寿命指数用 $a=3$；若题目给可靠性，不要忘记可靠性修正。\\
+Bearing selection: tapered roller bearing 圆锥滚子轴承选型
+& Topic 7 轴承
+& 找 tapered roller bearing 的等效径向载荷、$X/Y/e$ 表、轴向力方向、direct-mounted / opposed bearing 受力分配。滚子轴承寿命指数通常用 $a=10/3$。\\
+Spring design 弹簧设计
+& Topic 10 弹簧
+& 找 spring index $C=D/d$、Wahl / Bergsträsser factor、最大剪应力 $\tau_{\max}$、spring rate $k=Gd^4/(8D^3N_a)$、deflection、solid height、solid force、buckling 和安全系数。\\
+Fasteners design 螺栓/紧固件设计
+& Topic 11 螺钉与紧固件
+& 找 tensile stress area $A_t$、proof load、preload $F_i$、bolt/member stiffness、joint constant $C$、外载下螺栓载荷 $F_b$、构件载荷 $F_m$、joint separation、tightening torque $T=KF_id$、pressure vessel bolt number。\\
+\end{longtable}
+\endgroup
+
+\section{前三年试卷高频考点}
+
+\begingroup
+\footnotesize
+\setlength{\LTpre}{0.2em}
+\setlength{\LTpost}{0.2em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\toprule
+考点 & 往年出现情况 & 对应章节 \\
+\midrule
+\endfirsthead
+\toprule
+考点 & 往年出现情况 & 对应章节 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+韧性/脆性材料、应力--应变图、杨氏模量、屈服强度、极限强度
+& 2022--23 Q1、2023--24 Q1、2024--25 Q1 均直接考察
+& Topic 3 / Topic 4 \\
+梁、轴、支反力、剪力、弯矩
+& 往年轴设计题和梁/轴受力分析的基础步骤
+& Topic 1--2 \\
+扭转剪应力、内部扭矩图、扭转角、圆轴直径
+& 2023--24 Q2 直接考 solid shaft 传递功率求直径；2022--23 Q3、2024--25 Q2 间接涉及齿轮扭矩传递
+& Topic 2 \\
+失效现象图片识别、失效类型、失效预防
+& 2022--23 Q1、2024--25 Q1 均考 From the failure phenomena 判断 failure type，并写一个 prevention/mitigation
+& Topic 4 \\
+疲劳准则、Soderberg/Goodman/Gerber/ASME 画图、First-cycle yielding
+& 2023--24 Q1(2) 直接考 fatigue failure criteria 画图；2023--24 Q4 后半问考 guarding against yielding；2022--23 Q2、2024--25 Q3 均考轴疲劳或疲劳准则
+& Topic 5--6 \\
+旋转轴弯扭组合、完全反复弯曲、稳态扭矩
+& 2022--23 Q2、2023--24 Q2/Q4、2024--25 Q3
+& Topic 6 \\
+齿轮速度比、齿距、中心距、齿轮受力 FBD
+& 2022--23 Q3、2024--25 Q2
+& Topic 8 \\
+轴承寿命、可靠性、圆锥滚子轴承选型
+& 2022--23 Q4、2024--25 Q6
+& Topic 7 \\
+柔性传动优缺点
+& 2022--23 Q1 概念题出现
+& Topic 9 \\
+压缩螺旋弹簧：弹簧指数、刚度、闭合高度、安全系数
+& 2023--24 Q3/Q5、2024--25 Q4
+& Topic 10 \\
+压力容器螺栓连接、预紧力、接头分离、螺栓数量
+& 2022--23 Q5、2024--25 Q5
+& Topic 11 \\
+\end{longtable}
+\endgroup
+
+\section{推荐检索顺序}
+
+考试时先看题目里出现的词：
+
+\begin{itemize}
+  \item 出现 \textbf{ductile / brittle / stress-strain diagram / Young's modulus / yield / ultimate}：先翻 Topic 3；若题目放在 failure criteria 语境里，也看 Topic 4 的 Slide 56 截图。
+  \item 出现 \textbf{reaction / FBD / truss / beam / shear force / bending moment}：翻 Topic 1。
+  \item 出现 \textbf{stress / bending / torsion / internal torque diagram / angle of twist / shaft deformation / shaft diameter}：翻 Topic 2。
+  \item 出现 \textbf{failure phenomena / failure type / beachmarks / striations / creep / grain boundary voids / prevent or slow the failure process}：翻 Topic 4 的图片题小节。
+  \item 出现 \textbf{failure criterion / Tresca / von Mises / Mohr / brittle fracture}：翻 Topic 4。
+  \item 出现 \textbf{fatigue / S-N / Goodman / Gerber / ASME / endurance limit / guarding against yielding / first-cycle yielding / Langer static yield}：翻 Topic 5。
+  \item 出现 \textbf{rotating shaft / fully reversed bending / steady torque / DE-Goodman}：翻 Topic 6。
+  \item 出现 \textbf{bearing / $L_{10}$ / $C_{10}$ / tapered roller / reliability}：翻 Topic 7。
+  \item 出现 \textbf{gear / module / circular pitch / center distance / tangential force}：翻 Topic 8。
+  \item 出现 \textbf{belt / flexible drive / tight side / loose side / V-belt}：翻 Topic 9。
+  \item 出现 \textbf{spring / Wahl factor / spring index / solid height / spring rate}：翻 Topic 10。
+  \item 出现 \textbf{bolt / preload / pressure vessel / joint separation / torque coefficient}：翻 Topic 11。
+  \item 出现课程结构或考试范围判断：翻 Topic 0。
+\end{itemize}

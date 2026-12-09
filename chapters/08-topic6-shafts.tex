@@ -1,0 +1,370 @@
+\chapter{Topic 6：轴设计}
+
+\section{题型识别}
+
+\sourcepage{Topic 6, pages 42--53；Past papers 2022--23 Q2, 2023--24 Q2/Q4, 2024--25 Q3}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item rotating shaft、transmission shaft、solid shaft、hollow shaft；
+  \item power transmission、torque、shaft diameter；
+  \item bending moment、torsion、combined loading；
+  \item fully reversed bending、steady torque、DE-Goodman；
+  \item keyway、shoulder fillet、stress concentration。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 6 的关键词通常决定轴题是静态屈服、疲劳安全系数，还是直接求设计直径。先圈出 power/speed、弯矩、扭矩、缺口和载荷循环。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{rotating shaft}
+& 旋转轴
+& 弯曲应力通常 fully reversed：$M_a=M,M_m=0$；稳定传动扭矩通常 $T_m=T,T_a=0$。\\
+\textit{power transmission} / \textit{transmits power}
+& 传递功率
+& 先由 $P=T\omega$ 或 $T=60P/(2\pi n)$ 求扭矩，注意 N\,m 转 N\,mm。\\
+\textit{shaft diameter} / \textit{design the shaft}
+& 轴径 / 设计轴
+& 若要求 diameter，多半用静态屈服或 DE-Goodman 公式反解 $d$。\\
+\textit{static yield analysis} / \textit{von Mises yield}
+& 静态屈服分析 / von Mises 屈服
+& 用最大载荷等效应力 $\sigma'_{\max}=\sqrt{\sigma_{\max}^2+3\tau_{\max}^2}$，与 $S_y/n$ 比较。\\
+\textit{fatigue analysis} / \textit{infinite life}
+& 疲劳分析 / 无限寿命
+& 分出 $M_a,M_m,T_a,T_m$，套 $K_f,K_{fs}$，合成 $\sigma'_a,\sigma'_m$，再用 Topic 5 疲劳准则。\\
+\textit{DE-Goodman}
+& 畸变能-Goodman 轴径公式
+& 组合弯扭轴疲劳设计；公式中同时有 $S_e$ 和 $S_{ut}$，常用于求 $d$。\\
+\textit{keyway} / \textit{shoulder fillet} / \textit{sharp fillet}
+& 键槽 / 轴肩圆角 / 尖锐圆角
+& 有 stress concentration；弯曲用 $K_f$，扭转用 $K_{fs}$，静态屈服先用 $K_t,K_{ts}$。\\
+\textit{fully reversed bending}
+& 完全反复弯曲
+& $\sigma_a=K_f32M/(\pi d^3)$，$\sigma_m=0$。\\
+\textit{steady torque}
+& 稳定扭矩
+& $\tau_m=K_{fs}16T/(\pi d^3)$，$\tau_a=0$。\\
+\textit{critical section}
+& 危险截面
+& 找最大合成弯矩、扭矩和应力集中同时出现的位置；不是一定在载荷最大处。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+轴设计建议全程使用 \textbf{N--mm--MPa}，因为圆轴应力公式里的 $d^3$、$I$、$J$ 通常都按 mm 写。
+
+\begin{itemize}
+  \item 功率若用 W、转速用 rev/min，$T=60P/(2\pi n)$ 得到 N\,m；代入轴应力公式前换成 N\,mm。
+  \item 若题目给 kW，可先换 W；也可直接用工程式求 N\,m，但最后仍要换成 N\,mm。
+  \item 弯矩 $M$、扭矩 $T$ 进入 $\sigma=32M/(\pi d^3)$、$\tau=16T/(\pi d^3)$ 时必须是 N\,mm，$d$ 用 mm。
+  \item $S_y,S_{ut},S_e,\sigma',\sigma_a,\sigma_m,\tau_a,\tau_m$ 建议全部用 MPa。
+\end{itemize}
+
+\section{Topic 6 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$d$ & 轴直径，通常是要求的设计未知量 & 题目给则校核；未给则由公式求 & 所有圆轴应力和 DE-Goodman 公式 \\
+$A$ & 圆轴截面积 & $A=\pi d^2/4$。\textcolor{blue}{见公式 (8.1)} & 轴向应力 \\
+$I$ & 截面二次矩 & $I=\pi d^4/64$。\textcolor{blue}{见公式 (8.1)} & 弯曲应力 \\
+$J$ & 极惯性矩 & $J=\pi d^4/32$。\textcolor{blue}{见公式 (8.1)} & 扭转剪应力 \\
+$P$ & 功率/power & 题目给，单位注意 kW/W/hp。\textcolor{blue}{转扭矩见 8.3 小节未编号式} & 由功率求扭矩 \\
+$n$ & 转速/rpm；也可能表示安全系数 & 题目给；看上下文区分。\textcolor{blue}{转扭矩见 8.3 小节未编号式} & $T=60P/(2\pi n)$ 或安全系数公式 \\
+$\omega$ & 角速度 & 由转速换算 $\omega=2\pi n/60$。\textcolor{blue}{转扭矩见 8.3 小节未编号式} & $P=T\omega$ \\
+$T$ & 扭矩/torque & 由功率转速换算；或题目给 & 扭转应力、疲劳平均剪应力 \\
+$M$ & 弯矩/bending moment & Topic 1 受力分析得到 & 弯曲应力、旋转轴疲劳 \\
+$M_a,M_m$ & 交变/中值弯矩 & 根据载荷循环性质判断；旋转轴弯曲常完全反复 & DE-Goodman 轴径公式 \\
+$T_a,T_m$ & 交变/中值扭矩 & 根据扭矩是否波动判断；稳定传动扭矩常 $T_a=0,T_m=T$ & DE-Goodman 轴径公式 \\
+$\sigma_a,\sigma_m$ & 弯曲交变/中值正应力 & 由 $M_a,M_m,d,K_f$ 计算。\textcolor{blue}{求值见公式 (8.2)} & 组合疲劳等效应力 \\
+$\tau_a,\tau_m$ & 扭转交变/中值剪应力 & 由 $T_a,T_m,d,K_{fs}$ 计算。\textcolor{blue}{求值见公式 (8.3)} & 组合疲劳等效应力 \\
+$K_t,K_{ts}$ & 静态理论应力集中因子 & 题目给、表给或图表查 & 静态屈服最大应力 \\
+$K_f,K_{fs}$ & 疲劳应力集中因子 & Topic 5 由 $K_t,K_{ts},q,q_s$ 得到 & 疲劳应力放大 \\
+$\sigma'_a,\sigma'_m$ & 等效交变/中值 von Mises 应力 & 由弯曲正应力和扭转剪应力合成。\textcolor{blue}{求值见公式 (8.4)} & 代入疲劳准则 \\
+$\sigma'_{\max}$ & 最大 von Mises 等效应力 & 静态屈服检查由 $\sigma_{\max},\tau_{\max}$ 合成。\textcolor{blue}{求值见公式 (8.5)} & 22--23 Q2 静态 yield analysis \\
+$S_e$ & 修正耐久极限 & Topic 5 Marin 方程算出。\textcolor{blue}{Topic 5 见公式 (7.6)} & DE-Goodman 公式 \\
+$S_{ut}$ & 极限抗拉强度 & 材料表/题目给 & DE-Goodman 平均应力项 \\
+$S_y$ & 屈服强度 & 材料表/题目给 & 静态屈服和 first-cycle yielding \\
+$n$ & 安全系数/factor of safety & 题目给设计要求；或最后求出。\textcolor{blue}{轴径设计见公式 (8.6)} & 轴径设计和校核 \\
+\bottomrule
+\end{longtable}
+
+\section*{计算题主流程：轴的静态屈服与疲劳设计}
+
+\noindent\examtag{总原则}
+轴题不要先找 Goodman 公式。先用 Topic 1 的受力分析得到危险截面的弯矩和扭矩，再判断题目要的是静态屈服、疲劳安全系数，还是反求直径。
+
+\begin{enumerate}
+  \item \textbf{由功率/转速或齿轮力求载荷。}
+  \[
+  P=T\omega,\qquad \omega=\frac{2\pi n}{60}
+  \]
+  得到扭矩 $T$；由 FBD 和剪力/弯矩图得到危险截面弯矩 $M$。进入应力公式前，$M,T$ 用 N\,mm。
+
+  \item \textbf{判断载荷循环类型。}
+  旋转轴上固定方向横向力造成的弯曲通常是 completely reversed：
+  \[
+  M_a=M,\qquad M_m=0.
+  \]
+  稳定传动扭矩通常是 steady torsion：
+  \[
+  T_a=0,\qquad T_m=T.
+  \]
+  若题目说明扭矩/轴向力从 0 到最大值循环，则最大值的一半分别作为 amplitude 和 mean。
+
+  \item \textbf{先做静态屈服检查时，用最大 von Mises。}
+  \[
+  \sigma'_{\max}=\sqrt{\sigma_{\max}^2+3\tau_{\max}^2}.
+  \]
+  这一步对应 static yield analysis / von Mises yield criterion，不使用 Goodman。
+
+  \item \textbf{疲劳题先算带应力集中的交变/中值分量。}
+  \[
+  \sigma_a=K_f\frac{32M_a}{\pi d^3},\qquad
+  \sigma_m=K_f\frac{32M_m}{\pi d^3}
+  \]
+  \[
+  \tau_a=K_{fs}\frac{16T_a}{\pi d^3},\qquad
+  \tau_m=K_{fs}\frac{16T_m}{\pi d^3}.
+  \]
+
+  \item \textbf{组合载荷再合成等效交变/中值应力。}
+  \[
+  \sigma'_a=\sqrt{\sigma_a^2+3\tau_a^2},\qquad
+  \sigma'_m=\sqrt{\sigma_m^2+3\tau_m^2}.
+  \]
+
+  \item \textbf{最后进入疲劳准则或轴径公式。}
+  已知直径求安全系数时，用 Topic 5 的 Goodman/Soderberg/Gerber/ASME 公式；未知直径设计时，用本章 DE-Goodman 轴直径公式。
+\end{enumerate}
+
+\section{轴的基本应力公式}
+
+\sourcepage{Topic 6, pages 42--44}
+
+圆轴截面：
+
+\[
+A=\frac{\pi d^2}{4},\qquad
+I=\frac{\pi d^4}{64},\qquad
+J=\frac{\pi d^4}{32}.
+\]
+\symbolnote{$A$：圆截面积；$I$：截面二次矩；$J$：极惯性矩；$d$：轴直径。}
+
+\keyformula{
+  \sigma=\frac{32M}{\pi d^3},\qquad
+  \tau=\frac{16T}{\pi d^3}
+}{
+圆轴弯曲和扭转应力；轴直径设计题最常用。
+}
+\symbolnote{$\sigma$：弯曲正应力；$\tau$：扭转剪应力；$M$：弯矩；$T$：扭矩；$d$：圆轴直径。}
+
+功率换算：
+
+\[
+P=T\omega,\qquad \omega=\frac{2\pi n}{60}.
+\]
+\symbolnote{$P$：功率；$T$：扭矩；$\omega$：角速度；$n$：转速，单位 rev/min。}
+
+若 $P$ 用 W，$T$ 用 N\,m，$n$ 用 rev/min：
+
+\[
+T=\frac{60P}{2\pi n}.
+\]
+\symbolnote{$T$：扭矩；$P$：功率；$n$：转速。}
+
+\section{旋转轴的载荷性质}
+
+\sourcepage{Topic 6, pages 10, 51--53}
+
+旋转轴常见组合：
+
+\begin{itemize}
+  \item 横向力固定在空间方向，而轴在转，所以轴表面材料点经历\textbf{完全反复弯曲}；
+  \item 稳定传递功率时，扭矩通常作为\textbf{稳定中值扭转}；
+  \item 齿轮/皮带轮施加的力先转成支反力和弯矩，再进入轴疲劳计算。
+\end{itemize}
+
+典型设定：
+
+\[
+M_a=M,\quad M_m=0,\qquad T_m=T,\quad T_a=0.
+\]
+\symbolnote{$M_a,M_m$：交变/中值弯矩；$T_a,T_m$：交变/中值扭矩。旋转轴常见情况是弯曲完全反复、扭矩稳定。}
+
+\section{含应力集中的交变/中值应力}
+
+\sourcepage{Topic 6, pages 44--48}
+
+\keyformula{
+  \sigma_a=K_f\frac{32M_a}{\pi d^3},\qquad
+  \sigma_m=K_f\frac{32M_m}{\pi d^3}
+}{
+弯曲应力；$K_f$ 是疲劳应力集中因子。
+}
+\symbolnote{$\sigma_a,\sigma_m$：弯曲交变/中值正应力；$M_a,M_m$：交变/中值弯矩；$K_f$：弯曲疲劳应力集中因子。}
+\lookuptip{轴疲劳题里的 $K_f$ 按 Topic 5 的应力集中图页流程得到：先看 Topic 5 中 $K_t/K_{ts}$ 下方的应力集中页，按缺口类型和 bending/axial 载荷读 $K_t$；再看 notch sensitivity 图页，按 $S_{ut}$ 曲线和圆角半径 $r$ 读 $q$；最后算 $K_f=1+q(K_t-1)$。}
+
+\keyformula{
+  \tau_a=K_{fs}\frac{16T_a}{\pi d^3},\qquad
+  \tau_m=K_{fs}\frac{16T_m}{\pi d^3}
+}{
+扭转应力；$K_{fs}$ 是剪切疲劳应力集中因子。
+}
+\symbolnote{$\tau_a,\tau_m$：扭转交变/中值剪应力；$T_a,T_m$：交变/中值扭矩；$K_{fs}$：扭转疲劳应力集中因子。}
+\lookuptip{扭转剪应力用 $K_{fs}$，不是 $K_f$。查表时按 torsion 载荷读 $K_{ts}$，再按扭转 notch sensitivity 读 $q_s$，最后算 $K_{fs}=1+q_s(K_{ts}-1)$。若题目直接给 $K_{fs}$ 或 $q_s$，直接用题目值。}
+
+如果题目给 shoulder、keyway、groove 或 bearing seat，要考虑应力集中。设计改进可写：
+
+\begin{itemize}
+  \item 增大肩部圆角半径；
+  \item 用 relief groove 或 undercut 降低局部应力；
+  \item 避免把键槽放在最大弯矩位置；
+  \item 改善表面质量或采用喷丸强化；
+  \item 增大轴径或更换更高疲劳强度材料。
+\end{itemize}
+
+\section{组合载荷的等效交变/中值应力}
+
+\sourcepage{Topic 6, pages 48--50}
+
+\keyformula{
+  \sigma'_a=\sqrt{\sigma_a^2+3\tau_a^2},\qquad
+  \sigma'_m=\sqrt{\sigma_m^2+3\tau_m^2}
+}{
+轴在弯曲和扭转组合载荷下的疲劳计算；先把正应力和剪应力转成 von Mises 等效应力。
+}
+\symbolnote{$\sigma'_a,\sigma'_m$：von Mises 等效交变/中值应力；$\sigma_a,\sigma_m$：正应力分量；$\tau_a,\tau_m$：剪应力分量。}
+
+代入圆轴公式后：
+
+\[
+\sigma'_a=\frac{16}{\pi d^3}
+\sqrt{4(K_fM_a)^2+3(K_{fs}T_a)^2},
+\]
+
+\[
+\sigma'_m=\frac{16}{\pi d^3}
+\sqrt{4(K_fM_m)^2+3(K_{fs}T_m)^2}.
+\]
+\symbolnote{$\sigma'_a,\sigma'_m$：等效交变/中值应力；$d$：轴径；$K_f,K_{fs}$：弯曲/扭转疲劳应力集中因子。}
+
+\subsection*{静态屈服检查：最大 von Mises 等效应力}
+
+\sourcepage{Topic 6, page 49；Past paper 2022--23 Q2}
+
+\noindent\examtag{22--23 Q2 必用}
+上面的 $\sigma'_a,\sigma'_m$ 是疲劳分析用的等效交变/中值应力；如果题目先要求 \textbf{static yield analysis using von Mises yield criterion}，要检查的是最大载荷时的 von Mises 等效应力：
+
+\keyformula{
+  \sigma'_{\max}=\sqrt{\sigma_{\max}^{2}+3\tau_{\max}^{2}}
+}{
+静态屈服检查；用于 2022--23 Q2(a) 这种 ``static yield analysis using von Mises yield criterion''。
+}
+\symbolnote{$\sigma'_{\max}$：最大 von Mises 等效应力；$\sigma_{\max}$：最大弯曲/轴向正应力；$\tau_{\max}$：最大扭转剪应力。}
+
+圆轴弯扭组合时：
+
+\[
+\sigma_{\max}=K_t\frac{32M_{\max}}{\pi d^3},\qquad
+\tau_{\max}=K_{ts}\frac{16T_{\max}}{\pi d^3},
+\]
+\symbolnote{$K_t,K_{ts}$：静态理论应力集中因子；静态屈服检查通常先用它们，不要直接套疲劳的 $K_f,K_{fs}$，除非题目另有说明。}
+\lookuptip{静态屈服检查通常查/用理论应力集中 $K_t,K_{ts}$。读图方法同 Topic 5 应力集中页：按几何缺口找行/曲线，按 bending/axial 读 $K_t$、torsion 读 $K_{ts}$；若题目直接给数值，直接用。}
+
+静态屈服安全条件写成：
+
+\[
+\sigma'_{\max}\le \frac{S_y}{n}.
+\]
+\symbolnote{$S_y$：屈服强度；$n$：安全系数。}
+
+\noindent\examtag{和疲劳计算的区别}
+22--23 Q2 是两问：先用 $\sigma'_{\max}$ 做静态屈服设计；再用 $\sigma'_a,\sigma'_m$ 进入 ASME-elliptic fatigue criterion。不要把 $\sigma'_a,\sigma'_m$ 当成静态最大应力，也不要把 $\sigma'_{\max}$ 直接代入 Goodman/ASME 疲劳准则。
+
+\noindent\examtag{防坑预警}
+用了上面的 von Mises 组合载荷公式后，求修正耐久极限 $S_e$ 时必须令 $k_c=k_{\text{load}}=1$。不要再把 $S_e$ 乘以轴向 $0.85$ 或扭转 $0.59$。这些载荷影响已经在 $\sigma'_a,\sigma'_m$ 的等效应力中体现；再用 $k_c=0.85$ 或 $0.59$ 会重复惩罚，导致 Goodman / Soderberg 安全系数算得过低。
+
+\section{DE-Goodman 轴直径公式}
+
+\sourcepage{Topic 6, pages 49--50}
+
+\keyformula{
+  d=\left[
+  \frac{16n}{\pi}
+  \left(
+  \frac{\sqrt{4(K_fM_a)^2+3(K_{fs}T_a)^2}}{S_e}
+  +
+  \frac{\sqrt{4(K_fM_m)^2+3(K_{fs}T_m)^2}}{S_{ut}}
+  \right)
+  \right]^{1/3}
+}{
+延性材料、旋转轴、组合弯扭、Modified Goodman 无限寿命设计。
+}
+\symbolnote{$d$：所需轴径；$n$：设计安全系数；$S_e$：修正耐久极限；$S_{ut}$：极限抗拉强度；$M_a,M_m,T_a,T_m,K_f,K_{fs}$ 同上。}
+\lookuptip{DE-Goodman 公式里的 $S_e$ 从 Topic 5 的 Marin 流程得到：$S'_e$ 由 $S_{ut}$ 估算；$k_a$ 看 Topic 5 p.39 surface factor 表页；$k_b$ 看 Topic 5 p.41 size factor 页，未知轴径 first iteration 看 Topic 6 p.56 取 $0.85$；$k_e$ 只有题目给可靠性时看 Topic 5 p.47 reliability 表页。}
+
+常考简化：完全反复弯曲 + 稳定扭矩：
+
+\[
+d=\left[
+\frac{16n}{\pi}
+\left(
+\frac{2K_fM}{S_e}
++
+\frac{\sqrt{3}K_{fs}T}{S_{ut}}
+\right)
+\right]^{1/3}.
+\]
+\symbolnote{$M$：完全反复弯矩幅；$T$：稳定扭矩；其他符号同 DE-Goodman 通式。}
+
+如果题目要求 ASME-elliptic，把疲劳准则换成：
+
+\[
+\left(\frac{n\sigma'_a}{S_e}\right)^2+
+\left(\frac{n\sigma'_m}{S_y}\right)^2=1.
+\]
+\symbolnote{$S_y$：屈服强度；$\sigma'_a,\sigma'_m$：等效交变/中值应力；$n$：安全系数。}
+
+\section{轴题解题模板}
+
+\begin{enumerate}
+  \item 画轴上齿轮/皮带轮/轴承的 FBD，分水平面和竖直面求支反力。
+  \item 画弯矩图，合成最大弯矩 $M=\sqrt{M_x^2+M_y^2}$。
+  \item 由功率和转速求扭矩 $T$。
+  \item 判断 $M_a,M_m,T_a,T_m$。
+  \item 查或估 $K_f,K_{fs}$，修正 $S_e$。
+  \item 用 DE-Goodman 或题目指定准则求 $d$ 或安全系数。
+\end{enumerate}
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{旋转圆轴组合弯扭的等效交变/中值应力。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{DE-Goodman 轴直径设计公式。}
+\end{figure}

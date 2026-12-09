@@ -1,0 +1,86 @@
+\ifdefined\bookprintlayout
+  \usepackage[
+    a4paper,
+    inner=28mm,
+    outer=16mm,
+    top=18mm,
+    bottom=20mm
+  ]{geometry}
+\else
+  \usepackage[a4paper,margin=18mm]{geometry}
+\fi
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\newcommand{\ReviewSlideOmitted}{%
+  \begin{center}
+    \fbox{\parbox{0.86\textwidth}{\centering\footnotesize
+      Course slide image omitted from this repository; consult the official course handout.}}
+  \end{center}
+}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{makeidx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{multicol}
+
+\makeindex
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue,
+  pdftitle={MEC204 机械工程设计开卷复习资料},
+  pdfauthor={111}
+}
+
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.2em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.2em}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.18}
+
+\makeatletter
+\def\ps@plain{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\hfil\thepage\hfil}%
+  \def\@evenfoot{\hfil\thepage\hfil}%
+}
+\let\ps@headings\ps@plain
+\let\ps@myheadings\ps@plain
+\makeatother
+\AtBeginDocument{\pagestyle{plain}}
+
+\newcommand{\examtag}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\keyformula}[2]{
+  \begin{equation}
+  \boxed{#1}
+  \end{equation}
+  \noindent\textbf{使用场景：} #2
+}
+\newcommand{\sourcepage}[1]{\textcolor{gray}{\small 来源：#1}}
+\newcommand{\term}[2]{\textbf{#1}（#2）}
+\newcommand{\symbolnote}[1]{
+  \par\vspace{0.15em}
+  \noindent{\scriptsize\textcolor{gray}{\textbf{符号：} #1}}
+  \par\vspace{0.35em}
+}
+\newcommand{\lookuptip}[1]{
+  \par\vspace{0.25em}
+  \noindent{\small\textcolor{green!45!black}{\textbf{查表：} #1}}
+  \par\vspace{0.4em}
+}
+\newcommand{\conceptqa}[3]{
+  \par\vspace{0.45em}
+  \noindent\textbf{#1}
+  \par\noindent\textbf{中文：} #2
+  \par\noindent{\small\textcolor{gray}{\textbf{English:} #3}}
+  \par\vspace{0.35em}
+}

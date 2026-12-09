@@ -1,0 +1,718 @@
+\chapter{Topic 5：疲劳分析}
+
+\section{题型识别}
+
+\sourcepage{Topic 5, pages 22--100；Past papers 2022--23 Q2, 2023--24 Q1(2)/Q4, 2024--25 Q3}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item fatigue、cyclic loading、fluctuating stress、fully reversed bending；
+  \item S-N diagram、endurance limit、infinite life、finite life；
+  \item mean stress、alternating stress、stress ratio；
+  \item Modified Goodman、Gerber、Soderberg、ASME-elliptic；
+  \item fatigue stress concentration factor $K_f$、notch sensitivity。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 5 的关键词主要告诉你“载荷循环怎么分解”和“最后用哪条疲劳准则”。先圈出循环方式、材料强度、表面/尺寸/缺口信息。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{fully reversed} / \textit{completely reversed}
+& 完全反复载荷
+& 最大最小值相反，通常 $\sigma_m=0$，$\sigma_a=\sigma_{\max}$；旋转轴弯曲常见。\\
+\textit{fluctuating from zero to maximum}
+& 从 0 到最大值波动
+& 交变幅和平均值都等于最大值的一半：$\sigma_a=\sigma_m=\sigma_{\max}/2$，剪应力同理。\\
+\textit{steady torque}
+& 稳定扭矩
+& 扭转通常是中值剪应力：$\tau_m=16T/(\pi d^3)$，$\tau_a=0$。\\
+\textit{endurance limit} / \textit{infinite life}
+& 耐久极限 / 无限寿命
+& 先估 $S'_e$，再用 Marin 因子算 $S_e$，最后进入 Goodman/Soderberg/ASME。\\
+\textit{surface finish}
+& 表面加工状态
+& 查 Topic 5 p.39，按 surface finish 行读 $a,b$，算 $k_a=aS_{ut}^b$。\\
+\textit{size factor}
+& 尺寸因子
+& 看 Topic 5 p.41；圆轴弯扭按直径分段，未知轴径 first iteration 可先取 $k_b=0.85$。\\
+\textit{reliability}
+& 可靠性
+& 若题目要求非默认可靠性，查 Topic 5 p.47 的 $k_e$；没要求通常取 $1$。\\
+\textit{stress concentration} / \textit{shoulder fillet} / \textit{keyway}
+& 应力集中 / 轴肩圆角 / 键槽
+& 先找 $K_t,K_{ts}$，再用 notch sensitivity 得 $q,q_s$，最后算 $K_f,K_{fs}$。\\
+\textit{notch sensitivity}
+& 缺口敏感性
+& 按 $S_{ut}$ 曲线和圆角半径 $r$ 读 $q$ 或 $q_s$；没有 $r$ 时按题目/课件 first-iteration 估计。\\
+\textit{Modified Goodman} / \textit{Soderberg} / \textit{Gerber} / \textit{ASME-elliptic}
+& 疲劳失效准则
+& 先得到 $\sigma'_a,\sigma'_m$，再代入对应安全系数公式；Soderberg 更保守。\\
+\textit{guarding against yielding} / \textit{first-cycle yielding}
+& 防止屈服 / 首循环屈服
+& 不是疲劳寿命准则；用 $n_y=S_y/(\sigma'_a+\sigma'_m)$ 或相应 Langer check。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+疲劳题最怕混用 MPa/ksi 和 mm/in。考试优先按题目给的单位体系走；若题目是 SI，建议全程使用 \textbf{N--mm--MPa}。
+
+\begin{itemize}
+  \item $\sigma_a,\sigma_m,\tau_a,\tau_m,S_e,S_y,S_{ut}$ 必须同单位，通常用 MPa。
+  \item Marin 表面因子 $k_a=aS_{ut}^b$ 要选对 $a$ 的单位列：$S_{ut}$ 用 MPa 就选 MPa 列，用 ksi 就选 ksi 列。
+  \item 尺寸因子 $k_b$ 的分段公式要看直径单位：mm 公式只代 mm，inch 公式只代 in。
+  \item $K_t,K_{ts},K_f,K_{fs},q,q_s,k_a\sim k_f,n$ 都是无单位系数，不做单位换算。
+\end{itemize}
+
+\section{Topic 5 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$\sigma_{\max},\sigma_{\min}$ & 循环中的最大/最小正应力 & 题目给载荷变化；或先由力学公式算最大最小应力。\textcolor{blue}{转 $\sigma_a,\sigma_m$ 见公式 (7.1)} & 计算 $\sigma_a,\sigma_m$ \\
+$\sigma_a,\sigma_m$ & 正应力交变幅、平均值 & 由最大/最小应力计算。\textcolor{blue}{求值见公式 (7.1)} & 疲劳准则和 von Mises 合成 \\
+$\tau_{\max},\tau_{\min}$ & 循环中的最大/最小剪应力 & 由扭矩变化和扭转公式得到。\textcolor{blue}{转 $\tau_a,\tau_m$ 见公式 (7.2)} & 计算 $\tau_a,\tau_m$ \\
+$\tau_a,\tau_m$ & 剪应力交变幅、平均值 & 由最大/最小剪应力计算。\textcolor{blue}{求值见公式 (7.2)} & 组合载荷疲劳合成 \\
+$R$ & 应力比，$R=\sigma_{\min}/\sigma_{\max}$ & 由循环最大最小应力计算。\textcolor{blue}{见公式 (7.1)} & 判断 repeated、fully reversed 等载荷类型 \\
+$N$ & 循环次数/cycles & 题目给寿命；或由转速和工作时间换算 & S-N 曲线、有限/无限寿命判断 \\
+$S'_e$ & 未修正耐久极限 & 钢材常用 $0.5S_{ut}$，并有封顶值。\textcolor{blue}{求值见公式 (7.4)} & Marin 修正前的基础值 \\
+$S_e$ & 修正后耐久极限 & $S'_e$ 乘 Marin 系数得到。\textcolor{blue}{求值见公式 (7.6)} & 各类疲劳失效准则 \\
+$S_f$ & $N$ 次循环疲劳强度 & S-N 曲线公式计算。\textcolor{blue}{求值见公式 (7.5)} & 有限寿命题 \\
+$S_{ut}$ & 极限抗拉强度 & 材料表或题目给 & $S'_e$ 估算、Goodman/Gerber \\
+$S_y$ & 屈服强度 & 材料表或题目给 & Soderberg、ASME、first-cycle yielding \\
+$k_a$ & 表面因子/surface factor & 由加工方式查表，$k_a=aS_{ut}^b$。\textcolor{blue}{求值见公式 (7.7)} & Marin 方程 \\
+$k_b$ & 尺寸因子/size factor & 由直径公式算；未知直径 first iteration 可先取 $0.85$。\textcolor{blue}{见 7.5 小节尺寸因子分段式} & Marin 方程 \\
+$k_c$ & 载荷因子/loading factor & 单一载荷：弯曲 $1$，轴向 $0.85$，扭转 $0.59$ & Marin 方程；组合载荷路线取 $1$ \\
+$k_d$ & 温度因子/temperature factor & 题目给高温条件才算；否则常取 $1$ & Marin 方程 \\
+$k_e$ & 可靠性因子/reliability factor & 查可靠性表；50\% 可靠性常取 $1$ & Marin 方程 \\
+$k_f$ & 其他杂项因子/miscellaneous factor & 腐蚀、电镀等特殊条件题目给；否则常取 $1$ & Marin 方程 \\
+$K_t,K_{ts}$ & 理论应力集中因子，正应力/剪应力 & 题目直接给、题目表给，或由几何图表查 & 转成 $K_f,K_{fs}$ \\
+$q,q_s$ & 缺口敏感性，正应力/剪应力 & 题目给；图表查；未知几何可用课件估计 & $K_f=1+q(K_t-1)$ \\
+$K_f,K_{fs}$ & 疲劳应力集中因子，正应力/剪应力 & 由 $K_t,K_{ts},q,q_s$ 计算。\textcolor{blue}{求值见公式 (7.8)} & 放大交变/平均应力分量 \\
+$\sigma'_a,\sigma'_m$ & von Mises 等效交变/平均应力 & 组合载荷时由正应力和剪应力合成。\textcolor{blue}{Topic 6 见公式 (8.4)} & 再代入疲劳准则 \\
+$n,n_y$ & 疲劳安全系数、屈服安全系数 & 题目要求求；或题目给设计要求。\textcolor{blue}{疲劳 $n$ 见公式 (7.9)--(7.12)，屈服 $n_y$ 见 (7.13)} & 疲劳准则、first-cycle yielding \\
+\bottomrule
+\end{longtable}
+
+\section*{计算题主流程：疲劳安全系数}
+
+\noindent\examtag{总原则}
+Topic 5 的疲劳公式要按“载荷循环 $\rightarrow$ 应力分量 $\rightarrow$ 材料强度 $\rightarrow$ 疲劳准则”的顺序使用。不要先翻 Goodman；Goodman 是最后一步之一。
+
+\begin{enumerate}
+  \item \textbf{先把题目载荷循环翻译成最大/最小应力。}
+  repeated loading 从 $0$ 到最大值时：
+  \[
+  \sigma_a=\sigma_m=\frac{\sigma_{\max}}{2},\qquad
+  \tau_a=\tau_m=\frac{\tau_{\max}}{2}.
+  \]
+  fully reversed 时：
+  \[
+  \sigma_m=0,\qquad \sigma_a=\sigma_{\max}.
+  \]
+
+  \item \textbf{若有缺口/肩部/键槽，先求疲劳应力集中。}
+  先找 $K_t,K_{ts}$，再找 $q,q_s$，最后算
+  \[
+  K_f=1+q(K_t-1),\qquad
+  K_{fs}=1+q_s(K_{ts}-1).
+  \]
+
+  \item \textbf{用力学公式算并放大交变/中值应力。}
+  对轴题，弯曲/轴向正应力用 $K_f$，扭转剪应力用 $K_{fs}$。组合载荷先得到 $\sigma_a,\sigma_m,\tau_a,\tau_m$，再按 Topic 6 合成 $\sigma'_a,\sigma'_m$。
+
+  \item \textbf{再求材料疲劳强度。}
+  先估 $S'_e$，再用 Marin 方程：
+  \[
+  S_e=k_ak_bk_ck_dk_ek_fS'_e.
+  \]
+  若已经走 von Mises 组合载荷路线，载荷因子取 $k_c=1$，避免重复惩罚。
+
+  \item \textbf{最后按题目要求选准则。}
+  Modified Goodman 常用于高周疲劳：
+  \[
+  \frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_{ut}}=\frac{1}{n}.
+  \]
+  如果题目要求 yielding / first-cycle yielding，再单独检查
+  \[
+  n_y=\frac{S_y}{\sigma'_a+\sigma'_m}.
+  \]
+\end{enumerate}
+
+\section{循环应力基本量}
+
+\sourcepage{Topic 5, page 23}
+
+\keyformula{
+  \sigma_m=\frac{\sigma_{\max}+\sigma_{\min}}{2},\qquad
+  \sigma_a=\frac{\sigma_{\max}-\sigma_{\min}}{2},\qquad
+  R=\frac{\sigma_{\min}}{\sigma_{\max}}
+}{
+所有疲劳题的第一步；把题目给的最大/最小应力转成平均应力和交变应力。
+}
+\symbolnote{$\sigma_m$：平均/中值应力；$\sigma_a$：交变应力幅；$\sigma_{\max},\sigma_{\min}$：循环中的最大/最小应力；$R$：应力比。}
+
+剪应力也完全同理。轴疲劳题里只要出现扭矩 $T$，通常还要算 $\tau_a,\tau_m$：
+
+\keyformula{
+  \tau_m=\frac{\tau_{\max}+\tau_{\min}}{2},\qquad
+  \tau_a=\frac{\tau_{\max}-\tau_{\min}}{2}
+}{
+扭转载荷或剪应力疲劳题；23--24 Q4 这种 axial + torsion 组合题必须同时求 $\sigma_a,\sigma_m,\tau_a,\tau_m$。
+}
+\symbolnote{$\tau_m$：平均/中值剪应力；$\tau_a$：交变剪应力幅；$\tau_{\max},\tau_{\min}$：循环中的最大/最小剪应力。}
+
+特殊情况：
+
+\begin{itemize}
+  \item \textbf{完全反复载荷}：$\sigma_{\min}=-\sigma_{\max}$，所以 $\sigma_m=0$，$R=-1$。
+  \item \textbf{脉动载荷}：$\sigma_{\min}=0$，所以 $\sigma_m=\sigma_a=\sigma_{\max}/2$，$R=0$。
+\end{itemize}
+
+同样的判断也适用于力 $F$、弯矩 $M$ 和扭矩 $T$。考场先判断载荷随时间怎么变，再转成应力：
+
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}p{0.33\textwidth}X@{}}
+\toprule
+题目说法 & 幅值/中值判断 & 典型用法 \\
+\midrule
+从 $0$ 到最大值循环，例如 ``cycled from 0 to $P$''
+& $X_a=X_m=X_{\max}/2$
+& 23--24 Q4：轴向力 $P$ 从 $0$ 到 $P$，由它产生的扭矩 $T$ 也同步从 $0$ 到 $T_{\max}$，所以 $\sigma_a=\sigma_m=\sigma_{\max}/2$，$\tau_a=\tau_m=\tau_{\max}/2$。 \\
+完全反复，例如 rotating shaft 的弯曲
+& $X_a=X_{\max}$，$X_m=0$
+& 22--23 Q2：旋转轴弯曲完全反复，所以 $\sigma_a$ 取最大弯曲应力，$\sigma_m=0$。 \\
+恒定载荷，例如稳定传递功率的扭矩
+& $X_a=0$，$X_m=X$
+& 22--23 Q2：扭矩恒定，所以 $\tau_a=0$，$\tau_m$ 取最大扭转剪应力。 \\
+\bottomrule
+\end{tabularx}
+
+\noindent\examtag{先力后应力}
+疲劳题不要直接猜 $\sigma_a,\tau_a$。先用材料力学公式求最大名义应力，再按上表决定是否除以 $2$、是否令中值为 $0$。圆轴题里的直径通常取危险截面的小直径 $d$。
+
+\keyformula{
+  \sigma_{\text{axial}}=\frac{F}{A}=\frac{4F}{\pi d^2},\qquad
+  \sigma_{\text{bending}}=\frac{32M}{\pi d^3},\qquad
+  \tau_{\text{torsion}}=\frac{16T}{\pi d^3}
+}{
+把轴向力、弯矩和扭矩转成名义最大正应力/剪应力；再根据载荷波动得到 $\sigma_a,\sigma_m,\tau_a,\tau_m$。
+}
+\symbolnote{$F$：轴向力；$A$：截面积；$M$：弯矩；$T$：扭矩；$d$：圆轴危险截面直径；$\sigma_{\text{axial}},\sigma_{\text{bending}}$：名义正应力；$\tau_{\text{torsion}}$：名义剪应力。}
+
+两个高频套法：
+
+\begin{enumerate}
+  \item \textbf{23--24 Q4 离合器题}：若轴向载荷 $P$ 从 $0$ 到 $P$，扭矩 $T$ 也由 $P$ 同步产生，则
+  \[
+  \sigma_{\max}=\frac{P}{A},\quad
+  \sigma_a=\sigma_m=\frac{\sigma_{\max}}{2};
+  \qquad
+  \tau_{\max}=\frac{16T}{\pi d^3},\quad
+  \tau_a=\tau_m=\frac{\tau_{\max}}{2}.
+  \]
+  若题目给 $T=fP(D+d)/4$，先把 $T_{\max}$ 写成 $P$ 的函数，再代入上式。
+  \item \textbf{22--23 Q2 旋转轴题}：由于旋转，弯曲完全反复而扭转恒定：
+  \[
+  \sigma_a=\frac{32M}{\pi d^3},\quad \sigma_m=0;
+  \qquad
+  \tau_a=0,\quad \tau_m=\frac{16T}{\pi d^3}.
+  \]
+  若有应力集中，再把弯曲正应力乘 $K_f$，扭转剪应力乘 $K_{fs}$，然后进入 von Mises 等效应力或 Goodman/ASME 准则。
+\end{enumerate}
+
+\section{耐久极限与理想 S-N 曲线}
+
+\sourcepage{Topic 5, pages 27--33}
+
+钢材旋转梁试样的未修正耐久极限可估算为：
+
+\keyformula{
+  S'_e=
+  \begin{cases}
+  0.5S_{ut}, & S_{ut}<1400\ \text{MPa},\\
+  700\ \text{MPa}, & S_{ut}\ge1400\ \text{MPa}.
+  \end{cases}
+}{
+题目给钢的极限强度但没有直接给耐久极限时使用。
+}
+\symbolnote{$S'_e$：旋转梁试样未修正耐久极限；$S_{ut}$：极限抗拉强度。}
+
+有限寿命区常用 Basquin 关系：
+
+\keyformula{
+  S_f=aN^b,\qquad
+  a=\frac{(fS_{ut})^2}{S_e},\qquad
+  b=-\frac{1}{3}\log_{10}\!\left(\frac{fS_{ut}}{S_e}\right)
+}{
+完全反复应力、$10^3<N<10^6$ 区间估算疲劳寿命或疲劳强度。
+}
+\symbolnote{$S_f$：$N$ 次循环对应疲劳强度；$N$：循环次数；$a,b$：S-N 曲线常数；$f$：$10^3$ 次循环强度系数；$S_e$：修正后耐久极限。}
+
+若要求寿命：
+
+\[
+N=\left(\frac{\sigma_a}{a}\right)^{1/b}.
+\]
+\symbolnote{$N$：疲劳循环次数；$\sigma_a$：完全反复交变应力幅；$a,b$：S-N 曲线常数。}
+
+注意：这个 $N$ 公式只适合 $\sigma_m=0$ 的完全反复应力；若有平均应力，要先用 Goodman/Gerber 等把等效疲劳强度处理出来。
+
+\section{修正耐久极限}
+
+\sourcepage{Topic 5, pages 37--47}
+
+\keyformula{
+  S_e=k_a k_b k_c k_d k_e k_f S'_e
+}{
+把实验室旋转梁试样耐久极限修正为实际零件临界位置的耐久极限。
+}
+\symbolnote{$k_a$：表面因子；$k_b$：尺寸因子；$k_c$：载荷因子；$k_d$：温度因子；$k_e$：可靠性因子；$k_f$：其他修正因子。}
+
+常见修正因子含义：
+
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+符号 & 名称 & 影响 \\
+\midrule
+$k_a$ & 表面因子 & 表面越粗糙，疲劳强度越低 \\
+$k_b$ & 尺寸因子 & 零件越大，缺陷概率越高 \\
+$k_c$ & 载荷因子 & 轴向、弯曲、扭转的耐久极限不同 \\
+$k_d$ & 温度因子 & 高温通常降低强度 \\
+$k_e$ & 可靠性因子 & 可靠性要求越高，允许强度越低 \\
+$k_f$ & 其他因子 & 腐蚀、残余应力等未单独列出的影响 \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{考试起手式：每个修正系数怎么求}
+
+这一步是疲劳计算题的起点。不要只写总公式，必须先算出 $S'_e$，再逐个确定 $k_a$ 到 $k_f$。若题目没有给温度、可靠性或特殊环境，后面几个系数通常按 $1$ 处理。
+
+\subsection*{1. 未修正耐久极限 $S'_e$}
+
+钢材最常用估算式是：
+
+\[
+S'_e=
+\begin{cases}
+0.5S_{ut}, & S_{ut}<1400\ \text{MPa},\\
+700\ \text{MPa}, & S_{ut}\ge1400\ \text{MPa}.
+\end{cases}
+\]
+\symbolnote{$S'_e$：实验室旋转梁试样的未修正耐久极限；$S_{ut}$：材料极限抗拉强度。若用 ksi，分界为 $200\ \text{ksi}$，封顶为 $100\ \text{ksi}$。}
+
+\subsection*{2. 表面因子 $k_a$ / $k_{\text{surf}}$}
+
+\sourcepage{Topic 5, slides 38--40}
+
+\keyformula{
+  k_a=aS_{ut}^{\,b}
+}{
+表面越粗糙，疲劳裂纹越容易从表面缺陷处起裂。题目给出加工方式后，查表取 $a,b$。
+}
+\symbolnote{$k_a$：表面因子；$a,b$：由表面加工方式查表得到；$S_{ut}$：极限抗拉强度，必须和表中 $a$ 的单位匹配。}
+\lookuptip{公式里的 $a,b$ 直接看下面 Topic 5 p.39 的 surface factor 表页；按题目给的表面加工方式找行（ground、machined/cold-drawn、hot-rolled、as-forged），再按 $S_{ut}$ 使用的单位读 $a$ 的 MPa 列或 ksi 列，同一行读 $b$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 5 p.39：表面因子 $k_a$ 的 $a,b$ 表；先选 surface finish 行，再选 MPa 或 ksi 的 $a$ 列。}
+\end{figure}
+
+\begin{tabularx}{\textwidth}{@{}lcccX@{}}
+\toprule
+表面状态 & $a$ (MPa) & $a$ (ksi) & $b$ & 考试提醒 \\
+\midrule
+Ground & 1.38 & 1.21 & $-0.067$ & 磨削，表面较好 \\
+Machined or cold-drawn & 3.04 & 2.00 & $-0.217$ & 机加工/冷拔，轴类题高频 \\
+Hot-rolled & 38.6 & 11.0 & $-0.650$ & 热轧，表面较粗糙 \\
+As-forged & 54.9 & 12.7 & $-0.758$ & 锻造表面，折减最大 \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{3. 尺寸因子 $k_b$ / $k_{\text{size}}$}
+
+\sourcepage{Topic 5, slides 41--42}
+
+尺寸越大，高应力表面积越大，存在缺陷并起裂的概率越高。圆轴弯曲或扭转时常用：
+
+\[
+k_b=
+\begin{cases}
+1, & d<7.62\ \text{mm},\\
+1.24d^{-0.107}, & 7.62\le d\le51\ \text{mm},\\
+1.51d^{-0.157}, & 51<d\le254\ \text{mm}.
+\end{cases}
+\]
+\symbolnote{$k_b$：尺寸因子；$d$：圆轴直径，单位为 mm。若用 inch，$0.3\le d\le2$ in 时 $k_b=0.879d^{-0.107}$，$2<d\le10$ in 时 $k_b=0.91d^{-0.157}$。}
+\lookuptip{$k_b$ 直接看下面 Topic 5 p.41 的 size factor 页；先判断载荷是不是圆轴 bending/torsion，再按直径单位选 mm 公式或 inch 公式。若轴径未知，继续看 Topic 6 p.56 的 first-iteration 页，第一轮取 $k_b=0.85$，算出直径后回代分段公式。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 5 p.41：尺寸因子 $k_b$；圆轴弯曲/扭转载荷按直径分段计算，轴向载荷取 $1$。}
+\end{figure}
+
+\begin{itemize}
+  \item 轴向载荷 axial load：没有尺寸效应，取 $k_b=1$。
+  \item 圆轴 bending / torsion：直接用直径 $d$。
+  \item 非圆截面或非旋转件：先求等效直径，再代入上面公式。
+\end{itemize}
+
+\noindent\examtag{未知直径的 first iteration}
+若题目是 22--23 Q2 这种\textbf{求未知轴直径}的疲劳设计题，直径 $d$ 一开始未知，$k_b$ 也就无法直接按分段公式计算。课件 Topic 6 例题的标准起手式是：
+
+\[
+\text{Assume } k_b=0.85 \text{ for now. Check later once a diameter is known.}
+\]
+
+考场可按下面三步写：
+
+\begin{enumerate}
+  \item 只要是弯曲/扭转圆轴设计，且直径未知，第一轮先取 $k_b=0.85$，代入 $S_e=k_a k_b k_c k_d k_e k_f S'_e$。
+  \item 用第一轮 $S_e$ 算出初始直径 $d_1$ 后，必须把 $d_1$ 代回尺寸因子分段公式核对。例如 $7.62\le d_1\le51\,\text{mm}$ 用 $k_b=1.24d_1^{-0.107}$；$51<d_1\le254\,\text{mm}$ 用 $k_b=1.51d_1^{-0.157}$。
+  \item 用更新后的 $k_b$ 重新计算 $S_e$ 和直径；若变化很小，可说明 further iteration does not change the result。
+\end{enumerate}
+
+\noindent\examtag{不能用 $k_b=0.85$ 的情况}
+如果是纯轴向载荷，直接取 $k_b=1$；如果题目已经给了直径 $d$，直接按分段公式算真实 $k_b$，不要再假设 $0.85$。
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 6 p.56：未知轴径设计的迭代起点；先假设 $k_b=0.85$，算出直径后再回代精确尺寸因子。}
+\end{figure}
+
+非圆截面的等效直径：
+
+\[
+d_e=\sqrt{\frac{A_{0.95\sigma}}{0.0766}}.
+\]
+\symbolnote{$d_e$：等效圆轴直径；$A_{0.95\sigma}$：截面内应力不低于最大应力 $95\%$ 的面积。}
+
+\subsection*{4. 载荷因子 $k_c$ / $k_{\text{load}}$}
+
+\sourcepage{Topic 5, slide 43}
+
+\[
+k_c=
+\begin{cases}
+1, & \text{bending},\\
+0.85, & \text{axial},\\
+0.59, & \text{torsion}.
+\end{cases}
+\]
+\symbolnote{$k_c$：载荷因子；只适合单一载荷类型。若同一点同时有弯曲和扭转，通常走组合载荷/von Mises 等效应力路线，而不是简单选一个 $k_c$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 5 p.43：载荷因子 $k_c$；bending、axial、torsion 分别取 $1$、$0.85$、$0.59$。}
+\end{figure}
+
+\noindent\examtag{防坑预警}
+如果后面使用组合载荷的 von Mises 等效交变/中值应力，即已经算出 $\sigma'_a,\sigma'_m$，那么计算 $S_e$ 时不要再用轴向 $0.85$ 或扭转 $0.59$ 去修正载荷因子，直接取
+\[
+k_c=k_{\text{load}}=1.
+\]
+原因是组合载荷公式已经把轴向/扭转效应用等效应力处理过了；再乘一次 $0.85$ 或 $0.59$ 会造成双重惩罚，使 Goodman / Soderberg 安全系数偏小。
+
+\subsection*{5. 温度、可靠性与其他因子}
+
+\sourcepage{Topic 5, slides 45--47}
+
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+系数 & 求法 & 默认值 \\
+\midrule
+$k_d$ 温度因子 & 若题目给高温，按 $k_d=S_T/S_{RT}$；$S_T$ 是工作温度下抗拉强度，$S_{RT}$ 是室温抗拉强度。 & 室温且无说明时取 $1$ \\
+$k_e$ 可靠性因子 & 按可靠性查表；50\% 为 $1.000$，90\% 为 $0.897$，95\% 为 $0.868$，99\% 为 $0.814$。 & 题目未要求高可靠性时常取 $1$ \\
+$k_f$ 其他因子 & 腐蚀、电镀、残余应力、特殊环境等未单独列出的影响。 & 无特殊说明取 $1$ \\
+\bottomrule
+\end{tabularx}
+\lookuptip{$k_e$ 直接看下面 Topic 5 p.47 的 reliability factor 表页；按题目要求的可靠性百分比找行，读同一行的 $k_e$。没有可靠性要求时不要主动查，通常取 $k_e=1$。$k_d$ 只有题目给工作温度或温度强度表时才查；室温默认 $1$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 5 p.47：可靠性因子 $k_e$；按目标 reliability 百分比读同一行的 factor。}
+\end{figure}
+
+\subsection*{6. 考场计算顺序}
+
+\begin{enumerate}
+  \item 由 $S_{ut}$ 估算 $S'_e$。
+  \item 根据加工方式查 $a,b$，算 $k_a=aS_{ut}^b$。
+  \item 根据载荷和几何尺寸算 $k_b$；轴向载荷取 $1$，圆轴弯扭按直径公式。
+  \item 根据单一载荷类型取 $k_c$：弯曲 $1$、轴向 $0.85$、扭转 $0.59$；若后续使用组合载荷/von Mises 等效应力 $\sigma'_a,\sigma'_m$，则取 $k_c=1$。
+  \item 看题目有没有高温、可靠性或特殊环境；没有就令 $k_d=k_e=k_f=1$。
+  \item 连乘得到实际零件临界位置的 $S_e$，再进入 Goodman / Gerber / Soderberg / ASME 准则。
+\end{enumerate}
+
+\section{疲劳应力集中}
+
+\sourcepage{Topic 5, pages 51--59}
+
+\subsection*{$K_t$ 和 $K_{ts}$ 先从哪里来}
+
+先分清楚两层系数：$K_t/K_{ts}$ 是\textbf{理论应力集中因子}，由几何形状决定；$K_f/K_{fs}$ 是\textbf{疲劳应力集中因子}，由 $K_t/K_{ts}$ 再结合 notch sensitivity $q/q_s$ 算出来。考试里通常先找 $K_t,K_{ts}$，再算 $K_f,K_{fs}$。
+
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}p{0.36\textwidth}X@{}}
+\toprule
+题目套路 & 表现形式 & 你应该怎么做 \\
+\midrule
+新手村：直接给数值
+& 题干直接写 theoretical stress concentration factors，例如 $K_t=3.0$、$K_{ts}=1.8$。
+& 直接代入，不要再查图。23--24 Q4 是这个套路；24--25 的轴疲劳题如果题干把 $K_t,K_{ts}$ 数值直接给出，也按这一档处理。 \\
+正常难度：给估计表
+& 题目后面给 Table Q2-1 / first iteration estimates，让你按 shoulder、keyway、groove 等形状选值。
+& 根据零件形状选对应的 $K_t,K_{ts}$。22--23 Q2 是这个套路；这种表通常用于直径或细节尺寸还没定下来的初始设计。 \\
+地狱难度：读曲线图
+& 题目不给数值，也不给估计表，但给出大径 $D$、小径 $d$、圆角 $r$、载荷类型。
+& 先算 $D/d$ 和 $r/d$，再看下面应力集中/缺口敏感性的 PPT 页或卷子给出的同类图：按载荷类型选 bending、axial 或 torsion 图，再按曲线读 $K_t$ 或 $K_{ts}$。 \\
+\bottomrule
+\end{tabularx}
+
+\noindent\examtag{考场顺序}
+找 $K_t/K_{ts}$ 时先看题干和题后表格：直接给数值就用数值；给 Table Q2-1 就按零件形状选；两者都没有时，才用 $D/d$、$r/d$ 去下面同类 PPT 图页读曲线。不要把 $K_t$ 直接当作 $K_f$，除非题目明确允许。
+\lookuptip{$K_t/K_{ts}$ 先看下面 Topic 5 p.51 的应力集中逻辑页，再按题目给的 stress concentration / first-iteration estimate 表或同类曲线图读数。按零件几何缺口类型找行/曲线（shoulder fillet、keyway、groove、hole、thread 等），再按载荷类型读列：bending/axial 读 $K_t$，torsion 读 $K_{ts}$。}
+
+\begin{itemize}
+  \item $K_t$：normal stress 的理论应力集中因子，弯曲 bending 或轴向 axial/tension 用。
+  \item $K_{ts}$：shear stress 的理论应力集中因子，扭转 torsion 用。
+  \item 如果题目写 ``sharp fillet radii at bearing shoulders''，通常是在提醒这里有 stress concentration；若没有直接给值，就找表或读同类曲线图。
+  \item 若题目只要求 first iteration design，优先用题目给的估计表；若题目给了实际 $D,d,r$，优先按曲线图更精确地读。
+\end{itemize}
+
+\keyformula{
+  K_f=1+q(K_t-1),\qquad K_{fs}=1+q_{\text{shear}}(K_{ts}-1)
+}{
+将理论应力集中因子转换为疲劳应力集中因子。$q$ 是缺口敏感性，$0\le q\le1$。
+}
+\symbolnote{$K_f$：正应力疲劳应力集中因子；$K_{fs}$：剪应力疲劳应力集中因子；$K_t,K_{ts}$：理论应力集中因子；$q$：缺口敏感性。}
+\lookuptip{公式里的 $q$ 或 $q_s$ 直接看下面 Topic 5 p.52 / Topic 6 p.54 的 notch sensitivity 图页；按材料强度 $S_{ut}$ 选曲线，按圆角半径 $r$ 找横坐标读值。弯曲或轴向正应力查 $q$，扭转剪应力查 $q_s$。若题目不给 $r$ 且是 first iteration 轴径设计，按题目/课件给的估计值处理，不要硬查图。}
+
+\subsection*{$q$ 和 $q_s$ 怎么找}
+
+$q$ 和 $q_s$ 不是几何应力集中因子，而是材料对缺口的敏感程度。它们主要由材料强度 $S_{ut}$ 和缺口/圆角半径 $r$ 决定；$q$ 用于弯曲或轴向正应力，$q_s$ 用于扭转剪应力。
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{@{}p{0.17\textwidth}p{0.24\textwidth}p{0.52\textwidth}@{}}
+\toprule
+题目给法 & 怎么求 $q/q_s$ & 考场处理 \\
+\midrule
+\endfirsthead
+\toprule
+题目给法 & 怎么求 $q/q_s$ & 考场处理 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+直接给 $q,q_s$
+& 题干或表格直接给 notch sensitivity。
+& 直接代入上面的转换公式。不要再自己查图。\\
+给材料 $S_{ut}$ 和圆角半径 $r$
+& 查 notch sensitivity 图：弯曲/轴向用 $q$ 图，扭转用 $q_s$ 图；按 $S_{ut}$ 曲线和 $r$ 读数。
+& 这是最标准的做法。单位要统一：图上常同时给 mm 和 in；$S_{ut}$ 常用 MPa 或 kpsi 标线。\\
+不给 $r$，直径/圆角还没定
+& 无法精确查图，只能用课件例题的保守估计。
+& 22--23 Q2 就是这个套路：题目说 sharp fillet radii，且设计直径 $d$ 未知。Topic 6 例题用 $S_{ut}=560\,\text{MPa}$ 保守估计 $q=0.8$、$q_s=0.9$，再代入上面的转换公式。\\
+不用图，要求公式估算
+& 用 Neuber 公式：$q=1/(1+\sqrt{a/r})$。
+& 先由 $S_{ut}$ 求材料常数 $\sqrt a$，再代入 $r$。钢材公式里 $S_{ut}$ 用 kpsi；低合金钢扭转载荷估 $q_s$ 时，课件提示可把 $S_{ut}$ 增加 $20\,\text{kpsi}$ 后再算。\\
+\end{longtable}
+\endgroup
+
+\noindent\examtag{22--23 Q2 防卡点}
+如果题目没有给具体 $r$：
+\begin{itemize}
+  \item 不要硬查 notch sensitivity 图的横坐标，也不要把 $q$ 取 $1$。
+  \item 按课件例题的 first-iteration 思路：先用 Table Q2-1 取 $K_t,K_{ts}$，再用保守估计 $q=0.8,q_s=0.9$ 算 $K_f,K_{fs}$。
+  \item 等实际轴径和圆角定下来后，才回头用图或 Neuber 公式复核。
+\end{itemize}
+
+使用原则：
+
+\begin{itemize}
+  \item 交变应力通常必须乘 $K_f$ 或 $K_{fs}$。
+  \item 找到 $K_t,K_{ts}$ 之后，还要用 notch-sensitivity 图、题目给的 $q,q_s$、Neuber 公式，或 first-iteration 保守估计来算 $K_f,K_{fs}$；不要把 $K_t$ 直接当 $K_f$，除非题目明确说可这样近似。
+  \item 对延性材料，中值/平均应力处的局部屈服可能会释放应力集中；题目若没特别说明，按课件或公式要求处理。
+  \item 肩部、键槽、螺纹根部、孔边都是疲劳临界位置。
+\end{itemize}
+
+\subsection*{从 $K_t/K_{ts}$ 到 $K_f/K_{fs}$ 的步骤}
+
+\begin{enumerate}
+  \item 看载荷类型：弯曲/轴向找 $K_t$，扭转找 $K_{ts}$；组合弯扭时两个都要。
+  \item 看题目给法：直接给值就直接用；给 Table Q2-1 就按形状选；都没有就按 $D/d,r/d$ 读应力集中曲线图。
+  \item 查或估 notch sensitivity：弯曲/轴向用 $q$，扭转用 $q_s$。
+  \item 代入 $K_f=1+q(K_t-1)$，$K_{fs}=1+q_s(K_{ts}-1)$。
+  \item 在轴疲劳公式里，弯曲正应力乘 $K_f$，扭转剪应力乘 $K_{fs}$。
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{$K_t$ 与 $K_f$ 的区别：$K_t$ 是几何理论应力集中，疲劳计算最终常用 $K_f$。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{缺口敏感性：用 $q$ 或 $q_s$ 把 $K_t/K_{ts}$ 转换成 $K_f/K_{fs}$。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{22--23 Q2 同型例题：$d$ 未知时先用 first-iteration 的 $K_t,K_{ts}$，并采用 $q=0.8,q_s=0.9$ 估算 $K_f,K_{fs}$。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{缺口敏感性图：有具体圆角半径 $r$ 时，用 $S_{ut}$ 曲线分别读 $q$ 和 $q_s$。}
+\end{figure}
+
+\section{疲劳失效准则}
+
+\sourcepage{Topic 5, pages 75--78, 89, 99--100}
+
+23--24 Q1(2) 要求画 Soderberg、Modified Goodman、Gerber 等 fatigue failure criteria。图的横轴是 $\sigma_m$，纵轴是 $\sigma_a$；Soderberg 在最里面，最保守。若题目从画图转为计算，就把安全系数 $n$ 代入为 $n\sigma_a$ 和 $n\sigma_m$，等价得到右端 $1/n$ 或含 $n$ 的平方项。
+
+\noindent\examtag{红色防坑预警：von Mises 不是和 Goodman 二选一}
+
+{\small\textcolor{red}{
+von Mises 等效应力公式和 Modified Goodman / Soderberg / Gerber / ASME-elliptic 不是互相替代的关系，而是先后关系。若题目只有单一正应力，例如纯弯曲或纯轴向，直接求 $\sigma_a,\sigma_m$，再代入题目指定的疲劳准则。若题目有组合载荷，例如轴向力加扭矩、弯曲加扭矩，必须先用 von Mises 组合公式把各方向应力合成为等效交变应力 $\sigma'_a$ 和等效平均应力 $\sigma'_m$；然后再把 $\sigma'_a,\sigma'_m$ 代入 Modified Goodman / Soderberg / Gerber / ASME-elliptic 中的一个准则求疲劳安全系数 $n$。23--24 Q4 的 Hint 就是这个顺序：先 ``Combination of loading modes''，再 ``Modified Goodman criterion''。
+}}
+
+\vspace{0.45em}
+\noindent\examtag{考场顺序}
+\begin{enumerate}
+  \item 单一载荷：先求 $\sigma_a,\sigma_m$，直接进 Goodman / Soderberg / Gerber / ASME。
+  \item 组合载荷：先分别求 $\sigma_a,\sigma_m,\tau_a,\tau_m$，再用 von Mises 合成 $\sigma'_a,\sigma'_m$。
+  \item 最后一步一定是疲劳准则：把 $\sigma'_a,\sigma'_m$ 代入 Goodman / Soderberg / Gerber / ASME 之一求 $n$；von Mises 只负责合成应力，不负责单独判定疲劳是否安全。
+\end{enumerate}
+
+若已得到临界点的 $\sigma_a,\sigma_m$，无限寿命常用：
+
+\keyformula{
+  \frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_{ut}}=\frac{1}{n}
+}{
+Modified Goodman；保守、常考，2023--24 和 2024--25 的轴类疲劳题重点。
+}
+\symbolnote{$\sigma_a$：交变应力；$\sigma_m$：平均应力；$S_e$：耐久极限；$S_{ut}$：极限抗拉强度；$n$：疲劳安全系数。}
+
+\keyformula{
+  \frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_y}=\frac{1}{n}
+}{
+Soderberg；使用屈服强度，最保守。
+}
+\symbolnote{$S_y$：屈服强度；其余符号同 Goodman。}
+
+\keyformula{
+  \frac{n\sigma_a}{S_e}+\left(\frac{n\sigma_m}{S_{ut}}\right)^2=1
+}{
+Gerber；抛物线，通常比 Goodman 不保守。
+}
+\symbolnote{$n$：安全系数；其余符号同 Goodman。}
+
+\keyformula{
+  \left(\frac{n\sigma_a}{S_e}\right)^2+\left(\frac{n\sigma_m}{S_y}\right)^2=1
+}{
+ASME-elliptic；往年 2022--23 轴题出现过 ASME-elliptic。
+}
+\symbolnote{$S_y$：屈服强度；其余符号同 Goodman。}
+
+\subsection*{First-cycle yielding / Langer static yield}
+
+\sourcepage{Topic 5, slides 75, 77--78, 99--100；Past paper 2023--24 Q4}
+
+23--24 Q4 最后一问 ``Determine the corresponding factor of safety guarding against yielding'' 考的就是这一步。Goodman / Gerber / ASME 主要检查高周疲劳；但载荷太大时，零件可能在第一圈就先发生静态屈服，所以还要单独检查 first-cycle yielding。
+
+图上它叫 \textbf{Langer static yield} 或 \textbf{First-Cycle Yield}。在 $\sigma_m$--$\sigma_a$ 图中，它是一条连接纵轴 $S_y$ 和横轴 $S_y$ 的屈服线：
+
+\[
+\sigma_a+\sigma_m=S_y.
+\]
+\symbolnote{$S_y$：屈服强度；$\sigma_a$：交变应力；$\sigma_m$：平均/中值应力。}
+
+若是单一正应力的 fluctuating-stress diagram，屈服安全系数为：
+
+\[
+n_y=\frac{S_y}{\sigma_a+|\sigma_m|}.
+\]
+\symbolnote{$n_y$：第一循环屈服安全系数；绝对值用于允许压缩平均应力的情况。}
+
+如果是 23--24 Q4 这种 axial + torsion 组合载荷，前面已经算出 von Mises 等效交变/中值应力 $\sigma'_a,\sigma'_m$，就直接用：
+
+\keyformula{
+  n_y=\frac{S_y}{\sigma'_a+\sigma'_m}
+}{
+组合载荷下检查 first-cycle yielding / guarding against yielding；23--24 Q4 后半问直接套这个。
+}
+\symbolnote{$\sigma'_a,\sigma'_m$：von Mises 等效交变/中值应力；$S_y$：材料屈服强度；$n_y$：防止第一循环屈服的安全系数。}
+
+\noindent\examtag{考场触发词}
+题目出现 \textbf{guarding against yielding}、\textbf{static yielding}、\textbf{localized yielding}、\textbf{first-cycle yielding}，就找 $S_y$，再把最大等效应力写成 $\sigma'_a+\sigma'_m$。若刚刚求出了满足 Goodman 的最大载荷 $P$，要把这个 $P$ 代回 $\sigma'_a,\sigma'_m$，再算对应的 $n_y$。
+
+\section{疲劳题通用步骤}
+
+\begin{enumerate}
+  \item 找临界截面：弯矩大、扭矩存在、外表面、应力集中位置。
+  \item 由载荷历史求 $\sigma_{\max},\sigma_{\min}$，转成 $\sigma_a,\sigma_m$。
+  \item 修正耐久极限 $S_e$。
+  \item 根据缺口和圆角确定 $K_f,K_{fs}$。
+  \item 单一载荷用 Goodman/Gerber/Soderberg/ASME；组合载荷先转 von Mises 等效交变/中值应力。
+  \item 判断 $n$ 是否满足要求；若不满足，增大直径、减小应力集中、提高表面质量或换材料。
+\end{enumerate}
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{循环应力中 $\sigma_m,\sigma_a,\sigma_{\max},\sigma_{\min}$ 的定义。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Soderberg、Modified Goodman、Gerber、ASME-elliptic 疲劳失效准则；23--24 Q1(2) 画图题照这张图记。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{First-cycle yielding：用 $n_y=S_y/(\sigma_a+|\sigma_m|)$ 检查 Langer static yield。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{组合载荷路线图：先算 $\sigma'_a,\sigma'_m$，再用 $\sigma'_a+\sigma'_m=S_y/n$ 检查 yielding。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{疲劳失效准则公式表：把安全系数 $n$ 代入 $\sigma_a$ 和 $\sigma_m$ 后的形式。}
+\end{figure}

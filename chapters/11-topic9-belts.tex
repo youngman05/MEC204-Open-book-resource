@@ -1,0 +1,312 @@
+\chapter{Topic 9：带传动与柔性传动}
+
+\section{题型识别}
+
+\sourcepage{Topic 9, pages 6--10, 18--28, 34--49；Past papers 2022--23 Q1}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item flexible mechanical elements、belt、chain、rope；
+  \item flat belt、V-belt、timing belt；
+  \item tight side tension、loose side tension、initial tension；
+  \item belt speed、centrifugal tension、slip、wrap angle；
+  \item advantages/disadvantages of flexible drives。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 9 的关键词先判断是概念题、平带张力题，还是 V 带选型题。V 带选型一定要看设计功率和单根允许功率。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{flexible drive} / \textit{flexible mechanical elements}
+& 柔性传动 / 柔性机械元件
+& 多为概念题；回答优缺点：吸振、长中心距、低成本，但会打滑、需张紧、寿命有限。\\
+\textit{flat belt}
+& 平带
+& 多走紧边/松边张力、功率和欧拉摩擦关系；通常不用 V 带选型表。\\
+\textit{V-belt}
+& V 带
+& 可能需要选型；先算设计功率 $H_d$，再查每根允许功率 $H_a$，最后 $N_b=\lceil H_d/H_a\rceil$。\\
+\textit{timing belt}
+& 同步带 / 齿形带
+& 概念题强调不明显打滑、速度比稳定、靠齿啮合。\\
+\textit{tight side tension} / \textit{slack side tension}
+& 紧边张力 / 松边张力
+& 记作 $F_1,F_2$；功率来自有效拉力差 $P=(F_1-F_2)V$。\\
+\textit{initial tension}
+& 初张力
+& 用来分配紧边/松边张力；低速忽略离心张力时可由 $F_i$ 和张力差求 $F_1,F_2$。\\
+\textit{wrap angle}
+& 包角
+& 欧拉公式里必须用 rad；角度制先换算，$180^\circ=\pi$ rad。\\
+\textit{centrifugal tension}
+& 离心张力
+& 高速时用 $F_c=mV^2$；会占用许用张力，摩擦式中用 $F_1-F_c,F_2-F_c$。\\
+\textit{pitch length} / \textit{center distance}
+& 节线长度 / 中心距
+& 看 Topic 9 p.37；用带长公式或标准 pitch length 反求 $C$。\\
+\textit{service factor} / \textit{design power}
+& 服务系数 / 设计功率
+& $H_d=K_sH_{\text{nom}}$；$K_s$ 按驱动机和从动工况查。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+带传动题主要有两套：几何可用 mm，功率/速度关系通常用 SI 基本组合。
+
+\begin{itemize}
+  \item 带长、中心距、带轮直径若都用 mm，带长公式可直接输出 mm。
+  \item 功率公式 $P=(F_1-F_2)V$ 中，若 $F$ 用 N、$V$ 用 m/s，则 $P$ 用 W；kW 要乘 $1000$ 变 W。
+  \item 扭矩 $T=(F_1-F_2)d/2$：若 $d$ 用 mm，$T$ 是 N\,mm；若 $d$ 用 m，$T$ 是 N\,m。
+  \item 欧拉公式里的包角 $\phi$ 必须用 rad；角度制要先换算，$180^\circ=\pi$ rad。
+\end{itemize}
+
+\section{Topic 9 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$L$ & 带长/belt length & 由中心距和带轮直径公式算；或标准带表选。\textcolor{blue}{求值见公式 (11.1)} & 带传动几何设计 \\
+$C$ & 中心距/center distance & 题目给；或由带长反求/迭代。\textcolor{blue}{用于公式 (11.1)} & 带长公式、布置设计 \\
+$D,d$ & 大/小带轮直径 & 题目给或选型得到。\textcolor{blue}{带长见公式 (11.1)} & 带长、速度比、带速 \\
+$F_i$ & 初张力/initial tension & 题目给或设计设定 & 紧边/松边张力关系 \\
+$F_1$ & 紧边张力/tight-side tension & 由张力关系、功率或摩擦条件求。\textcolor{blue}{见公式 (11.2)--(11.4)} & 功率传递、轴载荷 \\
+$F_2$ & 松边张力/loose-side tension & 与 $F_1$ 联立求。\textcolor{blue}{见公式 (11.2)--(11.4)} & 功率传递、摩擦条件 \\
+$\Delta F$ & 传递扭矩造成的半张力差 & 由 $F_1-F_2$ 的一半理解。\textcolor{blue}{求值见公式 (11.2)} & 从初张力得到紧/松边张力 \\
+$F_c$ & 离心张力/centrifugal tension & 由 $F_c=mV^2$ 计算。\textcolor{blue}{见 11.7 小节未编号式} & 高速带传动张力修正 \\
+$m$ & 带单位长度质量 & 题目给或带型表给 & 离心张力公式 \\
+$V$ & 带速/belt speed & 由带轮转速和直径算 & 功率公式、离心张力 \\
+$T$ & 带轮扭矩 & 题目给；或由功率和转速算 & $T=(F_1-F_2)d/2$ \\
+$P$ 或 $H$ & 传递功率 & 题目给；或由有效拉力和带速算。\textcolor{blue}{求值见公式 (11.3)} & $P=(F_1-F_2)V$ \\
+$\mu$ & 摩擦系数 & 题目给或表给。\textcolor{blue}{用于公式 (11.4)} & 平带摩擦公式 \\
+$\phi$ & 包角/wrap angle，单位 rad & 几何计算或题目给。\textcolor{blue}{用于公式 (11.4)} & $F_1/F_2=e^{\mu\phi}$ \\
+$e$ & 自然常数，不是齿轮 train value & 数学常数 & 摩擦指数公式 \\
+$N_b$ & 所需 V 带根数 & 由设计功率除以单根允许功率并向上取整 & V 带选型 \\
+$H_d$ & 设计功率/design power & 题目功率乘服务系数得到 & V 带根数计算 \\
+$H_a$ & 每根带允许功率 & 查 V 带表得到 & V 带根数计算 \\
+\bottomrule
+\end{longtable}
+\lookuptip{V 带题若要求选型，先看本章 V 带设计速查下方的 Topic 9 p.38/p.47 PPT 页。先按小带轮转速、带型和小带轮直径找基础每根允许功率 $H_a$；再按标准带长、包角或服务条件读修正系数。若题目只问平带张力/功率，通常不用查 V 带表。}
+
+\section*{计算题主流程：带传动几何、张力与功率}
+
+\noindent\examtag{总原则}
+带传动题先建立几何和速度，再用功率得到有效拉力，最后用初张力/摩擦/离心条件分出紧边和松边张力。
+
+\begin{enumerate}
+  \item \textbf{先算带长或中心距。}
+  开口带常用：
+  \[
+  L=2C+\frac{\pi}{2}(D+d)+\frac{(D-d)^2}{4C}.
+  \]
+
+  \item \textbf{算带速。}
+  由小带轮或主动轮：
+  \[
+  V=\frac{\pi d n}{60}.
+  \]
+  注意 $d$ 用 m 时 $V$ 才是 m/s。
+
+  \item \textbf{由功率求有效拉力差。}
+  \[
+  P=(F_1-F_2)V.
+  \]
+  所以先得到 $F_1-F_2$。
+
+  \item \textbf{若给初张力，用初张力分配紧边/松边。}
+  低速忽略离心张力时：
+  \[
+  F_1=F_i+\frac{\Delta F}{2},\qquad
+  F_2=F_i-\frac{\Delta F}{2}.
+  \]
+
+  \item \textbf{若受摩擦限制，用欧拉公式。}
+  \[
+  \frac{F_1}{F_2}=e^{\mu\phi}.
+  \]
+  包角 $\phi$ 必须用 rad。
+
+  \item \textbf{高速时再加离心张力修正。}
+  \[
+  F_c=mV^2.
+  \]
+  离心张力会降低可用于传递功率的有效摩擦能力。
+
+  \item \textbf{V 带选型最后做。}
+  先算设计功率 $H_d$，再用每根带允许功率 $H_a$ 求根数并向上取整：
+  \[
+  N_b=\left\lceil\frac{H_d}{H_a}\right\rceil.
+  \]
+\end{enumerate}
+
+\section{柔性传动优缺点}
+
+\begin{tabularx}{\textwidth}{@{}XX@{}}
+\toprule
+优点 & 缺点 \\
+\midrule
+适合长中心距传动，比长轴和齿轮布置更灵活 & 可能打滑，速度比不如齿轮精确 \\
+吸振、缓冲冲击，运行较平稳 & 需要张紧，初张力会增加轴和轴承载荷 \\
+成本低，维护方便，过载时可打滑保护系统 & 受温度、磨损、老化影响，寿命有限 \\
+V 带和同步带可实现较大功率密度 & 高速时离心张力影响明显 \\
+\bottomrule
+\end{tabularx}
+
+往年概念题若问 flexible drive 的优缺点，按上表组织回答即可。
+
+\section{常见带型}
+
+\begin{itemize}
+  \item \textbf{平带}：适合高速和较长中心距，可允许一定打滑。
+  \item \textbf{圆带}：轻载、小功率。
+  \item \textbf{V 带}：靠楔紧效应提高摩擦能力，常用于中等到较大功率。
+  \item \textbf{同步带}：有齿，不明显打滑，角速度比稳定，不需要很大初张力。
+\end{itemize}
+
+\section{带长与中心距}
+
+\sourcepage{Topic 9, pages 16--17}
+
+开式带传动常用近似：
+
+\keyformula{
+  L\approx 2C+\frac{\pi}{2}(D+d)+\frac{(D-d)^2}{4C}
+}{
+由大、小带轮直径 $D,d$ 和中心距 $C$ 估算带长。
+}
+\symbolnote{$L$：带长；$C$：中心距；$D$：大带轮直径；$d$：小带轮直径。}
+\lookuptip{V 带题里的标准带长、pitch length 和中心距关系直接看下面 Topic 9 p.37；已知标准 pitch length 时，用这页的中心距关系反求/迭代 $C$，并检查 $D<C<3(D+d)$ 一类经验范围。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 9 p.37：V 带 pitch length 与中心距；已知标准带长时按这页反求或检查 $C$。}
+\end{figure}
+
+V 带中心距不宜过大，课件经验：$C$ 不应超过 $3(D+d)$，否则松边振动会缩短寿命。
+
+\section{平带张力与功率}
+
+\sourcepage{Topic 9, pages 18--28}
+
+紧边张力和松边张力：
+
+\[
+F_1=F_i+F_c+\Delta F,\qquad
+F_2=F_i+F_c-\Delta F.
+\]
+\symbolnote{$F_i$：初张力；$F_c$：离心张力；$\Delta F$：传递扭矩造成的张力增减量。}
+
+因此：
+
+\keyformula{
+  F_1-F_2=2\Delta F
+}{
+由张力差求传递扭矩和功率。
+}
+\symbolnote{$F_1$：紧边张力；$F_2$：松边张力；$\Delta F$：由传递扭矩引起的半张力差。}
+
+扭矩：
+
+\[
+T=(F_1-F_2)\frac{d}{2}.
+\]
+\symbolnote{$T$：带轮扭矩；$d$：带轮直径；$F_1-F_2$：紧边与松边张力差。}
+
+功率：
+
+\keyformula{
+  P=(F_1-F_2)V
+}{
+SI 制下 $P$ 用 W，张力用 N，带速 $V$ 用 m/s。
+}
+\symbolnote{$P$：传递功率；$V$：带速；$F_1-F_2$：有效拉力。}
+
+欧拉带摩擦关系：
+
+\keyformula{
+  \frac{F_1-F_c}{F_2-F_c}=e^{\mu\phi}
+}{
+临界打滑条件；$\phi$ 是包角，单位必须用弧度。低速时可忽略 $F_c$。
+}
+\symbolnote{$F_c$：离心张力；$\mu$：摩擦系数；$\phi$：包角，单位 rad；$e$：自然常数。}
+\lookuptip{V 带的摩擦式和离心张力修正看下面 Topic 9 p.41；公式形状和平带相同，但 V 带靠楔角提高有效摩擦能力。读图时先确认题目是否要求考虑 $F_c$，低速或未给单位长度质量时通常不主动加。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 9 p.41：V 带摩擦关系、离心张力与有效传递力；需要时把 $F_c$ 从紧/松边张力中扣掉。}
+\end{figure}
+
+\section{离心张力}
+
+高速带传动必须考虑离心张力：
+
+\[
+F_c=mV^2
+\]
+\symbolnote{$m$：带的单位长度质量；$V$：带速；$F_c$：离心张力。}
+
+其中 $m$ 是单位长度质量。离心张力不传递功率，但占用带的许用张力，使可用于传递扭矩的张力差减少。
+
+\section{V 带设计速查}
+
+\sourcepage{Topic 9, pages 34--49}
+
+V 带分析通常按厂家表格：
+
+\begin{enumerate}
+  \item 由工况得到设计功率 $H_d=K_sH_{\text{nom}}$。
+  \item 选带型和带轮直径。
+  \item 查每根带允许功率 $H_a$，包括长度修正、包角修正等。
+  \item 求需要带数：
+  \[
+  N_b=\left\lceil\frac{H_d}{H_a}\right\rceil.
+  \]
+  \symbolnote{$N_b$：所需 V 带根数；$H_d$：设计功率；$H_a$：每根带允许功率；$\lceil\ \rceil$：向上取整。}
+  \item 检查带速、中心距、带长和寿命。
+\end{enumerate}
+\lookuptip{$K_s$ 或 service factor 看下面 Topic 9 p.38 的 V 带设计功率流程；按驱动机类型和从动机械工况找交叉格。$H_a$ 查单根 V 带额定功率表：按 belt section、small sheave diameter、rpm 找行列；长度修正和包角修正分别查对应 correction factor 表，最后把修正后的每根允许功率用于 $N_b=\lceil H_d/H_a\rceil$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 9 p.38：V 带选型核心公式；先求设计功率 $H_d$，再用修正后的每根允许功率 $H_a$ 求带数。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 9 p.47：V 带分析步骤总览；按设计功率、带型、带长/包角修正和带数检查的顺序走。}
+\end{figure}
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{带轮上的紧边张力、松边张力、初张力和离心张力。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{平带传动分析步骤。}
+\end{figure}

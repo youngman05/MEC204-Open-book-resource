@@ -1,0 +1,626 @@
+\chapter{Topic 7：轴承与润滑}
+
+\section{题型识别}
+
+\sourcepage{Topic 7 Bearing 1, pages 23--72, 80--86；Past papers 2022--23 Q4, 2024--25 Q6}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item bearing life、$L_{10}$、$C_{10}$、rating life、reliability；
+  \item ball bearing、cylindrical roller bearing、tapered roller bearing；
+  \item radial load $F_r$、thrust load $F_a$、equivalent radial load $F_e$；
+  \item constrained housing、direct-mounted tapered roller bearings；
+  \item oil lubrication、grease lubrication、viscosity ratio。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 7 的关键词会直接决定你走“球轴承 Table 11--1”还是“圆锥滚子 Timken 分支”。先判断轴承类型，再算 $F_e$，最后才算 $C_{10}$。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{deep-groove ball bearing} / \textit{ball bearing}
+& 深沟球轴承 / 球轴承
+& 寿命指数 $a=3$；若有 $F_a$，用 Table 11--1 的 $F_a/C_0\to e,Y_2$ 流程。\\
+\textit{tapered roller bearing}
+& 圆锥滚子轴承
+& 寿命指数 $a=10/3$；先算诱导轴向力 $F_i=0.47F_r/K$，再按 Timken 分支求 $F_e$。\\
+\textit{radial load} / \textit{thrust load}
+& 径向载荷 / 轴向载荷
+& 分别记为 $F_r,F_a$；球轴承先合成 $F_e=XVF_r+YF_a$。\\
+\textit{equivalent radial load}
+& 等效径向载荷
+& 这是寿命公式里的设计载荷 $F_D$；不要跳过 $F_e$ 直接把 $F_r$ 代进 $C_{10}$。\\
+\textit{basic static load rating} / \textit{C0}
+& 基本静载荷额定值
+& 球轴承 Table 11--1 的入口是 $F_a/C_0$；若未知型号，需从目录暂选后迭代。\\
+\textit{Table 11-1} / \textit{equivalent radial load factors}
+& 球轴承等效径向载荷系数表
+& 用 $F_a/C_0$ 找行，读 $e,Y_2$；再比较 $F_a/(VF_r)$ 与 $e$。\\
+\textit{Table 11-2} / \textit{bearing catalog}
+& 轴承目录表
+& 算出所需 $C_{10}$ 后选第一个 $C_{10,\text{catalog}}\ge C_{10,\text{required}}$ 的型号。\\
+\textit{reliability} / \textit{Weibull parameters}
+& 可靠性 / Weibull 参数
+& 若题目要求 $R_D$，用可靠性修正公式；Manufacturer 1 对圆锥滚子，Manufacturer 2 对球/直滚子。\\
+\textit{constrained housing}
+& 约束式壳体 / 受限安装
+& 多见于圆锥滚子成对安装；先判断外部轴向载荷方向，再决定 A/B 哪个轴承承担净轴向载荷。\\
+\textit{oil lubrication} / \textit{grease lubrication}
+& 油润滑 / 脂润滑
+& 概念题比较散热、高速能力、密封维护；选油时关注黏度比 $\kappa=\nu/\nu_1$。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+轴承题的核心单位是 \textbf{N 和 rev}；寿命公式里 $L_D/L_R$ 是同单位寿命之比，本身无单位。
+
+\begin{itemize}
+  \item 载荷 $F_r,F_a,F_e,F_D,C_{10},C_0$ 必须同单位，考试表格常同时给 N 和 lbf，优先读 N 列。
+  \item 设计寿命若给小时，先算小时数 $\mathcal{L}_D$，再用 $L_D=60\mathcal{L}_D n_D$ 换成 rev。
+  \item $L_D$ 和 $L_R$ 必须都用 rev；例如 $10^6$ rev、$90\times10^6$ rev。
+  \item 可靠性 $R_D$、Weibull 参数、$X,Y,e,V,K$ 等是系数或表值，不做长度/力单位换算。
+\end{itemize}
+
+\section{Topic 7 符号与数值速查表}
+
+\sourcepage{Topic 7 Bearing 1, pages 28--72, 80--86；Topic 7 Bearing 2, pages 12--29}
+
+本章符号很多，先用这张表判断“这个量从哪里来”。做题时优先按顺序查：题目给定值 $\rightarrow$ 题目附表/目录表 $\rightarrow$ 本章默认值/公式计算。
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$F_D$ & 设计等效载荷；bearing life 公式里真正作用在轴承上的载荷 & 通常取 $F_D=F_e$；若只有纯径向载荷，可近似取 $F_D=F_r$。\textcolor{blue}{求 $F_e$ 见公式 (9.4)/(9.6)} & 代入 $C_{10}$ 寿命选型公式 \\
+$F_R$ & 额定工况载荷；在选型公式中通常等同于 $C_{10}$ & 厂家目录/轴承表给出，或者通过公式反求所需值。\textcolor{blue}{反推关系见公式 (9.1)/(9.2)} & 从 $F_1L_1^{1/a}=F_2L_2^{1/a}$ 推到 $C_{10}$ \\
+$C_{10}$ & 基本额定动载荷，90\% 可靠性基准下的目录额定动载荷 & 最终要从公式算所需值，再到目录表选一个不小于它的轴承。\textcolor{blue}{求值见公式 (9.2)/(9.3)} & 轴承寿命选型核心结果 \\
+$C_0$ & 基本静载荷；抵抗永久变形的静载荷能力 & 已知型号题会给；未知型号题从暂选目录表读出并迭代 & 算 $F_a/C_0$，查 Table 11--1 的 $e,Y_2$ \\
+$L_D$ & 设计寿命总转数，desired design life & 题目工作时间和转速换算；$L_D=60\mathcal{L}_D n_D$。\textcolor{blue}{再代入公式 (9.2)/(9.3)} & $C_{10}=F_D(L_D/L_R)^{1/a}$ \\
+$\mathcal{L}_D$ & 设计小时寿命，单位 h & 题目给 h/day、days/week、years；默认 $1$ year $=52$ weeks。\textcolor{blue}{换 $L_D$ 见 9.4 小节} & 先算小时，再换成 $L_D$ \\
+$L_R$ & 厂家目录额定寿命，catalog rating life & 题目直接给优先；或按 manufacturer 表根据轴承类型选。\textcolor{blue}{用于公式 (9.2)/(9.3)} & 分母参考寿命，计算 $L_D/L_R$ 或 $x_D$ \\
+$L_{10}$ & 10\% 失效概率/90\% 可靠性的额定寿命概念 & 厂家目录标准，不需要自己发明 & 说明 $C_{10}$ 默认可靠性基准 \\
+$a$ & 寿命指数 & 球轴承 $a=3$；滚子轴承 $a=10/3$。\textcolor{blue}{用于公式 (9.2)/(9.3)} & $C_{10}$ 公式外的指数 $1/a$ \\
+$1/a$ & 寿命公式外面的指数 & 球轴承 $1/3$；滚子轴承 $3/10$。\textcolor{blue}{用于公式 (9.2)/(9.3)} & 普通和可靠性修正的 $C_{10}$ 公式 \\
+$a_f$ & 应用系数/application factor & 题目给；没给通常按 $1$ 处理。\textcolor{blue}{用于公式 (9.3)} & 可靠性修正 $C_{10}$ 公式前的倍率 \\
+$R_D$ & 目标可靠性/design reliability & 题目给；若没给，通常使用目录默认 90\% 基准。\textcolor{blue}{用于公式 (9.3)} & Weibull 可靠性修正 \\
+$R_{\text{system}}$ & 多轴承系统总可靠性 & 题目给系统可靠性要求时使用。\textcolor{blue}{先按 9.5 小节换成 $R_i$} & 用 $R_i=R_{\text{system}}^{1/N}$ 分配到每个轴承 \\
+$R_i$ & 单个轴承需要达到的可靠性 & 由系统可靠性和轴承数量 $N$ 计算。\textcolor{blue}{作为 $R_D$ 进公式 (9.3)} & 再作为 $R_D$ 进入单个轴承选型 \\
+$x_D$ & 寿命倍率，$x_D=L_D/L_R$ & 由 $L_D$ 和 $L_R$ 计算。\textcolor{blue}{用于公式 (9.3)} & Weibull 可靠性公式里的寿命项 \\
+$x_0,\theta,b$ & Weibull 寿命分布参数 & 题目直接给优先；或按 manufacturer 表选。\textcolor{blue}{用于公式 (9.3)} & 高于 90\% 可靠性时修正 $C_{10}$ \\
+$F_r$ & 径向载荷/radial load & 由受力分析或题目给定 & 算球轴承/圆锥滚子轴承的 $F_e$ \\
+$F_a$ & 轴向载荷/thrust load & 由受力分析或题目给定 & 算 $F_a/(VF_r)$、$F_a/C_0$ 和 $F_e$ \\
+$F_e$ & 等效径向载荷/equivalent radial load & 由 $F_r,F_a,V,X,Y$ 或圆锥滚子公式算出。\textcolor{blue}{球轴承见公式 (9.4)，圆锥见 (9.6)} & 通常就是后续寿命公式里的 $F_D$ \\
+$V$ & 旋转系数/rotation factor & 内圈旋转或外圈静止取 $1$；外圈旋转或内圈静止取 $1.2$。\textcolor{blue}{用于公式 (9.4)} & 球轴承 $F_e=XVF_r+YF_a$ \\
+$X,Y$ & 径向/轴向载荷系数 & 查题目表或目录表；球轴承高推力分支常见 $X_2=0.56$。\textcolor{blue}{用于公式 (9.4)} & 等效径向载荷公式 \\
+$X_1,Y_1$ & 球轴承低推力分支系数 & Table 11--1；常见低推力分支 $X_1=1,Y_1=0$。\textcolor{blue}{分支判断见 9.6 小节} & 若 $F_a/(VF_r)\le e$，用低推力分支 \\
+$X_2,Y_2$ & 球轴承高推力分支系数 & 用 $F_a/C_0$ 查 Table 11--1；夹在两行中间时线性插值。\textcolor{blue}{代入公式 (9.4)} & 若 $F_a/(VF_r)>e$，算 $F_e=X_2VF_r+Y_2F_a$ \\
+$e$ & 判断低/高推力分支的阈值 & 用 $F_a/C_0$ 查 Table 11--1；必要时线性插值 & 比较 $F_a/(VF_r)$ 与 $e$ \\
+$F_a/C_0$ & 轴向载荷相对静载能力的比例 & 由题目/暂选轴承的 $C_0$ 计算 & Table 11--1 的入口值 \\
+$K_A,K_B$ & 圆锥滚子轴承 A/B 的系数 & 题目/目录给；初选可用普通圆锥滚子 $K=1.5$，大锥角 $K=0.75$。\textcolor{blue}{用于公式 (9.5)/(9.6)} & 判断诱导轴向力和圆锥滚子轴承 $F_e$ \\
+$0.4$ & Timken 圆锥滚子等效径向载荷公式里的径向系数 & 课件公式给定。\textcolor{blue}{用于公式 (9.6)} & $F_e=0.4F_r+KF_a$ \\
+$F_e\ge F_r$ & 圆锥滚子轴承等效载荷下限 & 课件规定；若算得小于 $F_r$，直接取 $F_r$。\textcolor{blue}{见公式 (9.6)} & 圆锥滚子轴承选型防漏项 \\
+$\kappa$ & 黏度比/viscosity ratio & $\kappa=\nu/\nu_1$ 计算 & 判断润滑膜是否可靠 \\
+$\nu$ & 工作温度下实际运动黏度 & 由润滑油数据或题目给定 & 算 $\kappa$ \\
+$\nu_1$ & 轴承所需参考黏度 & 查图/表或题目给定 & 算 $\kappa$ \\
+$\kappa>2\sim4$ & 较可靠润滑膜的经验范围 & 课件经验值 & 润滑概念题/选油判断 \\
+\midrule
+\multicolumn{4}{@{}l@{}}{\textcolor{blue}{\textbf{Tapered roller bearings 专用参数（圆锥滚子轴承）}}} \\
+\textcolor{blue}{$F_{rA},F_{rB}$} & \textcolor{blue}{A/B 两个圆锥滚子轴承上的径向载荷} & \textcolor{blue}{由轴、齿轮和支座反力分析求出} & \textcolor{blue}{先算诱导轴向力 $F_{iA},F_{iB}$，再算 $F_{eA},F_{eB}$} \\
+\textcolor{blue}{$F_{iA},F_{iB}$} & \textcolor{blue}{A/B 轴承由径向载荷诱导出的轴向推力，induced thrust} & \textcolor{blue}{Topic 7 p.67；求值见公式 (9.5)} & \textcolor{blue}{和外部轴向载荷 $F_{ae}$ 一起判断哪一个轴承承担净轴向载荷} \\
+\textcolor{blue}{$F_{ae}$} & \textcolor{blue}{外部轴向载荷，external axial load} & \textcolor{blue}{题目受力图给定方向和大小} & \textcolor{blue}{用于比较 $F_{iA}\le F_{iB}+F_{ae}$ 还是 $F_{iA}>F_{iB}+F_{ae}$} \\
+\textcolor{blue}{$F_{eA},F_{eB}$} & \textcolor{blue}{A/B 轴承各自的等效径向载荷；课件里容易误读成 ``F2A/F2B'' 的符号实际是 $F_{eA},F_{eB}$} & \textcolor{blue}{Topic 7 p.71；分支求值见 9.7 小节，Timken 基础式见公式 (9.6)} & \textcolor{blue}{分别作为 A/B 轴承的 $F_D$ 进入 $C_{10}$ 选型；若算得小于对应 $F_r$，取 $F_e=F_r$} \\
+\bottomrule
+\end{longtable}
+
+\section*{计算题主流程：先算等效载荷，再选轴承}
+
+\noindent\examtag{总原则}
+轴承题不要一上来就代 $C_{10}$。寿命公式里的 $F_D$ 通常就是等效径向载荷 $F_e$，所以必须先把载荷合成为 $F_e$，再进入寿命选型。
+
+\begin{enumerate}
+  \item \textbf{先判断轴承类型。} 球轴承/角接触球轴承走 Table 11--1 的 $F_a/C_0$、$e$、$Y_2$ 流程；圆锥滚子轴承走诱导轴向力 $F_i$ 和 Timken 分支流程。
+
+  \item \textbf{由受力分析得到载荷。}
+  \[
+  F_r,\quad F_a
+  \]
+  球轴承题通常直接用 $F_r,F_a$；圆锥滚子轴承题要分别得到 $F_{rA},F_{rB}$ 和外部轴向载荷 $F_{ae}$。
+
+  \item \textbf{球轴承：先查表决定 $F_e$。}
+  \[
+  \frac{F_a}{C_0}\Longrightarrow e,Y_2,\qquad
+  \frac{F_a}{VF_r}\le e \Rightarrow F_e=VF_r,
+  \]
+  \[
+  \frac{F_a}{VF_r}>e \Rightarrow F_e=X_2VF_r+Y_2F_a.
+  \]
+  若未知型号导致 $C_0$ 未知，先暂选/假设，算出候选轴承后再回代迭代。
+
+  \item \textbf{圆锥滚子轴承：先算诱导轴向力，再得 $F_{eA},F_{eB}$。}
+  \[
+  F_{iA}=\frac{0.47F_{rA}}{K_A},\qquad
+  F_{iB}=\frac{0.47F_{rB}}{K_B}.
+  \]
+  再根据 $F_{iA}\le F_{iB}+F_{ae}$ 或 $F_{iA}>F_{iB}+F_{ae}$ 选择 A/B 分支，最后检查 $F_e\ge F_r$。
+
+  \item \textbf{把等效载荷送入寿命公式。}
+  \[
+  F_D=F_e
+  \]
+  对 A/B 两个圆锥滚子轴承则分别取 $F_{D,A}=F_{eA}$、$F_{D,B}=F_{eB}$。
+
+  \item \textbf{把工作时间换成总转数。}
+  \[
+  \mathcal{L}_D=h\,d\,52\,Y,\qquad
+  L_D=60\mathcal{L}_D n_D.
+  \]
+
+  \item \textbf{算所需额定动载荷。} 普通 90\% 可靠性：
+  \[
+  C_{10}=F_D\left(\frac{L_D}{L_R}\right)^{1/a}.
+  \]
+  若题目给 $R_D$ 和 Weibull 参数，再用可靠性修正式。
+
+  \item \textbf{查目录选轴承并回代。} 选择目录中 $C_{10,\text{catalog}}\ge C_{10,\text{required}}$ 的型号；若该型号影响 $C_0$ 或 $K$，回到 $F_e$ 步骤验算。
+\end{enumerate}
+
+\section{轴承类型速查}
+
+\begin{tabularx}{\textwidth}{@{}lX>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+类型 & 适用载荷和特点 & Topic 7 PPT 页码 \\
+\midrule
+深沟球轴承 & 中等径向载荷，可承受小轴向载荷，高速常用 & 看结构图：Bearing 1 p.14；球轴承选型/等效径向载荷：p.40--46；例题：p.46--62 \\
+圆柱滚子轴承 & 大径向载荷，通常不能承受轴向载荷 & 看类型图：Bearing 1 p.12, p.15, p.63 \\
+角接触球轴承 & 径向载荷 + 较明显轴向载荷 & 看结构图：Bearing 1 p.14；选型例题：p.46--62 \\
+圆锥滚子轴承 & 大径向载荷 + 大轴向载荷，常成对安装 & 看类型图：Bearing 1 p.15, p.63；结构/安装/诱导轴向力：p.64--72；constrained housing 例题：p.80--86 \\
+滑动/流体轴承 & 可承受高速或重载，但润滑设计更重要 & 润滑部分：Bearing 2 p.12--29 \\
+\bottomrule
+\end{tabularx}
+
+\noindent\examtag{看图优先页}
+如果只是想快速看图片：深沟球轴承直接翻 Topic 7 Bearing 1 p.14；圆锥滚子轴承先翻 p.15 或 p.63，看完结构后再翻 p.64--72 看成对安装、诱导轴向力和等效径向载荷公式。
+
+\section{载荷--寿命关系}
+
+\sourcepage{Topic 7 Bearing 1, pages 28--35}
+
+\keyformula{
+  F_1 L_1^{1/a}=F_2 L_2^{1/a}
+}{
+  滚动轴承载荷与寿命换算；用于由设计寿命反推所需额定动载荷。
+}
+\symbolnote{$F_1,F_2$：两个工况下的等效载荷；$L_1,L_2$：对应寿命，通常用转数；$a$：寿命指数，球轴承取 $3$，滚子轴承取 $10/3$。}
+
+\noindent\examtag{符号对应}
+上式是通用的两工况换算。做选型题时通常把它改写为：
+\[
+F_1=F_D,\quad L_1=L_D,\quad F_2=C_{10}=F_R,\quad L_2=L_R.
+\]
+也就是说，$L_D$ 是题目要求的设计寿命总转数，$L_R$ 是厂家目录规定的 rating life（目录额定寿命）总转数，不是你自己再选的设计寿命。多数轴承目录取 $L_R=10^6$ rev，也就是 $L_{10}=L_R$。
+
+\noindent\examtag{别把 $L_D$ 和 $L_R$ 混掉}
+通用公式里的 $L_2$ 在轴承选型题中就是 $L_R$。它表示厂家用来定义额定动载荷 $C_{10}$ 的\textbf{参考额定寿命}，不是题目要求机器实际工作的寿命。
+
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+符号 & 含义 & 做题时怎么得到 \\
+\midrule
+$L_D$（也就是通用式里的 $L_1$） & 设计寿命，the desired design life & 由题目给的工作时间和转速换算，例如先算小时数，再用 $L_D=60\mathcal{L}_D n_D$ 得到总转数。\\
+$L_R$（也就是通用式里的 $L_2$） & 厂家目录额定寿命，catalog rating life / rated life & 通常直接取目录基准 $10^6$ rev；如果题目或目录特别给了其他额定寿命，再按题目给的值代入。\\
+\bottomrule
+\end{tabularx}
+
+所以普通选型公式
+\[
+C_{10}=F_D\left(\frac{L_D}{L_R}\right)^{1/a}
+\]
+可以理解为：让轴承在实际设计载荷 $F_D$ 下跑完题目要求的 $L_D$，需要选择一个在目录参考寿命 $L_R$ 下额定动载荷达到 $C_{10}$ 的轴承。
+
+指数：
+
+\[
+a=3\quad\text{球轴承},\qquad
+a=\frac{10}{3}\quad\text{滚子轴承}.
+\]
+\symbolnote{$a$：轴承寿命指数；ball bearing 用 $3$，roller bearing 用 $10/3$。}
+
+若额定寿命 $L_R=10^6$ rev，则不考虑可靠性修正时：
+
+\keyformula{
+  C_{10}=F_D\left(\frac{L_D}{L_R}\right)^{1/a}
+}{
+由设计载荷 $F_D$ 和设计寿命 $L_D$ 选择目录中的 $C_{10}$。
+}
+\symbolnote{$C_{10}$：目录额定动载荷；$F_D$：设计等效载荷；$L_D$：设计寿命；$L_R$：目录额定寿命，常为 $10^6$ rev。}
+\lookuptip{算出 $C_{10,\text{required}}$ 后看后面球轴承小节下方的 Topic 7 p.44 Table 11--2 目录页，或圆锥滚子小节下方的 Timken 目录页。按轴承类型和 bore 内径范围找候选行，再读同一行的 dynamic load rating / $C_{10}$ 列；选择第一个满足 $C_{10,\text{catalog}}\ge C_{10,\text{required}}$ 的型号。若表同时给 N 和 lbf，优先读 N 列。}
+
+\noindent\examtag{和可靠性修正公式的关系}
+上面的简单式默认使用厂家目录的 rating life 基础，也就是 $L_{10}$ / $C_{10}$ 对应的 \textbf{90\% 可靠性}。换句话说，它默认设计寿命到达时允许约 $10\%$ 的轴承失效概率；如果题目没有额外给 $R_D$、Weibull 参数或系统可靠性要求，通常就用这个简单式。
+
+如果题目要求 $R_D>0.90$，例如 $0.95$、$0.99$，就不能只用简单式，而要进入下一节的 Weibull 可靠性修正公式。轴承寿命在统计上是右偏分布，课件用 Weibull 分布描述寿命散布；修正项
+\[
+x_0+(\theta-x_0)\left(\ln\frac{1}{R_D}\right)^{1/b}
+\]
+会随目标可靠性升高而变小，放在分母后会把所需 $C_{10}$ 放大，逼迫你选择更大额定载荷的轴承。
+\symbolnote{$R_D$：目标可靠性；$x_0$：最小保证寿命参数；$\theta$：特征寿命参数；$b$：形状参数，控制寿命分布偏斜程度。}
+
+\noindent\examtag{退化关系}
+当 $R_D=0.90$ 且 $a_f=1$ 时，Weibull 修正公式会退化成
+\[
+C_{10}=F_D\left(\frac{L_D}{L_R}\right)^{1/a},
+\]
+所以两个公式不是两套互斥方法，而是同一个轴承寿命选型公式在“默认 90\% 可靠性”和“指定更高可靠性”两种情况下的写法。
+
+小时寿命换成转数。注意：题目常给“每天几小时、每周几天、几年”，工程计算默认：
+\[
+1\ \text{year}=52\ \text{weeks}.
+\]
+
+所以若题目给出 $h$ h/day、$d$ days/week、$Y$ years，则先算设计小时寿命：
+\[
+\mathcal{L}_D=h\,d\,52\,Y.
+\]
+\symbolnote{$\mathcal{L}_D$：设计寿命，单位 h；例如 22--23 Q4 的 $8$ h/day、$5$ days/week、$6$ years，对应 $\mathcal{L}_D=8\times5\times52\times6$ h。}
+
+再把小时寿命换成设计总转数：
+
+\[
+L_D=60\,\mathcal{L}_D\,n_D.
+\]
+\symbolnote{$L_D$：设计寿命总转数，单位 rev；$\mathcal{L}_D$：设计寿命，单位 h；$n_D$：设计转速，单位 rev/min。$L_R$：厂家目录额定寿命总转数，通常直接给为 $10^6$ rev；若目录用小时和额定转速给出，也可用 $L_R=60\,\mathcal{L}_R n_R$。}
+
+\section{考虑可靠性的 \texorpdfstring{$C_{10}$}{C10}}
+
+\sourcepage{Topic 7 Bearing 1, pages 31--36}
+
+\keyformula{
+  C_{10}=a_fF_D
+  \left[
+  \frac{x_D}{x_0+(\theta-x_0)\left(\ln\frac{1}{R_D}\right)^{1/b}}
+  \right]^{1/a}
+}{
+题目给可靠性 $R_D$、Weibull 参数和应用系数 $a_f$ 时使用。
+}
+\symbolnote{$a_f$：应用系数；$R_D$：目标可靠性；$x_D=L_D/L_R$：寿命倍率；$x_0,\theta,b$：Weibull 分布参数；其余符号同上。}
+
+\symbolnote{$a$：寿命指数。球轴承（ball bearing）取 $a=3$，所以公式外面的指数 $1/a=1/3$；滚子轴承（roller bearing）取 $a=10/3$，所以 $1/a=3/10$。}
+\lookuptip{公式里的 $a_f,R_D$ 通常由题目正文给；$L_R,x_0,\theta,b$ 直接看下面 Topic 7 p.32 的 Weibull / Two Manufacturers 参数表。Manufacturer 1 对应圆锥滚子轴承；Manufacturer 2 对应球轴承或圆柱滚子轴承；若题目正文直接给参数，以正文为准。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 7 p.32：Table 11--6 Weibull 参数；圆锥滚子轴承读 Manufacturer 1，球轴承/直滚子轴承读 Manufacturer 2。}
+\end{figure}
+
+\noindent\examtag{怎么选 $L_R$ 和 Weibull 参数}
+先看题目有没有\textbf{直接给} $L_R,x_0,\theta,b$。如果题目正文直接给了参数，例如 22--23 Q4 深沟球轴承题给 $L_R=10^6$ rev、$x_0=0.02,\theta=4.459,b=1.483$，就直接用题目给的，不再从 manufacturer 表重新选。
+
+如果题目只给 Table 11--6 / Table Q6--1 这类“Two Manufacturers”表，就按轴承类型选：
+
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+表中厂家 & 适用轴承类型 & 常用参数怎么代 \\
+\midrule
+Manufacturer 1 & tapered roller bearings（圆锥滚子轴承） & $L_R=90\times10^6$ rev，$x_0=0$，$\theta=4.48$，$b=1.5$。\\
+Manufacturer 2 & ball bearings and straight roller bearings（球轴承、圆柱/直滚子轴承） & $L_R=1\times10^6$ rev，$x_0=0.02$，$\theta=4.459$，$b=1.483$。\\
+\bottomrule
+\end{tabularx}
+
+\noindent\examtag{考场优先级}
+\begin{enumerate}
+  \item 题目正文直接给 $L_R,x_0,\theta,b$：直接用题目给的。
+  \item 题目只给 manufacturer 表：按轴承类型选 Manufacturer 1 或 2。
+  \item 题目没有可靠性参数：不要硬套 Weibull 修正，通常回到默认 90\% 可靠性的普通寿命公式。
+\end{enumerate}
+口诀：圆锥滚子轴承找 Manufacturer 1；球轴承/圆柱滚子轴承找 Manufacturer 2。
+
+其中：
+
+\[
+x_D=\frac{L_D}{L_R}.
+\]
+\symbolnote{$x_D$：设计寿命相对目录额定寿命的倍数；$L_R$：目录额定寿命。}
+
+若题目说 $R_D=0.90$，很多目录的 $C_{10}$ 本身就是 90\% 可靠性基础，此时公式会退化为普通寿命公式。
+
+多个轴承组成系统时：
+
+\[
+R_{\text{system}}=R_1R_2\cdots R_N.
+\]
+\symbolnote{$R_{\text{system}}$：系统总可靠性；$R_1,R_2,\ldots,R_N$：各个轴承的可靠性。}
+
+若各轴承可靠性相同：
+
+\[
+R_i=R_{\text{system}}^{1/N}.
+\]
+\symbolnote{$R_i$：每个相同轴承需要达到的可靠性；$N$：轴承数量。}
+
+\section{径向 + 轴向载荷的等效径向载荷}
+
+\sourcepage{Topic 7 Bearing 1, pages 40--46}
+
+球轴承和角接触轴承常用：
+
+\keyformula{
+  F_e=XVF_r+YF_a
+}{
+把径向载荷和轴向载荷合成为等效径向载荷；$X,Y,e$ 查目录或题目表格。
+}
+\symbolnote{$F_e$：等效径向载荷；$F_r$：径向载荷；$F_a$：轴向/推力载荷；$X,Y$：径向/轴向载荷系数；$V$：旋转系数。}
+\lookuptip{球轴承的 $X,Y,e$ 直接看下面 Topic 7 p.43 的 Table 11--1 页。入口先不是 $F_a/(VF_r)$，而是先用轴承的静载荷额定值算 $F_a/C_0$；按 $F_a/C_0$ 找行，再从同一行读 $e$ 和 $Y_2$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 7 p.43：Table 11--1 球轴承等效径向载荷系数；先用 $F_a/C_0$ 找行，再读 $e$ 和 $Y_2$。}
+\end{figure}
+
+基本判断：
+
+\[
+\frac{F_a}{VF_r}\le e \Rightarrow F_e=VF_r,
+\qquad
+\frac{F_a}{VF_r}>e \Rightarrow F_e=XVF_r+YF_a.
+\]
+\symbolnote{$e$：目录给出的判断系数；$F_a,F_r,F_e,V,X,Y$ 同上。}
+\lookuptip{比较时用上面 Table 11--1 同一行查到的 $e$。若 $F_a/(VF_r)\le e$，用表中轻轴向载荷列，通常 $X_1=1,Y_1=0$；若 $F_a/(VF_r)>e$，用重轴向载荷列，读 $X_2,Y_2$，深沟球轴承常见 $X_2=0.56$。}
+
+\noindent\examtag{旋转系数 $V$ 怎么取}
+
+\begin{itemize}
+  \item \textbf{Outer ring stationary（外圈静止）}，或 \textbf{inner ring rotates（内圈旋转）}：取 $V=1$。
+  \item \textbf{Inner ring stationary（内圈静止）}，或 \textbf{outer ring rotates（外圈旋转）}：取 $V=1.2$。
+  \item 如果题目没有特别说明，默认按最常见的 inner ring rotates（内圈旋转）、outer ring stationary（外圈静止）处理，取 $V=1$。
+\end{itemize}
+
+\noindent\examtag{Table 11--1 怎么查}
+深沟球轴承/角接触球轴承遇到 radial load + thrust load 时，Table 11--1 的入口不是直接用 $F_a$，而是先算
+\[
+\frac{F_a}{C_0}.
+\]
+\symbolnote{$C_0$：basic static load rating，基本静载荷，通常在题目或轴承目录表中给出；它表示轴承抵抗永久变形的静载荷能力。}
+\lookuptip{$C_0$ 若题目给了具体轴承型号，通常就在下面 Topic 7 p.44 Table 11--2 目录页的该型号行读取；若题目要求选未知型号，一开始没有 $C_0$，先暂选目录行得到 $C_0$，再回到上面的 Table 11--1 用新的 $F_a/C_0$ 更新 $e,Y_2$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 7 p.44：Table 11--2 球轴承目录；选型号时看 $C_{10}$，迭代 Table 11--1 时读同一行的 $C_0$。}
+\end{figure}
+
+$F_a/C_0$ 的作用是衡量轴向力相对这颗轴承自身承载能力有多严重。它在本课程里的核心用途只有一个：进入 Table 11--1，查出判断阈值 $e$ 和推力系数 $Y_2$。
+
+\begin{enumerate}
+  \item 先算 $F_a/C_0$，用它在 Table 11--1 第一列找对应行；若落在两行之间，可按课件例题做线性插值。
+  \item 从同一行读出 $e$，再比较 $\frac{F_a}{VF_r}$ 和 $e$。
+  \item 若 $\frac{F_a}{VF_r}\le e$，取 $X_1=1,\;Y_1=0$，所以 $F_e=VF_r$。
+  \item 若 $\frac{F_a}{VF_r}>e$，取表中的 $X_2$ 和 $Y_2$，通常深沟球轴承表里 $X_2=0.56$，再算 $F_e=X_2VF_r+Y_2F_a$。
+\end{enumerate}
+
+\noindent\examtag{线性插值 Linear interpolation}
+往年 22--23 Q4 和课件例题都使用这种离散表格。若你算出的 $x=F_a/C_0$ 夹在表中 $x_1$ 与 $x_2$ 之间，不要直接取最接近的一行，应写线性插值：
+\[
+y=y_1+\frac{x-x_1}{x_2-x_1}(y_2-y_1).
+\]
+\symbolnote{$x$：你算出的 $F_a/C_0$；$x_1,x_2$：表中上下两行的 $F_a/C_0$；$y$：要插值的系数，可为 $e$ 或 $Y_2$；$y_1,y_2$：表中对应两行的系数。}
+
+例如 Topic 7 p.47：$F_a/C_0=0.090$，夹在 $0.084$ 和 $0.110$ 之间。若要求 $Y_2$：
+\[
+Y_2=1.55+\frac{0.090-0.084}{0.110-0.084}(1.45-1.55)\approx1.527.
+\]
+同理，$e$ 也可按同一公式从 $0.28$ 和 $0.30$ 插值得到 $e\approx0.285$。考场上建议把插值式写出来，过程分更稳。
+
+\noindent\examtag{已知型号 vs 未知型号}
+若题目已经给出轴承型号和 $C_0$，例如 Topic 7 p.46--47 的例题，可直接算 $F_a/C_0$ 并查 $e,Y_2$。若题目要求你\textbf{选择未知型号}，一开始没有 $C_0$，所以需要迭代：先假设/选取一个 $Y_2$，算 $C_{10}$，从 Table 11--2 暂选轴承并读出该型号的 $C_0$，再用新的 $F_a/C_0$ 回到 Table 11--1 更新 $Y_2$；若最后选出的型号不变，迭代结束。
+
+\section{圆锥滚子轴承}
+
+\sourcepage{Topic 7 Bearing 1, pages 63--72, 80--86}
+
+圆锥滚子轴承会因径向载荷产生诱导轴向力，且通常成对安装。考试步骤：
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 7 p.67：圆锥滚子轴承的径向载荷、诱导轴向力和外部轴向载荷受力关系。}
+\end{figure}
+
+{\small
+\noindent\examtag{理解用：为什么要先算 $F_i$}
+圆锥滚子轴承的滚子是倾斜的，像一个受压的楔子。即使外部只给了径向载荷 $F_r$，滚子斜面也会把一部分作用“挤”成轴向推力，这个由径向载荷派生出来的推力就是诱导轴向力 $F_i$（induced thrust load）。
+
+\begin{itemize}[leftmargin=2em,itemsep=0.15em]
+  \item $F_{iA}$：Bearing A 因径向载荷产生的诱导轴向力。
+  \item $F_{iB}$：Bearing B 因径向载荷产生的诱导轴向力。
+  \item 两个圆锥滚子轴承通常对向安装，所以 $F_{iA}$ 和 $F_{iB}$ 可以理解成左右两个轴承在“拔河”。
+  \item 外部轴向载荷 $F_{ae}$ 会加入这场拔河。比较 $F_{iA}$ 与 $F_{iB}+F_{ae}$，本质上是在判断哪个轴承被压紧（squeezed），哪个轴承被放松。
+  \item 若 $F_{iA}\le F_{iB}+F_{ae}$，A 轴承承担净轴向载荷，B 轴承近似只按径向载荷算；若 $F_{iA}>F_{iB}+F_{ae}$，B 轴承承担净轴向载荷。
+\end{itemize}
+}
+
+\keyformula{
+  F_i=\frac{0.47F_r}{K},\qquad
+  F_{iA}=\frac{0.47F_{rA}}{K_A},\qquad
+  F_{iB}=\frac{0.47F_{rB}}{K_B}
+}{
+圆锥滚子轴承的诱导轴向力。
+}
+\symbolnote{$F_{rA},F_{rB}$：A/B 轴承上的径向载荷；$K_A,K_B$：A/B 轴承的几何系数，题目/目录给，初选可用普通圆锥滚子 $K=1.5$、大锥角 $K=0.75$。}
+\lookuptip{圆锥滚子轴承第一轮若还没选型号，可按题目或课件给的初值取 $K$（普通圆锥滚子常用 $1.5$，大锥角常用 $0.75$）。选出 Timken 目录行后，必须回到该行的 Factor $K$ 列读真实 $K_A,K_B$，再回代验算 $F_i,F_e,C_{10}$。}
+
+\begin{enumerate}
+  \item 根据图判断哪个轴承被外部轴向力“压紧”，标为 Bearing A。
+  \item 求两个轴承的径向反力 $F_{rA},F_{rB}$。
+  \item 估算或查表得到 $K_A,K_B$，常用初选：普通圆锥滚子 $K=1.5$，大锥角 $K=0.75$。
+  \item 判断净轴向载荷由 A 还是 B 承担。
+  \item 计算等效径向载荷，若算得 $F_e<F_r$，取 $F_e=F_r$。
+  \item 用 $F_e$ 进入 $C_{10}$ 选型，必要时迭代。
+\end{enumerate}
+
+Timken 推荐形式：
+
+\keyformula{
+  F_e=0.4F_r+KF_a,\qquad F_e\ge F_r
+}{
+圆锥滚子轴承的等效径向载荷初算。
+}
+\symbolnote{$K$：圆锥滚子轴承系数，通常由目录给出；初选可用课件建议值。}
+
+\lookuptip{圆锥滚子轴承的 Timken 分支公式直接看下面 Topic 7 p.72；先判断 A/B 哪个轴承承担净轴向载荷，再用对应分支算 $F_{eA},F_{eB}$，最后检查每个 $F_e\ge F_r$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 7 p.72：圆锥滚子轴承 Timken 等效径向载荷分支公式；按 A/B 受力方向选公式。}
+\end{figure}
+
+\noindent\examtag{Timken 公式分类使用}
+先按外部轴向载荷 $F_{ae}$ 的方向命名轴承：$F_{ae}$ 压向哪一端，就把那一端记为 Bearing A，另一端记为 Bearing B。然后先算 $F_{iA}$ 和 $F_{iB}$，再用下面两种情况选公式。
+
+\begin{enumerate}
+  \item \textbf{常规情况：A 轴承被压紧}
+
+  判断条件：
+  \[
+    F_{iA}\le F_{iB}+F_{ae}.
+  \]
+  此时 A 轴承承担净轴向载荷，B 轴承近似只承受径向载荷：
+  \[
+    F_{eA}=0.4F_{rA}+K_A(F_{iB}+F_{ae}),\qquad
+    F_{eB}=F_{rB}.
+  \]
+  理解：A 自己产生的诱导轴向力不足以抵消 B 的诱导轴向力和外部轴向载荷，所以 A 被压紧；A 用 Timken 公式，B 按纯径向载荷处理。
+
+  \item \textbf{罕见情况：B 轴承被反向压紧}
+
+  判断条件：
+  \[
+    F_{iA}>F_{iB}+F_{ae}.
+  \]
+  此时 B 轴承承担净轴向载荷，A 轴承近似只承受径向载荷：
+  \[
+    F_{eA}=F_{rA},\qquad
+    F_{eB}=0.4F_{rB}+K_B(F_{iA}-F_{ae}).
+  \]
+  理解：A 的诱导轴向力过大，反而把轴推向 B 侧，使 B 被压紧；B 用 Timken 公式，A 按纯径向载荷处理。
+\end{enumerate}
+
+\noindent\examtag{保底验算}
+无论使用哪一个变体，最后都要检查
+\[
+  F_{eA}\ge F_{rA},\qquad F_{eB}\ge F_{rB}.
+\]
+如果某个轴承算出的 $F_e$ 小于它原本的径向载荷 $F_r$，直接取 $F_e=F_r$。这是因为 Timken 式中的 $0.4F_r$ 会降低径向项；若轴向项补偿不足，初算值可能低于实际径向载荷，选型时必须用较大的那个载荷进入寿命计算。
+
+\noindent\examtag{由 $F_e$ 算两个所需 $C_{10}$}
+保底验算后，把两个轴承各自的等效径向载荷当作设计等效载荷：
+\[
+  F_{D,A}=F_{eA},\qquad F_{D,B}=F_{eB}.
+\]
+圆锥滚子轴承属于 roller bearing，所以寿命指数
+\[
+  a=\frac{10}{3},\qquad \frac{1}{a}=\frac{3}{10}.
+\]
+
+如果题目没有要求额外可靠性修正，或题目可靠性就是目录基准的 $90\%$，则分别计算：
+\[
+  C_{10,A}=F_{eA}\left(\frac{L_D}{L_R}\right)^{3/10},
+  \qquad
+  C_{10,B}=F_{eB}\left(\frac{L_D}{L_R}\right)^{3/10}.
+\]
+\symbolnote{$C_{10,A},C_{10,B}$：A/B 轴承各自需要的目录额定动载荷；$L_D$：题目要求的设计寿命总转数；$L_R$：目录基准寿命。圆锥滚子轴承常用 Manufacturer 1，$L_R=90\times10^6$ rev。}
+\lookuptip{A/B 两个轴承要分别查圆锥滚子轴承目录。对每个轴承，先用对应轴径找 bore $d$ 附近的行，再看 one-row radial rating / $C_{10}$ 的 N 列，选第一个满足各自 $C_{10,\text{catalog}}\ge C_{10,A}$ 或 $C_{10,B}$ 的行。不要用 A 的 $C_{10}$ 去选 B，反之亦然。}
+
+如果题目给了 Table Q6--1 的 Weibull 参数和目标可靠性 $R_D$，就用可靠性修正形式分别算：
+\[
+  C_{10,A}=a_fF_{eA}
+  \left[
+  \frac{x_D}{x_0+(\theta-x_0)\left(\ln\frac{1}{R_D}\right)^{1/b}}
+  \right]^{3/10},
+\]
+\[
+  C_{10,B}=a_fF_{eB}
+  \left[
+  \frac{x_D}{x_0+(\theta-x_0)\left(\ln\frac{1}{R_D}\right)^{1/b}}
+  \right]^{3/10}.
+\]
+\symbolnote{$x_D=L_D/L_R$；$a_f$、$R_D$、$x_0$、$\theta$、$b$ 按题目或 Table Q6--1 取值。同一题中 A/B 通常共用相同的寿命和可靠性参数，差别主要来自 $F_{eA}$ 与 $F_{eB}$。}
+\lookuptip{若圆锥滚子题给 Table Q6--1 / Two Manufacturers，回看本章 Weibull 公式下方的 Topic 7 p.32 表页，按 tapered roller bearing 读 Manufacturer 1 那一行的 $L_R,x_0,\theta,b$。目标可靠性若是 bearing set/system reliability，先按题目要求换算到单个轴承可靠性，再代入 $R_D$。}
+
+\noindent\examtag{下一步}
+把算出的 $C_{10,A}$ 和 $C_{10,B}$ 分别拿去 Table Q6--2 查 A/B 两个轴承。目录中的 $C_{10,\text{catalog}}$ 必须分别不小于对应的 $C_{10,A}$ 或 $C_{10,B}$。
+
+\noindent\examtag{Table Q6--2 查表：算出 $C_{10}$ 后看哪几列}
+2023--24 Q6 和 2024--25 Q6 给的 Table Q6--2 是 Timken 单列直孔圆锥滚子轴承目录表。第一轮迭代算出 A/B 两个轴承各自需要的 $C_{10}$ 后，不需要读完整张表，只盯下面四类信息。
+
+\begin{enumerate}
+  \item \textbf{Bore $d$（内径）}
+
+  先按题目或第一轮轴设计给出的估算轴径找附近的标准内径。比如估算 A 处轴径约 $29\,\mathrm{mm}$，就在表中找接近的 $d$，如 $28.575\,\mathrm{mm}$ 这一类标准尺寸。A、B 两个轴承要分别按各自轴径查。
+
+  \item \textbf{Rating at 500 rpm for 3000 hours $L_{10}$：one-row radial, N}
+
+  这一列就是表中的目录额定动载荷，考试中可直接当作该行轴承的 $C_{10,\text{catalog}}$。必须看单位为 \textbf{N} 的列，不要误读旁边的 lbf。选型条件是
+  \[
+    C_{10,\text{catalog}}\ge C_{10,\text{required}}.
+  \]
+  表头写 $500$ rpm for $3000$ hours，是因为
+  \[
+    500\times3000\times60=90\times10^6\ \mathrm{rev},
+  \]
+  正好对应 Manufacturer 1 的基准寿命 $L_R=90\times10^6$ rev。
+
+  \item \textbf{Factor $K$}
+
+  找到满足 $C_{10}$ 要求的候选行后，沿同一行读出真实目录 $K$ 值。这个 $K$ 用来替换第一轮假设的 $K=1.5$ 或 $0.75$，回到
+  \[
+    F_i=\frac{0.47F_r}{K}
+  \]
+  和上面的 Timken 分支公式，做第二轮验算。若真实 $K$ 改变后所需 $C_{10}$ 变大，必须确认原候选行仍满足；不满足就往更高额定载荷的行选。
+
+  \item \textbf{Part numbers：cone 和 cup}
+
+  圆锥滚子轴承由内圈组件 cone 和外圈 cup 配对使用。最终验算通过后，答题纸上要写这一行的 cone 编号和 cup 编号，例如类似 ``Cone 15590, Cup 15520'' 的形式；只写尺寸或只写一个编号不完整。
+\end{enumerate}
+
+\noindent\examtag{查表顺序}
+对 Bearing A 和 Bearing B 分别执行：用估算轴径锁定 bore $d$ 附近的行 $\rightarrow$ 在 N 单位的 one-row radial rating 列找第一个满足 $C_{10,\text{catalog}}\ge C_{10,\text{required}}$ 的候选 $\rightarrow$ 抄该行 $K$、cone、cup $\rightarrow$ 用真实 $K_A,K_B$ 回代验算 $F_i,F_e,C_{10}$。若回代后仍满足载荷和寿命要求，所选 cone/cup 即为最终答案；若不满足，继续选更高 $C_{10}$ 的下一行。
+
+\section{润滑速查}
+
+\sourcepage{Topic 7 Bearing 2, pages 12--29}
+
+润滑的目的：降低摩擦、降低磨损、带走热量、隔离污染和腐蚀。常见状态：
+
+\begin{itemize}
+  \item \textbf{边界润滑}：油膜很薄，粗糙峰仍接触，磨损风险高。
+  \item \textbf{混合润滑}：部分油膜承载，仍有局部接触。
+  \item \textbf{全流体膜润滑}：油膜完全分隔表面，磨损最低。
+\end{itemize}
+
+选油时关注黏度比：
+
+\[
+\kappa=\frac{\nu}{\nu_1}.
+\]
+\symbolnote{$\kappa$：黏度比；$\nu$：实际工作温度下润滑油运动黏度；$\nu_1$：轴承所需参考黏度。}
+
+课件给出的经验：$\kappa>2\sim4$ 时润滑膜更可靠。油润滑散热更好、系统更复杂；脂润滑结构简单、密封方便，但散热和高速能力较差。

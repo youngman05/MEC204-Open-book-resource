@@ -1,0 +1,503 @@
+\chapter{Topic 11：螺纹、螺栓与紧固件}
+
+\section{题型识别}
+
+\sourcepage{Topic 11, pages 38--72；Past papers 2022--23 Q5, 2024--25 Q5}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item bolt、screw、thread、fastener、washer；
+  \item tensile stress area、proof strength、proof load；
+  \item preload、tightening torque、torque coefficient；
+  \item bolt stiffness、member stiffness、joint constant $C$；
+  \item pressure vessel、separating force、joint separation、number of bolts。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 11 题干里的英文关键词往往不是装饰，而是在告诉你下一步该选哪个公式、哪个材料参数或哪个查表入口。读题时先把下面这些词圈出来。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{non-permanent connection} / \textit{reused fasteners}
+& 非永久连接 / 可拆、可重复使用连接
+& 预紧力用 $F_i=0.75F_p$，其中 $F_p=S_pA_t$；不要用永久连接的 $0.90F_p$。\\
+\textit{permanent connection}
+& 永久连接
+& 预紧力可取 $F_i=0.90F_p$，除非题目另给 preload。\\
+\textit{steel cylinder head} / \textit{steel member}
+& 钢制气缸盖 / 钢构件
+& 算被夹紧件刚度 $k_m$ 时，这一层材料用钢的 $E$；常见题给 $E_{\text{steel}}=207\,\mathrm{GPa}=207000\,\mathrm{MPa}$。\\
+\textit{cast iron pressure vessel} / \textit{cast iron member}
+& 铸铁压力容器 / 铸铁构件
+& 算 $k_m$ 时另一层材料用 cast iron 的 $E$；不要把铸铁的 $E$ 代进螺栓刚度 $k_b$。\\
+\textit{pressure vessel} / \textit{internal pressure}
+& 压力容器 / 内压
+& 先算分离外载：$A_{\text{eff}}=\pi D_{\text{seal}}^2/4$，$P_{\text{total}}=p_gA_{\text{eff}}$，再除以螺栓数 $N$ 得每个螺栓外载 $P$。\\
+\textit{M12}, \textit{M16}, \textit{thread designation}
+& 公制螺纹规格
+& 查 Topic 11 p.45 螺纹表，按规格行读 tensile-stress area $A_t$；若要光杆面积，再用 $A_d=\pi d^2/4$。\\
+\textit{property class} / \textit{grade}
+& 螺栓性能等级
+& 查 Topic 11 p.59 property class 表；读 proof strength $S_p$，需要屈服校核时同一行读 $S_y$。\\
+\textit{bolt length} / \textit{grip length}
+& 螺栓长度 / 夹紧长度
+& 先由被夹紧件厚度求小写 $l$；再查/算 $L_T$，拆 $l_d=L-L_T$ 与 $l_t=l-l_d$，用于 $k_b$。\\
+\textit{bolt stiffness} / \textit{member stiffness}
+& 螺栓刚度 / 被夹紧件刚度
+& $k_b$ 用螺栓材料 $E_b$；$k_m$ 用各夹紧件材料的 $E_i$，并按圆锥截台串联合成。\\
+\textit{joint constant} / \textit{load fraction}
+& 接头常数 / 外载分配比例
+& 先算 $C=k_b/(k_b+k_m)$；螺栓承担 $CP$，构件卸载 $(1-C)P$。\\
+\textit{joint separation} / \textit{separation factor}
+& 接头分离 / 分离安全系数
+& 用构件剩余夹紧力判断：$F_m=F_i-(1-C)P$；分离系数常写 $n_{\text{sep}}=F_i/((1-C)P)$。\\
+\textit{tightening torque} / \textit{torque coefficient}
+& 拧紧扭矩 / 扭矩系数
+& 用 $T=KF_id$；$K$ 看 Topic 11 p.69 表，按表面/润滑状态读，未给时课件常用 $K=0.2$。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+螺栓题也建议使用 \textbf{N--mm--MPa}，尤其是拉应力面积、证明强度和拧紧扭矩一起出现时。
+
+\begin{itemize}
+  \item $A_t,A_d$ 用 $\mathrm{mm^2}$，$S_p,S_y,S_{ut}$ 用 MPa，则 $F_p=S_pA_t$ 输出 N。
+  \item 外载、预紧力、螺栓载荷都用 N；压力若给 MPa，乘以 $\mathrm{mm^2}$ 面积可直接得到 N。
+  \item 拧紧扭矩 $T=KF_id$：若 $F_i$ 用 N、$d$ 用 mm，$T$ 输出 N\,mm；需要 N\,m 时再除以 $1000$。
+  \item 刚度 $k_b,k_m$ 若用 N/mm，则变形量用 mm，力仍为 N；不要和 N/m 混用。
+\end{itemize}
+
+\section{Topic 11 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$A_t$ & 螺纹拉应力面积/tensile stress area & 螺栓表查；或题目给 & 螺栓拉应力、证明载荷 \\
+$A_d$ & 光杆段截面积 & 由光杆直径算 & 螺栓刚度 \\
+$d$ & 螺栓公称直径或光杆直径 & 题目给或选型表选 & 面积、扭矩、承压应力 \\
+$F$ & 轴向拉力通用符号 & 题目给或由外载分配得到 & 基础拉应力 \\
+$F_p$ & 证明载荷/proof load & $F_p=S_pA_t$ 计算。\textcolor{blue}{见 proof/preload 小节} & 预紧力上限、proof safety \\
+$S_p$ & 证明强度/proof strength & 螺栓等级表给 & 证明载荷计算 \\
+$S_y$ & 屈服强度/yield strength & 材料/螺栓等级表给 & 屈服安全系数 \\
+$P_{\text{total}}$ & 总外部拉力或分离力 & 压力容器/外载题给或由压力面积算 & 分配给每个螺栓 \\
+$N$ & 螺栓数量 & 题目给；或设计要求求出 & $P=P_{\text{total}}/N$ \\
+$P$ & 每个螺栓分担的外部拉力 & 总载荷除以螺栓数。\textcolor{blue}{见 13.4 小节未编号式} & 接头刚度模型 \\
+$L$ & 整根螺栓的选定长度/bolt length & 题目给；或按 grip、螺母高度和标准供货增量向上选 & 求 $L_T$，再拆 $l_d,l_t$ \\
+$l$ & 小写 $l$，grip length，被夹紧件总厚度 & 由题目剖面图中被夹紧的板厚/垫片厚度相加 & 拆分 grip 内光杆段和螺纹段 \\
+$L_T$ & 整根螺栓上的总螺纹长度/threaded length & 标准表查；或用 Topic 11 分段公式算 & $l_d=L-L_T$，$l_t=l-l_d$ \\
+$l_d$ & 小写 $l_d$，grip 内无螺纹光杆段长度 & 由 $l_d=L-L_T$ 得到，不是直径 $d$ & 螺栓刚度 $k_b$ \\
+$l_t$ & 小写 $l_t$，grip 内有螺纹段长度 & 由 $l_t=l-l_d$ 得到 & 螺栓刚度 $k_b$ \\
+$k_b$ & 螺栓刚度 & 由光杆段和螺纹段串联刚度算。\textcolor{blue}{求值见公式 (13.1)} & 接头常数 $C$ \\
+$k_m$ & 被夹紧件刚度 & 题目给、公式算或课件方法估计 & 接头常数 $C$ \\
+$C$ & 接头刚度常数/joint constant & $C=k_b/(k_b+k_m)$。\textcolor{blue}{求值见公式 (13.2)} & 外载在螺栓和构件间分配 \\
+$P_b$ & 外载中由螺栓承担的部分 & $P_b=CP$。\textcolor{blue}{分配关系见载荷分配小节} & 螺栓最终载荷 \\
+$P_m$ & 外载中使构件卸载的部分 & $P_m=(1-C)P$。\textcolor{blue}{分配关系见载荷分配小节} & 构件剩余夹紧力 \\
+$F_i$ & 预紧力/preload & 题目给；或按 $0.75F_p$ 等推荐值取 & 螺栓最终力、分离检查、拧紧扭矩 \\
+$F_b$ & 螺栓最终拉力 & $F_b=F_i+CP$。\textcolor{blue}{求值见公式 (13.3)} & 拉应力和安全系数 \\
+$F_m$ & 构件剩余夹紧力 & $F_m=F_i-(1-C)P$。\textcolor{blue}{求值见公式 (13.3)} & 判断接头是否分离 \\
+$T$ & 拧紧扭矩/tightening torque & $T=K F_i d$ 计算或题目给。\textcolor{blue}{求值见公式 (13.4)} & 预紧安装 \\
+$K$ & 扭矩系数/torque coefficient & 题目给；常由润滑/表面状态决定 & 拧紧扭矩公式 \\
+$P_{\text{sep}}$ & 单个螺栓对应的分离外载 & $F_i/(1-C)$ 计算。\textcolor{blue}{求值见公式 (13.5)} & joint separation \\
+$n_y,n_p$ & 屈服/证明强度安全系数 & 由强度除以工作应力或载荷比算 & 螺栓校核 \\
+$\tau$ & 剪应力 & 剪切载荷除以剪切面积 & 剪切连接 \\
+$\sigma_b$ & 承压应力/bearing stress & 载荷除以 $td$ 投影面积 & 板孔承压校核 \\
+$t$ & 板厚/thickness & 题目给 & 承压应力 \\
+\bottomrule
+\end{longtable}
+
+\section{螺纹基础}
+
+\sourcepage{Topic 11, pages 8--12, 32--34, 57, 72；Past papers 2024--25 Q5}
+
+\begin{itemize}
+  \item pitch：相邻螺纹之间的距离。
+  \item major diameter：螺纹最大直径。
+  \item minor diameter：螺纹最小直径。
+  \item tensile stress area $A_t$：用于螺纹杆拉应力计算的有效面积。
+\end{itemize}
+
+拉应力：
+
+\[
+\sigma=\frac{F}{A_t}.
+\]
+\symbolnote{$\sigma$：螺栓拉应力；$F$：轴向拉力；$A_t$：螺纹拉应力面积。}
+\lookuptip{$A_t$ 查本题后附的 metric screw threads / bolt dimensions 表。按螺栓规格或公称直径和螺距找行（如 M12、M16，或题目给的 thread designation），再读 tensile stress area $A_t$ 列；若题目已经直接给 $A_t$，直接用题目值。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.45：Table 8--1/8--2，按螺纹规格查 tensile-stress area $A_t$。}
+\end{figure}
+
+证明载荷：
+
+\[
+F_p=S_pA_t.
+\]
+\symbolnote{$F_p$：证明载荷；$S_p$：证明强度；$A_t$：螺纹拉应力面积。}
+\lookuptip{$S_p$ 查本题后附的 bolt property class / proof strength 表。按题目给的螺栓等级或 property class 找行（例如 ISO 8.8、10.9，或 SAE grade 5），再读 proof strength $S_p$ 列；若还要算屈服安全系数，同一行读 yield strength $S_y$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.59：Table 8--11，按 metric property class 查 $S_p,S_{ut},S_y$。}
+\end{figure}
+
+\section{外载、proof load 与预紧力}
+
+\sourcepage{Topic 11, pages 60, 65, 72；Past papers 2022--23 Q5, 2024--25 Q5}
+
+压力容器题通常先把总分离力算出来。若题目给气压 $p_g$ 和有效密封直径 $D_{\text{seal}}$：
+
+\[
+A_{\text{eff}}=\frac{\pi D_{\text{seal}}^2}{4},\qquad
+P_{\text{total}}=p_gA_{\text{eff}}.
+\]
+\symbolnote{$A_{\text{eff}}$：有效受压面积；$D_{\text{seal}}$：有效密封直径；$p_g$：内部压力。若 $p_g$ 用 MPa、面积用 $\mathrm{mm^2}$，$P_{\text{total}}$ 直接为 N。}
+
+若 $N$ 个螺栓均分总外载：
+
+\[
+P=\frac{P_{\text{total}}}{N}.
+\]
+\symbolnote{$P$：每个螺栓分担的外载；$P_{\text{total}}$：总外部拉力；$N$：螺栓数量。}
+
+可重复使用的非永久连接，推荐预紧力常取证明载荷的一定比例：
+
+\[
+F_i=0.75F_p \quad\text{for nonpermanent/reused fasteners}.
+\]
+\[
+F_i=0.90F_p \quad\text{for permanent connections}.
+\]
+\symbolnote{$F_i$：推荐预紧力；$F_p=S_pA_t$：证明载荷。若题目指定 preload，则用题目值。}
+
+\noindent\examtag{概念理解} $F_i$ 是 \textbf{bolt preload / 螺栓预紧力}，有些课件或题目也可能写成 $F_c$。它不是外部载荷，而是拧紧螺母时人为施加的初始夹紧力：螺栓被拉长后想弹回去，于是把中间构件压紧。
+
+\begin{itemize}
+  \item $F_p$ 是 \textbf{proof load / 证明载荷}，由 $F_p=S_pA_t$ 得到。它可以理解成螺栓保持弹性、不发生永久塑性变形的上限载荷。
+  \item $F_i=0.75F_p$ 用于 \textbf{nonpermanent / reused fasteners}。这类连接以后可能拆开维修，预紧力取 proof load 的 $75\%$，给重复使用和装拆误差留余量。
+  \item $F_i=0.90F_p$ 用于 \textbf{permanent connections}。这类连接通常不打算拆卸，需要更强夹紧效果，所以预紧力可取 proof load 的 $90\%$。
+\end{itemize}
+
+\noindent\examtag{22--23 Q5 提醒} 题目若写 \textit{nonpermanent connection of a steel cylinder head}，就是可拆卸气缸盖连接，应选 $F_i=0.75F_p$，不要用 $0.90F_p$。
+
+\noindent\examtag{考场顺序} 24--25 Q5 这类题先查螺栓规格得到 $A_t$，再由 property class 查 $S_p$，所以先算 $F_p=S_pA_t$ 和 $F_i$。后面算 $F_b,F_m,n_p,n_{\text{sep}}$ 都要用这个 $F_i$。
+
+\section{选择螺栓长度并拆分 grip 内长度}
+
+\sourcepage{Topic 11, pages 32, 41；Past papers 2024--25 Q5 Table Q5--5}
+
+这一步服务于螺栓刚度 $k_b$。题目若要求 \textit{select a suitable bolt length}，不要直接跳到刚度公式；先确定 grip length 和可用螺栓长度。
+
+\begin{enumerate}
+  \item 按题目图确定 grip length $l$：也就是被螺栓预紧压住的总厚度。
+  \item 若用螺母连接，螺栓长度要满足 $L>l+H$，其中 $H$ 是螺母高度。
+  \item 按题目允许的增量向上取标准长度，例如 24--25 Q5 说长度按 $6.35\,\mathrm{mm}$ 和 $5\,\mathrm{mm}$ 增量供货，就取不小于需求的可买长度。
+  \item 由螺纹长度 $L_T$ 求 grip 内未螺纹段长度 $l_d=L-L_T$。
+  \item grip 内螺纹段长度 $l_t=l-l_d$。
+\end{enumerate}
+
+公制六角头螺栓常用螺纹长度：
+
+\[
+L_T=
+\begin{cases}
+2d+6\,\mathrm{mm}, & L\le125\,\mathrm{mm},\ d\le48\,\mathrm{mm},\\
+2d+12\,\mathrm{mm}, & 125<L\le200\,\mathrm{mm},\\
+2d+25\,\mathrm{mm}, & L>200\,\mathrm{mm}.
+\end{cases}
+\]
+\symbolnote{$L_T$：总螺纹长度；$L$：螺栓长度；$l$：grip length；$l_d$：grip 内光杆段；$l_t$：grip 内螺纹段。}
+\lookuptip{若题目后附标准螺栓长度/螺纹长度表，先按公称直径 $d$ 和候选螺栓长度 $L$ 找行，读 thread length $L_T$；若没有离散表但给了课件分段式，就按上面的 $L$ 区间选公式。24--25 Q5 这类题还要按题目给的供货增量把 $L$ 向上取标准长度。}
+
+确定 $L_T$ 之后，再把 grip length 里面的两段切出来：
+
+\[
+l_d=L-L_T,
+\qquad
+l_t=l-l_d.
+\]
+\symbolnote{$l_d$：夹紧区内的无螺纹光杆长度；$l_t$：夹紧区内的有螺纹长度。注意 $d$ 是直径，$l_d$ 是长度，不能把 $d$ 直接当作 $l_d$ 使用。}
+
+\noindent\examtag{几何切分例子} 若 $d=12\,\mathrm{mm}$、选定螺栓总长 $L=55\,\mathrm{mm}$，且两块板总厚度为 $l=20+20=40\,\mathrm{mm}$：
+
+\begin{enumerate}
+  \item 先算总螺纹长度：因为 $L\le125\,\mathrm{mm}$，所以 $L_T=2d+6=2(12)+6=30\,\mathrm{mm}$。
+  \item 再算 grip 内光杆段：$l_d=L-L_T=55-30=25\,\mathrm{mm}$。
+  \item 最后算 grip 内螺纹段：$l_t=l-l_d=40-25=15\,\mathrm{mm}$。
+\end{enumerate}
+
+\noindent\examtag{避坑} $d=12\,\mathrm{mm}$ 是螺栓直径，不是某一段轴向长度。不要写成 $l_d=55-12$。正确路线永远是先用 $d$ 算 $L_T$，再用 $L_T$ 去拆 $l_d$ 和 $l_t$。
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.32：hexagon-head bolt 与 threaded length $L_T$ 的英制/公制公式。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.42：Table Q5--5 同型流程，按 grip、标准长度和 $L_T$ 拆出 $l_d,l_t$ 并计算 $k_b$。}
+\end{figure}
+
+\noindent\examtag{避坑} 若算出 $l_t<0$ 或 $l_d<0$，说明长度拆分不合理；回到标准长度/螺纹长度步骤检查。刚度公式里的 $l_d,l_t$ 必须是在 grip 内的长度，不是整根螺栓的总长度。
+
+\section{螺栓刚度与被夹紧件刚度}
+
+\sourcepage{Topic 11, pages 41, 47--55；Past papers 2022--23 Q5, 2024--25 Q5 Table Q5--5}
+
+如果 grip 内有一段未螺纹杆和一段螺纹杆，等效刚度：
+
+\keyformula{
+  k_b=\frac{A_dA_tE}{A_dl_t+A_tl_d}
+}{
+螺栓在夹紧长度内的轴向刚度；$l_d$ 为未螺纹段长度，$l_t$ 为螺纹段长度。
+}
+\symbolnote{$A_d$：螺杆光杆段面积；$A_t$：螺纹拉应力面积；$E$：弹性模量；$l_d$：光杆段夹紧长度；$l_t$：螺纹段夹紧长度。}
+\lookuptip{$A_t$ 来自螺纹尺寸表；$A_d$ 通常由公称直径 $d$ 算 $\pi d^2/4$，或直接从表中 shank area / body area 读。$E$ 若题目给材料表，按 bolt material 读弹性模量；钢螺栓常用约 $200$--$207$ GPa，代入 N--mm--MPa 系统时换成 MPa。}
+
+\noindent\examtag{$E$ 怎么带} 这个公式算的是 \textbf{螺栓本身的刚度}，所以 $E$ 必须用 \textbf{螺栓材料} 的杨氏模量，不用被夹紧件材料的 $E$。口诀是：\textbf{公式算谁，就用谁的材料属性}。
+
+\begin{itemize}
+  \item 算 $k_b$：看 bolt material。机械设计题里的螺栓通常是钢制；若题目表给 steel 的 Young's modulus 为 $207\,\mathrm{GPa}$，代入 N--mm--MPa 系统时用
+  \[
+  E_b=207\,000\,\mathrm{MPa}.
+  \]
+  \item 算 $k_m$：才看 member material。若被夹紧件上板是钢、下板是铸铁，就上板用 $207\,000\,\mathrm{MPa}$，下板用铸铁对应的 $E$，例如 $100\,000\,\mathrm{MPa}$。
+  \item 不要因为被夹紧件里有铸铁，就把 $100\,000\,\mathrm{MPa}$ 代进 $k_b$。$k_b$ 的 $E$ 永远跟着螺栓走。
+\end{itemize}
+
+\noindent\examtag{查表顺序} 若螺栓等级是 ISO 9.8，先在 property class 表确认它是钢类螺栓；再从题目参数表或材料表取 steel 的 $E$。若表中写 $207\,\mathrm{GPa}$，计算时写成 $207\times10^3\,\mathrm{MPa}$ 或 $207\,000\,\mathrm{N/mm^2}$。
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.41：螺栓刚度 $k_b$，需要 $A_t,A_d,l_t,l_d,E$。}
+\end{figure}
+
+其中：
+
+\[
+A_d=\frac{\pi d^2}{4}.
+\]
+\symbolnote{$A_d$：螺栓光杆段截面积；$d$：螺栓公称直径或光杆直径。}
+
+若整段都可近似为同一截面，则用 $k=AE/L$。
+
+\subsection*{被夹紧件刚度 \texorpdfstring{$k_m$}{km}：圆锥截台法}
+
+被夹紧件受压时，压力不是只沿螺栓孔边的一根直柱传递，而是从 bolt head / nut / washer face 向内扩散成两个背靠背的圆锥截台（conical frusta）。所以 $k_m$ 不能直接用整块板的 $AE/L$；要先把每一段受压截台当成一个压缩弹簧，再用串联公式合成。
+
+\lookuptip{看下面 Topic 11 p.47--49 的 member stiffness / conical frusta 页。先确定 washer face diameter $d_w$、螺栓孔径/螺栓直径 $d$、每一段截台厚度 $t_i$ 和对应材料 $E_i$；若题目直接给 $k_m$，直接用题目值。不要把螺栓刚度 $k_b$ 的表和被夹紧件刚度 $k_m$ 的圆锥截台方法混用。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.47：被夹紧件受压区用 conical frusta / 圆锥截台建模。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.49：对称同材料时的 member stiffness 公式和 $30^\circ$ 压力锥假设。}
+\end{figure}
+
+\noindent\examtag{单个截台刚度} 对某一段材料 $i$，若该段截台厚度为 $t_i$，材料杨氏模量为 $E_i$，截台靠外侧的承压面直径为 $d_w$，螺栓直径/孔径按 $d$ 近似，则在 $\alpha=30^\circ$ 时：
+
+\[
+k_i=
+\frac{0.5774\,\pi E_i d}
+{\ln\!\left[
+\dfrac{(1.155t_i+d_w-d)(d_w+d)}
+{(1.155t_i+d_w+d)(d_w-d)}
+\right]}.
+\]
+\symbolnote{$k_i$：第 $i$ 段被夹紧材料的压缩刚度；$E_i$：该段材料的杨氏模量；$t_i$：该段截台厚度；$d_w$：washer face diameter / 承压面直径；$d$：螺栓直径或孔径近似值。$0.5774=\tan30^\circ$，$1.155=2\tan30^\circ$。}
+
+\noindent\examtag{计算顺序} 考场上建议按下面顺序写，避免漏项：
+
+\begin{enumerate}
+  \item 先画出 grip length $l$ 内的材料分层，标出每层厚度和材料，例如上板 steel、下板 cast iron。
+  \item 取 $d_w$。若题目没有给 washer face diameter，常用近似 $d_w=1.5d$。
+  \item 按中面/结合面把压力锥分段：同一种材料且同一段几何连续时可合并；材料变化处必须分开。
+  \item 对每一段分别用上面的截台公式算 $k_i$。同一几何但不同材料时，对数项相同，只需要换 $E_i$。
+  \item 最后按串联弹簧合成：
+  \[
+  \frac{1}{k_m}=\sum_i\frac{1}{k_i}.
+  \]
+\end{enumerate}
+
+\noindent\examtag{22--23 Q5 这种对称两层板} 如果上下两块板厚度相同、结合面正好在中间，并且上半段全是钢、下半段全是铸铁，则两个截台几何相同。做法是：先算一次几何对数项；再分别代入 $E_{\text{steel}}$ 和 $E_{\text{iron}}$ 得到 $k_{\text{steel}}$、$k_{\text{iron}}$；最后
+\[
+\frac{1}{k_m}=
+\frac{1}{k_{\text{steel}}}
++\frac{1}{k_{\text{iron}}}.
+\]
+这一步的物理意义是：两块被夹紧材料沿螺栓轴向叠在一起受压，变形量相加，所以刚度按串联处理。
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.43：螺母高度和垫圈尺寸表，确定 grip length、washer thickness 和 nut height 时使用。}
+\end{figure}
+
+\section{接头常数与外载分配}
+
+\sourcepage{Topic 11, pages 60--64}
+
+\keyformula{
+  C=\frac{k_b}{k_b+k_m}
+}{
+接头刚度常数；表示外载中由螺栓承担的比例。课件中目标值常在 0.2 左右。
+}
+\symbolnote{$C$：接头刚度常数；$k_b$：螺栓刚度；$k_m$：被夹紧件刚度。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.63：Table 8--12 与接头常数 $C$，用于理解 $k_b,k_m,C,1-C$ 的外载分配。}
+\end{figure}
+
+外载在螺栓和被夹紧件之间分配：
+
+\[
+P_b=CP,\qquad P_m=(1-C)P.
+\]
+\symbolnote{$P_b$：外载中由螺栓承担的部分；$P_m$：外载中使被夹紧件卸载的部分；$C$：接头刚度常数。}
+
+螺栓最终载荷和构件剩余夹紧载荷：
+
+\keyformula{
+  F_b=F_i+CP,\qquad
+  F_m=F_i-(1-C)P
+}{
+压力容器螺栓题核心公式。只要 $F_m>0$，接头仍未分离。
+}
+\symbolnote{$F_b$：螺栓最终拉力；$F_m$：构件剩余夹紧力；$F_i$：预紧力；$P$：每个螺栓分担的外部拉力。}
+
+螺栓强度校核：
+
+\[
+n_y=\frac{S_yA_t}{F_b},\qquad
+n_p=\frac{S_pA_t}{F_b}.
+\]
+\symbolnote{$n_y$：屈服安全系数；$n_p$：证明强度安全系数；$S_y$：屈服强度；$F_b$：螺栓最终拉力。}
+
+若题目问 load factor for overload，可从 proof strength 反推外载倍数：
+
+\[
+n_L=\frac{S_pA_t-F_i}{CP}.
+\]
+\symbolnote{$n_L$：外载放大到 proof load 时的载荷系数；$P$：当前每个螺栓分担的外载。}
+
+\noindent\examtag{符号提醒} 课件提取文本中有一处 $C$ 的分式易与推导混淆；按 $P_b=CP$ 可知本资料采用 $C=k_b/(k_b+k_m)$。
+
+\section{接头分离与压力容器题}
+
+\sourcepage{Topic 11, pages 64--65, 71；Past papers 2022--23 Q5, 2024--25 Q5}
+
+分离条件：
+
+\[
+F_m=F_i-(1-C)P=0.
+\]
+\symbolnote{$F_m$：构件剩余夹紧力；$F_i$：预紧力；$C$：接头刚度常数；$P$：每个螺栓分担的外部拉力。}
+
+所以每个螺栓对应的分离外载：
+
+\keyformula{
+  P_{\text{sep}}=\frac{F_i}{1-C}
+}{
+求 joint separation load factor。
+}
+\symbolnote{$P_{\text{sep}}$：单个螺栓对应的接头分离外载；$F_i$：预紧力；$C$：接头刚度常数。}
+
+joint separation factor 可按当前每个螺栓外载来写：
+
+\[
+n_{\text{sep}}=\frac{P_{\text{sep}}}{P}
+=\frac{F_i}{(1-C)P}.
+\]
+\symbolnote{$n_{\text{sep}}$：接头分离系数；若题目写 $n_g$ 或 joint separation factor，通常就是这一类比值。}
+
+压力容器螺栓题模板：
+
+\begin{enumerate}
+  \item 从题目或表格确定螺栓规格、$A_t,S_p,S_y,E_b$ 和构件材料 $E_m$。
+  \item 用压力和有效密封直径求 $P_{\text{total}}=p_g\pi D_{\text{seal}}^2/4$，再求 $P=P_{\text{total}}/N$。
+  \item 算 $F_p=S_pA_t$，非永久连接通常取 $F_i=0.75F_p$。
+  \item 选合适螺栓长度，拆出 $l_d,l_t$，计算 $k_b$；再按题目表格/压力锥方法算 $k_m$。
+  \item 计算 $C=k_b/(k_b+k_m)$。
+  \item 计算 $F_b=F_i+CP$ 和 $F_m=F_i-(1-C)P$。
+  \item 算 $n_p,n_y,n_L$ 或 $n_{\text{sep}}$；题目问哪个就写哪个。
+\end{enumerate}
+
+\section{拧紧扭矩}
+
+\sourcepage{Topic 11, pages 67--70}
+
+强度和分离校核完成后，若题目问 tightening torque，再用预紧力换算拧紧扭矩。常用工程关系：
+
+\keyformula{
+  T=KF_id
+}{
+由拧紧扭矩估算预紧力；$K$ 是 torque coefficient，未给时课件建议常取 $K=0.2$。
+}
+\symbolnote{$T$：拧紧扭矩；$K$：扭矩系数；$F_i$：预紧力；$d$：螺栓公称直径。}
+\lookuptip{$K$ 查本题后附的 torque factor / torque coefficient 表，对应课件 Table 8--15。按 bolt condition 找行（nonplated black finish、zinc-plated、lubricated 等），读 $K$ 列；若题目没有给表面状态，课件建议其他情况常取 $K=0.2$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 11 p.69：Table 8--15，按 bolt finish 查扭矩系数 $K$。}
+\end{figure}
+
+\noindent\examtag{单位提醒} 若 $F_i$ 用 N、$d$ 用 mm，则 $T$ 是 N\,mm；最终需要 N\,m 时除以 $1000$。
+
+\section{剪切连接}
+
+\sourcepage{Topic 11, pages 76--79}
+
+螺栓/铆钉受剪时：
+
+\[
+\tau=\frac{P}{n_bA}
+\]
+\symbolnote{$\tau$：平均剪应力；$P$：总剪切载荷；$n_b$：承载螺栓数或剪切面数量按题意计入；$A$：单个剪切面积。}
+
+其中 $n_b$ 是承载螺栓数；若为双剪，还要按剪切面数量乘面积。承压应力：
+
+\[
+\sigma_b=\frac{P}{td}
+\]
+\symbolnote{$\sigma_b$：承压应力；$t$：被压板厚度；$d$：螺栓直径。}
+
+其中 $t$ 是被压板件厚度，$d$ 是螺栓直径。
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{拧紧扭矩与螺栓预紧力的工程关系 $T=KF_id$。}
+\end{figure}

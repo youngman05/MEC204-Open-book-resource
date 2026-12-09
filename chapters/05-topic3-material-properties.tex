@@ -1,0 +1,299 @@
+\chapter{Topic 3：材料力学性能}
+
+\section{题型识别}
+
+\sourcepage{Topic 3, pages 12--16；Past papers 2022--23 Q1(1), 2023--24 Q1(1)}
+
+这是前三年里非常稳定的概念题来源。看到以下词，优先翻本章：
+
+\begin{itemize}
+  \item ductile material、brittle material；
+  \item stress-strain diagram；
+  \item Young's modulus、yield strength、ultimate strength；
+  \item resilience、toughness、hardness；
+  \item Charpy impact、ductile-to-brittle transition；
+  \item strengthening mechanisms。
+\end{itemize}
+
+概念题答题策略：先用中文写清楚含义，再补一行英文关键词或英文完整句。阅卷时英文术语很重要，尤其是 ductile、brittle、Young's modulus、yield strength、ultimate tensile strength、resilience、toughness。
+
+\section*{题干关键词速译与触发动作}
+
+Topic 3 的关键词多数用于概念题和画图题。看到材料性质词时，先想“要不要画应力--应变图、标哪几个点”。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{ductile material}
+& 延性材料 / 塑性材料
+& 应力--应变图有明显屈服和较长塑性变形；答案写 large plastic deformation before fracture。\\
+\textit{brittle material}
+& 脆性材料
+& 几乎没有塑性变形，断裂突然；图上 fracture 接近弹性段末端，通常无明显 yield plateau。\\
+\textit{stress-strain diagram}
+& 应力--应变图
+& 横轴 strain $\epsilon$，纵轴 stress $\sigma$；标 $E$、$S_y$、$S_{ut}$，并区分 ductile/brittle 曲线。\\
+\textit{Young's modulus}
+& 杨氏模量
+& 图上弹性段斜率，$E=\sigma/\epsilon$；单位常为 GPa。\\
+\textit{yield strength}
+& 屈服强度
+& 材料开始产生永久塑性变形的强度；后续静强度/屈服准则常用 $S_y$。\\
+\textit{ultimate tensile strength}
+& 极限抗拉强度
+& 工程应力--应变曲线峰值，记作 $S_{ut}$；疲劳和材料强度估算高频使用。\\
+\textit{resilience}
+& 回弹性 / 弹性吸能能力
+& 弹性区下面积；强调 energy absorbed without permanent deformation。\\
+\textit{toughness}
+& 韧性
+& 整条应力--应变曲线下面积；强调 energy absorbed before fracture。\\
+\textit{hardness}
+& 硬度
+& 抗压入/抗划伤能力；Brinell/Rockwell 等测试名通常是概念题关键词。\\
+\textit{Charpy impact} / \textit{ductile-to-brittle transition}
+& 夏比冲击 / 韧脆转变
+& 低温下材料可能从 ductile 转为 brittle；答题强调 impact energy 随温度变化。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+本章概念题多，单位主要用于读材料表和应力--应变图：
+
+\begin{itemize}
+  \item 强度类数值如 $S_y,S_{ut},S_{uc}$ 通常用 MPa；进入后续失效/疲劳公式时保持 MPa。
+  \item 杨氏模量 $E$ 常用 GPa 表示；如果和 Topic 2 的应变/变形公式一起用 mm 和 MPa，则换成 MPa。
+  \item 应变 $\epsilon$ 是无量纲；若题目给百分比应变，先除以 $100$。
+  \item 韧性/弹性模量等图下面积题，要先确认横轴应变是否为百分比，纵轴是否为 MPa。
+\end{itemize}
+
+\section{Topic 3 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$P$ & 拉伸试验载荷 & 题目给或实验数据。\textcolor{blue}{求工程应力见公式 (5.1)} & 工程应力 $\sigma=P/A_0$ \\
+$A_0$ & 原始截面积 & 试样几何给定。\textcolor{blue}{用于公式 (5.1)} & 工程应力计算 \\
+$\sigma$ & 工程应力/stress & 由载荷除以原始截面积。\textcolor{blue}{求值见公式 (5.1)} & 应力--应变图纵轴 \\
+$L_0$ & 原始标距/gauge length & 题目或试样给定 & 工程应变计算 \\
+$\Delta L$ & 伸长量/elongation & 题目给或实验测得。\textcolor{blue}{求应变见公式 (5.1)} & $\epsilon=\Delta L/L_0$ \\
+$\epsilon$ & 工程应变/strain & 自己计算或图上横轴读取。\textcolor{blue}{求值见公式 (5.1)} & 应力--应变图横轴 \\
+$E$ & 杨氏模量/Young's modulus & 材料表给；或应力--应变曲线弹性段斜率。\textcolor{blue}{Hooke 定律见 5.3 小节未编号式} & 刚度判断、Hooke 定律 \\
+$S_y$ 或 $\sigma_Y$ & 屈服强度/yield strength & 材料表给；或曲线弹性段结束位置 & 标注应力--应变图、后续静强度/疲劳 \\
+$S_u$ 或 $S_{ut}$ & 极限抗拉强度/ultimate tensile strength & 材料表给；或曲线最高点 & 标注曲线、疲劳 $S'_e$ 估算、Goodman \\
+$\epsilon_y$ & 屈服应变 & 由 $S_y/E$ 或图上读出 & 弹性韧度面积 \\
+$\epsilon_f$ & 断裂应变/fracture strain & 曲线断裂点或题目给 & 韧性/断裂前吸能估算 \\
+$\nu$ & 泊松比/Poisson's ratio & 材料表给；或横向/轴向应变比计算。\textcolor{blue}{求值见公式 (5.2)} & 横向收缩和轴向拉伸关系 \\
+$u_R$ & 弹性韧度/resilience & 由弹性段曲线面积算。\textcolor{blue}{求值见公式 (5.3)} & 弹性范围吸能能力 \\
+$u_T$ & 韧度/toughness & 整条应力--应变曲线下面积。\textcolor{blue}{估算见公式 (5.4)} & 断裂前总吸能能力 \\
+Hardness & 硬度 & 概念题直接解释；测试值由 Brinell/Rockwell 等给 & 抵抗压痕、划伤和磨损能力 \\
+Charpy energy & 夏比冲击吸收能 & 试验给定 & 判断冲击韧性和韧脆转变 \\
+\bottomrule
+\end{longtable}
+
+\section{工程应力与工程应变}
+
+\keyformula{
+  \sigma=\frac{P}{A_0},\qquad
+  \epsilon=\frac{\Delta L}{L_0}
+}{
+拉伸试验和应力--应变图；题目要求标注曲线关键点时使用。
+}
+\symbolnote{$\sigma$：工程应力；$P$：拉伸载荷；$A_0$：原始截面积；$\epsilon$：工程应变；$\Delta L$：伸长量；$L_0$：原始标距。}
+
+在线弹性段：
+
+\[
+\sigma=E\epsilon.
+\]
+\symbolnote{$E$：杨氏模量；$\sigma$：应力；$\epsilon$：应变。}
+
+$E$ 是应力--应变曲线初始线性段斜率，表示材料刚度，不等于强度。
+
+\conceptqa{杨氏模量 Young's modulus}
+{杨氏模量是应力--应变曲线初始线弹性段的斜率，表示材料抵抗弹性变形的刚度。$E$ 越大，在相同应力下弹性应变越小。}
+{Young's modulus is the slope of the initial linear elastic part of the stress-strain curve. It measures stiffness; a higher $E$ means less elastic strain under the same stress.}
+
+\section{韧性材料与脆性材料}
+
+\sourcepage{Topic 3, pages 13--16}
+
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+项目 & 韧性材料 & 脆性材料 \\
+\midrule
+破坏前变形 & 大塑性变形，常有 necking & 塑性变形很小，突然断裂 \\
+典型材料 & 结构钢、很多金属合金 & 铸铁、混凝土、玻璃、陶瓷 \\
+应力--应变图 & 有明显屈服或 0.2\% offset yield & 通常没有明显屈服平台 \\
+失效特征 & 可吸收较多能量 & 断口常近似垂直于拉应力方向 \\
+\bottomrule
+\end{tabularx}
+
+\conceptqa{韧性材料 Ductile material}
+{韧性材料在断裂前能发生明显塑性变形，通常有 necking，能吸收较多能量，断裂前通常有较明显的预兆。}
+{A ductile material undergoes significant plastic deformation before fracture, usually shows necking, absorbs more energy, and normally gives warning before final fracture.}
+
+\conceptqa{脆性材料 Brittle material}
+{脆性材料在断裂前塑性变形很小或几乎没有，通常突然断裂，断口较平，常近似垂直于拉应力方向。}
+{A brittle material has little or no plastic deformation before fracture. It fractures suddenly, usually with a relatively flat fracture surface nearly perpendicular to the tensile stress.}
+
+\conceptqa{韧性材料与脆性材料的主要区别 Difference between ductile and brittle materials}
+{核心区别是断裂前塑性变形能力和吸能能力。韧性材料先屈服并发生较大塑性变形；脆性材料几乎不屈服，达到断裂强度后突然破坏。}
+{The key difference is the amount of plastic deformation and energy absorption before fracture. Ductile materials yield and deform plastically; brittle materials fracture suddenly with little yielding.}
+
+往年题要求画图时，必须在图上标出：
+
+\begin{itemize}
+  \item $E$：初始线性段斜率；
+  \item $S_y$：屈服强度，塑性变形开始；
+  \item $S_u$ 或 $S_{ut}$：极限抗拉强度，工程应力最大点；
+  \item 韧性材料的 necking 区域；
+  \item 脆性材料的突然断裂特征。
+\end{itemize}
+
+\conceptqa{应力--应变图 Stress-strain diagram}
+{纵轴是应力 $\sigma$，横轴是应变 $\epsilon$。初始直线段表示弹性变形，其斜率是 $E$；曲线开始偏离线性处对应屈服；最高点对应极限抗拉强度；韧性材料在最高点后可能出现 necking 和工程应力下降。}
+{The vertical axis is stress $\sigma$ and the horizontal axis is strain $\epsilon$. The initial straight line is elastic deformation and its slope is $E$; yielding begins when the curve departs from linearity; the highest point is the ultimate tensile strength; a ductile material may show necking and a drop in engineering stress after the maximum point.}
+
+\section{强度参数}
+
+\begin{tabularx}{\textwidth}{@{}lllX@{}}
+\toprule
+符号 & 名称 & 常用单位 & 含义 \\
+\midrule
+$E$ & 杨氏模量 & GPa & 线弹性刚度，越大越不易弹性变形 \\
+$S_y$ & 屈服强度 & MPa & 开始明显塑性变形的应力 \\
+$S_u,S_{ut}$ & 极限抗拉强度 & MPa & 工程应力--应变曲线的最大工程应力 \\
+$\nu$ & 泊松比 & 无量纲 & 横向应变与轴向应变的负比值 \\
+\bottomrule
+\end{tabularx}
+
+\conceptqa{屈服强度 Yield strength}
+{屈服强度是材料开始产生明显塑性变形时的应力。超过屈服强度后，即使卸载也会留下永久变形。}
+{Yield strength is the stress at which noticeable plastic deformation begins. After yielding, permanent deformation remains even after unloading.}
+
+\conceptqa{极限抗拉强度 Ultimate tensile strength}
+{极限抗拉强度是工程应力--应变曲线上的最大工程应力，表示拉伸试验中材料能承受的最大名义拉应力。}
+{Ultimate tensile strength is the maximum engineering stress on the engineering stress-strain curve. It is the maximum nominal tensile stress the material can carry in a tensile test.}
+
+\keyformula{
+  \nu=-\frac{\epsilon_{\text{transverse}}}{\epsilon_{\text{axial}}}
+}{
+题目涉及横向收缩、轴向伸长或材料弹性常数时使用。
+}
+\symbolnote{$\nu$：泊松比；$\epsilon_{\text{transverse}}$：横向应变；$\epsilon_{\text{axial}}$：轴向应变。}
+
+\section{弹性韧度 Resilience}
+
+\sourcepage{Topic 3, pages 23--24}
+
+\keyformula{
+  u_R \approx \int_0^{\epsilon_y}\sigma\,d\epsilon
+  \approx \frac{1}{2}S_y\epsilon_y
+  =\frac{S_y^2}{2E}
+}{
+材料在不产生永久变形前能吸收的单位体积能量；弹簧、缓冲、冲击吸收题。
+}
+\symbolnote{$u_R$：弹性韧度；$S_y$：屈服强度；$\epsilon_y$：屈服应变；$E$：杨氏模量。}
+
+若两个材料 $S_y$ 相同，$E$ 较低者 $u_R$ 较大。
+
+\conceptqa{弹性韧度 Resilience}
+{弹性韧度是材料在弹性范围内吸收能量且卸载后能恢复的能力；在应力--应变图上等于从原点到屈服点下方的面积。}
+{Resilience is the ability of a material to absorb energy within the elastic range and recover after unloading. On a stress-strain diagram, it is the area under the curve up to yielding.}
+
+\section{断裂韧度/韧性 Toughness}
+
+\sourcepage{Topic 3, page 25}
+
+\keyformula{
+  u_T=\int_0^{\epsilon_f}\sigma\,d\epsilon
+  \approx \frac{S_y+S_u}{2}\epsilon_f
+}{
+估算材料直到断裂前能吸收的单位体积能量；应力--应变曲线面积题。
+}
+\symbolnote{$u_T$：韧性/断裂前单位体积吸能；$S_u$：极限抗拉强度；$\epsilon_f$：断裂应变。}
+
+区别：
+
+\begin{itemize}
+  \item resilience：只到弹性极限或屈服点，强调可恢复。
+  \item toughness：到断裂点，强调破坏前总吸能。
+\end{itemize}
+
+\conceptqa{韧性/韧度 Toughness}
+{韧度是材料在断裂前吸收总能量的能力；在应力--应变图上近似等于整条曲线下方直到断裂点的总面积。}
+{Toughness is the ability of a material to absorb total energy before fracture. On a stress-strain diagram, it is approximately the total area under the curve up to fracture.}
+
+\conceptqa{Resilience 与 toughness 的区别}
+{resilience 只考虑弹性阶段吸能，变形可恢复；toughness 考虑断裂前总吸能，包含塑性变形和最终破坏。}
+{Resilience refers only to elastic energy absorption and recoverable deformation; toughness refers to total energy absorption before fracture, including plastic deformation and final failure.}
+
+\section{硬度与冲击}
+
+\sourcepage{Topic 3, pages 26--34}
+
+\begin{itemize}
+  \item \textbf{硬度}：抵抗压入、磨损、划伤或切削的能力。
+  \item 硬度测试有不同标尺，题目若给标尺必须按对应标尺读数。
+  \item \textbf{Charpy impact test}：用冲击能量评价材料在不同温度下的韧性。
+  \item ductile-to-brittle transition temperature 可由最大/最小冲击能量平均值，或指定能量阈值读出。
+\end{itemize}
+
+\conceptqa{硬度 Hardness}
+{硬度是材料抵抗局部塑性变形的能力，例如抵抗压入、划伤和磨损。硬度越高，通常耐磨性越好。}
+{Hardness is the resistance to local plastic deformation, such as indentation, scratching, and wear. A harder material usually has better wear resistance.}
+
+\conceptqa{夏比冲击试验 Charpy impact test}
+{夏比冲击试验通过摆锤冲断带缺口试样，测量材料吸收的冲击能量，用于评价材料韧性和低温脆化趋势。}
+{The Charpy impact test breaks a notched specimen with a pendulum and measures the absorbed impact energy. It is used to evaluate toughness and ductile-to-brittle transition behavior.}
+
+\conceptqa{韧脆转变温度 Ductile-to-brittle transition temperature}
+{韧脆转变温度是材料从高吸能的韧性断裂行为转变为低吸能脆性断裂行为的温度范围，常由冲击能量--温度曲线读出。}
+{The ductile-to-brittle transition temperature is the temperature range where a material changes from high-energy ductile fracture to low-energy brittle fracture. It is usually read from an impact energy versus temperature curve.}
+
+\section{强化机制}
+
+\sourcepage{Topic 3, pages 47--52}
+
+单相金属常见强化机制：
+
+\begin{itemize}
+  \item \textbf{细晶强化}：晶界阻碍位错运动；晶粒越细，屈服强度越高。
+  \item \textbf{固溶强化}：溶质原子造成晶格畸变，阻碍位错运动。
+  \item \textbf{应变强化/加工硬化}：塑性变形增加位错密度，使后续变形更困难。
+\end{itemize}
+
+\conceptqa{强化机制 Strengthening mechanisms}
+{金属塑性变形主要与位错运动有关。提高强度的基本思路是阻碍位错运动，例如细化晶粒、固溶强化和应变强化。}
+{Plastic deformation in metals is mainly related to dislocation motion. Strengthening mechanisms increase strength by obstructing dislocation motion, for example grain refinement, solid-solution strengthening, and strain hardening.}
+
+\conceptqa{细晶强化 Grain refinement}
+{细化晶粒会增加晶界数量，晶界能阻碍位错运动，因此通常提高材料屈服强度。}
+{Grain refinement increases the number of grain boundaries. Grain boundaries impede dislocation motion and therefore usually increase yield strength.}
+
+\conceptqa{应变强化/冷加工 Strain hardening / cold working}
+{冷加工使材料发生塑性变形并增加位错密度，位错之间互相阻碍运动，使材料强度提高但延性通常下降。}
+{Cold working plastically deforms the material and increases dislocation density. Dislocations obstruct each other, increasing strength but usually reducing ductility.}
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{应力--应变图中 $E$、$S_y$、$S_u$ 的标注方式。}
+\end{figure}

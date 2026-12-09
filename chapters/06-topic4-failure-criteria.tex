@@ -1,0 +1,427 @@
+\chapter{Topic 4：机械失效与失效准则}
+
+\section{题型识别}
+
+\sourcepage{Topic 4, pages 56--78；Past papers 2022--23 Q1(1)/Q2, 2023--24 Q1(1)(2), 2024--25 Q1}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item failure mode、ductile fracture、brittle fracture、fatigue failure；
+  \item failure phenomena、failure type、prevent or slow the failure process；
+  \item beachmarks、striations、grain boundary voids、creep rupture；
+  \item ductile material、brittle material、stress-strain diagram；
+  \item principal stress、Mohr's circle、static failure criterion；
+  \item Tresca、maximum shear stress、von Mises、distortion energy；
+  \item maximum normal stress、Coulomb--Mohr、modified Mohr；
+  \item stress concentration、crack、brittle fracture、ductile-to-brittle transition。
+  \item Soderberg、Modified Goodman、Gerber、ASME-elliptic fatigue failure criteria diagram。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 4 的关键词通常决定你是做“图片识别/预防措施”，还是做“静态失效准则选择/画疲劳准则图”。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{failure phenomena} / \textit{failure type}
+& 失效现象 / 失效类型
+& 先看图像特征，再判断 fatigue、creep、brittle fracture 等；答案还要写一个 prevention/slowdown 方法。\\
+\textit{beachmarks} / \textit{striations}
+& 贝纹 / 条纹
+& 疲劳断裂识别关键词；写 cyclic loading、crack initiation、crack propagation。\\
+\textit{grain boundary voids} / \textit{creep rupture}
+& 晶界空洞 / 蠕变断裂
+& 高温 + 长时间 + 静载；预防写降温、降载、换 creep-resistant material。\\
+\textit{brittle fracture}
+& 脆性断裂
+& 突然断裂、塑性变形很小；预防写减少缺口/裂纹、选 tougher material、避免低温冲击。\\
+\textit{ductile material}
+& 延性材料
+& 静态失效优先考虑 Tresca 或 von Mises；通常用 $S_y$ 比较。\\
+\textit{brittle material}
+& 脆性材料
+& 优先考虑 maximum normal stress、Coulomb--Mohr 或 modified Mohr；注意 $S_{ut}$ 和 $S_{uc}$。\\
+\textit{principal stress} / \textit{Mohr's circle}
+& 主应力 / Mohr 圆
+& 先求 $\sigma_1,\sigma_2,\sigma_3$，再套对应静态失效准则。\\
+\textit{Tresca} / \textit{maximum shear stress}
+& 最大剪应力准则
+& 延性材料保守屈服准则；看最大主应力差或最大剪应力。\\
+\textit{von Mises} / \textit{distortion energy}
+& von Mises / 畸变能准则
+& 先算等效应力 $\sigma'$，再检查 $\sigma'\le S_y/n$。\\
+\textit{Soderberg} / \textit{Goodman} / \textit{Gerber} / \textit{ASME}
+& 疲劳准则图
+& 画 $\sigma_m$ 横轴、$\sigma_a$ 纵轴；标 $S_e,S_y,S_{ut}$，Soderberg 最保守。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+失效准则本身通常比较“同单位的应力/强度”，所以关键是让所有应力项同单位：
+
+\begin{itemize}
+  \item $\sigma,\tau,\sigma'$、$S_y,S_{ut},S_{uc},S_e$ 建议全部用 MPa。
+  \item 若应力来自 Topic 2/6，继续用 N--mm--MPa；不要一部分用 Pa，一部分用 MPa。
+  \item 安全系数 $n$、应力集中系数 $K_t$、$K_{ts}$ 都无单位。
+  \item 画 Goodman/Soderberg/Gerber/ASME 图时，坐标轴单位与 $S_e,S_y,S_{ut}$ 保持一致，通常写 MPa。
+\end{itemize}
+
+\section{Topic 4 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$\sigma,\epsilon$ & 应力、应变 & 图上坐标轴或题目给 & 脆性/延性材料曲线画图 \\
+$E$ & 杨氏模量，弹性段斜率 & 材料表给或从曲线初始斜率看 & stress-strain diagram 标注 \\
+$S_y$ & 屈服强度/yield strength & 材料表或题目给 & Tresca、von Mises、Soderberg、ASME、屈服检查 \\
+$S_{ut}$ & 极限抗拉强度/ultimate tensile strength & 材料表或题目给 & 脆性最大正应力、Goodman/Gerber 图 \\
+$S_{uc}$ & 极限抗压强度/ultimate compressive strength & 材料表或题目给 & Coulomb--Mohr / modified Mohr 脆性准则 \\
+$\sigma_1,\sigma_2,\sigma_3$ & 三个主应力，按大小排序 & 题目给；或由 Mohr 圆/应力变换求 & 最大剪应力、Tresca、von Mises、脆性准则 \\
+$\tau_{\max}$ & 最大剪应力 & 由主应力计算：$(\sigma_1-\sigma_3)/2$。\textcolor{blue}{求值见公式 (6.1)} & Tresca 最大剪应力准则 \\
+$\sigma'$ & von Mises 等效应力 & 由应力分量或主应力公式算。\textcolor{blue}{求值见公式 (6.3)} & 畸变能准则、静强度校核 \\
+$\sigma_x,\sigma_y,\sigma_z$ & 三个正应力分量 & 题目应力状态给出；或由力学公式算 & von Mises 三维公式 \\
+$\tau_{xy},\tau_{yz},\tau_{zx}$ & 三个剪应力分量 & 题目应力状态给出；或由扭转/剪切公式算 & von Mises 三维公式 \\
+$n$ & 安全系数/factor of safety & 题目指定；或题目要求求出 & 所有失效准则右侧分母 \\
+$\sigma_a$ & 交变应力/alternating stress & 疲劳题由最大最小应力算。\textcolor{blue}{疲劳图公式见 (6.6)/(6.7)} & 疲劳准则图纵轴 \\
+$\sigma_m$ & 平均/中值应力/mean stress & 疲劳题由最大最小应力算。\textcolor{blue}{疲劳图公式见 (6.6)/(6.7)} & 疲劳准则图横轴 \\
+$S_e$ & 耐久极限/endurance limit & Topic 5 修正计算或题目给。\textcolor{blue}{Topic 5 见公式 (7.6)} & 疲劳准则图的纵轴截距 \\
+Soderberg & 最保守疲劳准则线 & 图上画线；连接 $S_e$ 和 $S_y$ & 23--24 Q1(2) 画图题 \\
+Goodman & 常用线性疲劳准则 & 图上画线；连接 $S_e$ 和 $S_{ut}$ & 疲劳准则画图/计算 \\
+Gerber curve & 抛物线疲劳准则 & 图上画曲线，通常在 Goodman 外侧 & 疲劳准则比较 \\
+ASME elliptic & 椭圆型疲劳准则 & 图上画椭圆曲线，使用 $S_y$ & 疲劳准则比较 \\
+\bottomrule
+\end{longtable}
+
+\section{22--25 Q1(1)：脆性与塑性/韧性材料应力--应变图}
+
+\sourcepage{Topic 4, slide 56；Past papers 2022--23 Q1(1), 2023--24 Q1(1), 2024--25 Q1(1)}
+
+这道题在前三年 Question 1 的第一小题都出现过，复习时按必考处理。题目常见问法是：比较 brittle and ductile materials，画出 stress-strain diagrams，并在图上标出 Young's modulus、yield strength 和 ultimate strength。
+
+\conceptqa{Brittle vs ductile materials}
+{塑性/延性/韧性材料在本题里对应 ductile material，断裂前有明显塑性变形，常出现 necking，工程应力--应变曲线有较长 plastic range。脆性材料对应 brittle material，断裂前塑性变形很小，通常突然断裂，应力--应变曲线较短，几乎没有明显 necking。}
+{Ductile materials undergo significant plastic deformation before fracture and usually show necking. Brittle materials fracture suddenly with little plastic deformation and little or no necking.}
+
+画图必须标清楚：
+
+\begin{itemize}
+  \item 横轴：strain $\epsilon$；纵轴：stress $\sigma$。
+  \item $E$ / Young's modulus：初始弹性直线段斜率，即 stiffness。
+  \item $S_y$ / yield strength：开始明显塑性变形的位置；脆性材料可用 0.2\% offset yield 表示。
+  \item $S_u$ 或 $S_{ut}$ / ultimate strength：工程应力--应变曲线最高点。
+  \item ductile 曲线：先弹性、再屈服、长 plastic range、到 ultimate 后 necking，最后 fracture。
+  \item brittle 曲线：弹性段后很快断裂，塑性区很短，fracture 前几乎没有预警。
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{三年连续出现的 Q1(1) 核心图：ductile 与 brittle materials 的应力--应变曲线，注意标出 $E$、$\sigma_Y$ 和 $\sigma_U$。}
+\end{figure}
+
+\section{失效准则选择}
+
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+材料/载荷 & 常用准则 & 考试判断 \\
+\midrule
+延性金属，静载，多轴应力 & von Mises 或 Tresca & 优先 von Mises；Tresca 更保守 \\
+脆性材料，拉压强度接近 & 最大正应力准则 & 看主应力是否超过拉/压强度 \\
+脆性材料，拉压强度不同 & Coulomb--Mohr 或 Modified Mohr & 铸铁、陶瓷、混凝土类题要注意 $S_{ut}\ne S_{uc}$ \\
+变载/循环载荷 & Goodman、Gerber、Soderberg、ASME-elliptic & 转到疲劳章节 \\
+\bottomrule
+\end{tabularx}
+
+选择准则时先问三个问题：
+
+\begin{enumerate}
+  \item 材料是延性还是脆性？
+  \item 载荷是静载还是循环载荷？
+  \item 题目给的是单轴应力、平面应力还是三维主应力？
+\end{enumerate}
+
+\section{主应力与最大剪应力}
+
+\keyformula{
+  \tau_{\max}=\frac{\sigma_1-\sigma_3}{2},\qquad \sigma_1\ge \sigma_2\ge \sigma_3
+}{
+Tresca 准则、Mohr 圆和最大剪应力判断。若是平面应力，第三个主应力通常为 $0$，排序时不能漏掉。
+}
+\symbolnote{$\tau_{\max}$：最大剪应力；$\sigma_1,\sigma_2,\sigma_3$：按大小排序的三个主应力。}
+
+平面应力的两个非零主应力常记为 $\sigma_A,\sigma_B$。使用 Tresca 时要把 $0$ 一起放进去排序，否则会漏掉纯拉或纯压情况。
+
+\section{Tresca 最大剪应力准则}
+
+\sourcepage{Topic 4, pages 65--66}
+
+\keyformula{
+  \tau_{\max}\le \frac{S_y}{2n}
+}{
+延性材料静强度校核；题目明确写 maximum shear stress theory 或 Tresca 时使用。
+}
+\symbolnote{$S_y$：屈服强度；$n$：设计安全系数。}
+
+等价写法：
+
+\[
+\sigma_1-\sigma_3 \le \frac{S_y}{n}.
+\]
+\symbolnote{$\sigma_1$：最大主应力；$\sigma_3$：最小主应力；$S_y$：屈服强度；$n$：安全系数。}
+
+平面应力下常用分段判断：
+
+\begin{itemize}
+  \item $\sigma_A\ge\sigma_B\ge0$：检查 $\sigma_A\le S_y/n$；
+  \item $\sigma_A\ge0\ge\sigma_B$：检查 $\sigma_A-\sigma_B\le S_y/n$；
+  \item $0\ge\sigma_A\ge\sigma_B$：检查 $-\sigma_B\le S_y/n$。
+\end{itemize}
+
+\section{von Mises 畸变能准则}
+
+\sourcepage{Topic 4, pages 67--70}
+
+\keyformula{
+  \sigma'=\sqrt{\frac{(\sigma_x-\sigma_y)^2+(\sigma_y-\sigma_z)^2+(\sigma_z-\sigma_x)^2+6(\tau_{xy}^2+\tau_{yz}^2+\tau_{zx}^2)}{2}}
+}{
+延性、各向同性金属在多轴静载下的屈服判断。
+}
+\symbolnote{$\sigma'$：von Mises 等效应力；$\sigma_x,\sigma_y,\sigma_z$：三个正应力分量；$\tau_{xy},\tau_{yz},\tau_{zx}$：三个剪应力分量。}
+
+用主应力表示：
+
+\[
+\sigma'=\sqrt{\sigma_1^2+\sigma_2^2+\sigma_3^2-\sigma_1\sigma_2-\sigma_2\sigma_3-\sigma_1\sigma_3}.
+\]
+\symbolnote{$\sigma_1,\sigma_2,\sigma_3$：三个主应力；$\sigma'$：von Mises 等效应力。}
+
+设计条件：
+
+\[
+\sigma'\le \frac{S_y}{n}.
+\]
+\symbolnote{$S_y$：屈服强度；$n$：安全系数。}
+
+常见特例：
+
+\[
+\sigma'=\sqrt{\sigma^2+3\tau^2}
+\]
+\symbolnote{$\sigma$：同一点正应力；$\tau$：同一点剪应力。}
+
+适用于同一点同时有一个正应力和一个剪应力的轴类题。von Mises 与静水压力无关；如果只有纯静水压且无剪切畸变，von Mises 不预测屈服。
+
+\section{脆性材料准则}
+
+\sourcepage{Topic 4, pages 71--74}
+
+最大正应力准则：
+
+\keyformula{
+  \sigma_1 \le \frac{S_{ut}}{n},\qquad
+  -\sigma_3 \le \frac{S_{uc}}{n}
+}{
+脆性材料、题目给主应力且没有要求 Mohr 类准则时快速检查。
+}
+\symbolnote{$S_{ut}$：极限抗拉强度；$S_{uc}$：极限抗压强度；$\sigma_1$：最大主应力；$\sigma_3$：最小主应力。}
+
+Coulomb--Mohr 的典型形式：
+
+\keyformula{
+  \frac{\sigma_1}{S_{ut}}-\frac{\sigma_3}{S_{uc}}\le \frac{1}{n}
+}{
+脆性材料拉伸强度和压缩强度差异明显，并且 $\sigma_1\ge0\ge\sigma_3$ 时使用。
+}
+\symbolnote{$n$：安全系数；其余符号同上。}
+
+脆性题的关键是不要把 $S_y$ 当作失效强度；脆性材料通常按极限拉伸/压缩强度判断。
+
+\section{断裂与失效模式概念题}
+
+\sourcepage{Topic 4, pages 6--20, 47--49}
+
+\begin{itemize}
+  \item \textbf{延性断裂}：破坏前有明显塑性变形，通常有 necking 和剪切唇。
+  \item \textbf{脆性断裂}：塑性变形小，裂纹快速扩展，断口可出现放射状或人字形特征。
+  \item \textbf{应力集中}：孔、肩部、键槽、尖角、焊缝缺陷会放大局部应力，是疲劳和脆断的重要诱因。
+  \item \textbf{低温脆化}：一些钢在低温下会由延性行为转为脆性行为，属于 ductile-to-brittle transition。
+\end{itemize}
+
+如果题目问“如何避免失效”，可以从降低应力集中、提高圆角半径、避免尖角、改善表面质量、选择更高韧性材料、控制温度和避免过载几个方向回答。
+
+\section{22--25 Q1 图片题：失效现象识别与预防}
+
+\sourcepage{Topic 4, slides 31--33, 40--41, 48--50, 53；Past papers 2022--23 Q1(3), 2024--25 Q1(2)}
+
+这类题在 2022--23 和 2024--25 的 Question 1 都出现过。题干通常写成：From the failure phenomena, assess the failure types, and propose one possible solution to prevent or slow the relevant failure process。考场答题要按三步写：先看图片特征，再写 failure type，最后写一个 prevention solution。
+
+\conceptqa{Failure phenomena picture question}
+{图片题不要只写“断了”。要把现象和机理连起来：如果看到半圆形/贝壳状/海滩波纹、裂纹逐步扩展区和最终快速断裂区，优先判断为 fatigue failure；如果看到高温环境、长期静载、晶界空洞、微裂纹或 threaded rod in furnace，优先判断为 creep rupture。}
+{If the picture shows beachmarks, striations, crack propagation and final rupture, identify fatigue failure. If it shows high temperature, static load, grain-boundary voids or creep cracking, identify creep rupture.}
+
+\subsection*{考场速答模板}
+
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}XX@{}}
+\toprule
+失效类型 & 图片识别依据 & 可以写的预防措施 \\
+\midrule
+\textbf{疲劳失效 Fatigue}
+& 循环载荷；断口上有 beachmarks（海滩波纹）或 striations（条纹）；能分出 crack initiation、crack propagation 和 final rupture。
+& 降低交变应力；避免尖角、notch、孔边和差焊缝导致的 stress concentration；增大圆角半径；改善表面质量；shot peening 产生残余压应力。 \\
+\textbf{蠕变断裂 Creep rupture}
+& 高温 + 长期静载 + 时间效应；晶界分离、grain boundary voids、cavities、micro-fissures、creep cracking；炉内螺杆/高温紧固件是典型场景。
+& 降低工作温度；降低载荷/应力；使用更耐高温、抗蠕变材料；缩短高温服役时间；做定期 inspection 和 maintenance。 \\
+\textbf{脆性断裂 Brittle fracture}
+& 塑性变形很小，断裂突然；断口较平、可见放射状或扇形裂纹纹理；常由低温、缺口、裂纹或冲击触发。
+& 选更高韧性材料；避免低温服役；减小缺口和尖角；做裂纹检查；降低冲击载荷或加安全系数。 \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{最像真题的 PPT 图}
+
+Slide 53 是最接近真题题干的页面：它直接让你根据 failure phenomena 判断 failure reasons，并提出 prevent or slow the failure process 的方案。图 B 是典型 fatigue beachmarks，图 C 是典型 creep / grain boundary voids。
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{真题同款图片题模板：根据 failure phenomena 判断失效原因，并写一个预防或减缓措施。}
+\end{figure}
+
+\subsection*{疲劳失效：海滩波纹与预防}
+
+看到疲劳图片时，优先找 beachmarks / striations。Beachmarks 是宏观尺度的裂纹扩展痕迹，通常一圈一圈像贝壳或海滩波纹；striations 是微观尺度下每个循环推进留下的细条纹。答题时可以写：
+
+\begin{itemize}
+  \item \textbf{中文：} 该断口有海滩波纹/条纹，说明裂纹在循环载荷下逐步扩展，属于疲劳失效。
+  \item \textbf{English:} The beachmarks/striations indicate progressive crack growth under cyclic loading, so the failure type is fatigue failure.
+  \item \textbf{预防：} 避免尖角和 notch，增加圆角半径，改善焊缝/表面质量，或采用 shot peening 引入残余压应力。
+  \item \textbf{English:} Avoid sharp corners and notches, increase the fillet radius, improve the surface/weld quality, or use shot peening to introduce residual compressive stress.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{疲劳失效识别图：Beachmarks（海滩波纹）和 striations 是图片题最重要的关键词。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{疲劳预防：降低 mean stress，避免 notch 和几何不连续，使用圆角过渡或 shot peening。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{疲劳案例：焊缝轮廓差、冷裂纹和应力集中降低 fatigue strength，循环应力导致疲劳裂纹。}
+\end{figure}
+
+\subsection*{蠕变失效：高温静载与晶界空洞}
+
+看到 creep 图片时，优先找 high temperature、static load、time、grain boundary voids、cavities、micro-fissures。答题时可以写：
+
+\begin{itemize}
+  \item \textbf{中文：} 该构件在高温和长期静载下工作，显微组织中出现晶界空洞和微裂纹，说明属于蠕变断裂。
+  \item \textbf{English:} The high-temperature static loading and grain-boundary voids indicate creep rupture.
+  \item \textbf{预防：} 降低工作温度或应力，换用抗蠕变/耐高温材料，缩短服役时间并定期检查。
+  \item \textbf{English:} Reduce the operating temperature or stress, use creep-resistant or high-temperature materials, shorten the service time, and inspect regularly.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{蠕变裂纹发展：isolated creep voids、micro-fissures 和 creep cracking。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{蠕变断裂机理：grain boundary separation、internal cracks、cavities 和 voids。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{蠕变案例：炉内 threaded rod 同时满足 static load 和 high temperature，是 creep rupture 的典型场景。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{蠕变显微特征：高密度 voids 和 grain boundary voids 是 creep damage 的强证据。}
+\end{figure}
+
+\section{23--24 Q1(2)：疲劳准则画图题}
+
+\sourcepage{Topic 4, slides 76--77；Past paper 2023--24 Q1(2)}
+
+这题不是让你做复杂计算，而是让你会画并解释 fluctuating-stress fatigue diagram。坐标轴必须写清楚：
+
+\begin{itemize}
+  \item 横轴：midrange stress / mean stress，$\sigma_m$；
+  \item 纵轴：alternating stress，$\sigma_a$；
+  \item 纵轴截距通常是 $S_e$，横轴常见截距是 $S_y$ 或 $S_{ut}$；
+  \item Soderberg line 在最里面，面积最小，所以最保守；
+  \item Gerber 是向外鼓出的抛物线，通常比 Modified Goodman 不保守；
+  \item 点落在某条准则线的 on or above 一侧表示 failure。
+\end{itemize}
+
+考试画图时按这个顺序画最稳：先画坐标轴和 $S_e$、$S_y$、$S_{ut}$；再画 Soderberg 直线；再画 Modified Goodman 直线；再画 Gerber 曲线和 ASME-elliptic 曲线；最后标注 First-cycle yield / Langer static yield。
+
+\keyformula{
+  \text{Soderberg: }\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_y}=\frac{1}{n},\qquad
+  \text{Modified Goodman: }\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_{ut}}=\frac{1}{n}
+}{
+23--24 Q1(2) 画图题和后续轴疲劳计算题都会用；Soderberg 用 $S_y$，Goodman 用 $S_{ut}$。
+}
+\symbolnote{$\sigma_a$：交变应力；$\sigma_m$：平均/中值应力；$S_e$：耐久极限；$S_y$：屈服强度；$S_{ut}$：极限抗拉强度；$n$：安全系数。}
+
+\keyformula{
+  \text{Gerber: }\frac{n\sigma_a}{S_e}+\left(\frac{n\sigma_m}{S_{ut}}\right)^2=1,\qquad
+  \text{ASME-elliptic: }\left(\frac{n\sigma_a}{S_e}\right)^2+\left(\frac{n\sigma_m}{S_y}\right)^2=1
+}{
+题目点名 Gerber 或 ASME-elliptic 时使用；若只是比较保守程度，通常 Soderberg 最保守。
+}
+\symbolnote{Gerber 使用 $S_{ut}$ 并呈抛物线；ASME-elliptic 使用 $S_y$ 并呈椭圆型曲线。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{23--24 Q1(2) 画图题核心图：Soderberg、Modified Goodman、Gerber、ASME-elliptic 和 Langer static yield。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{疲劳失效准则公式表：安全系数 $n$ 的代入方式。}
+\end{figure}
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{静载失效准则选择：延性材料优先 von Mises/Tresca，脆性材料优先最大正应力/Mohr。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{von Mises 畸变能准则的等效应力公式。}
+\end{figure}

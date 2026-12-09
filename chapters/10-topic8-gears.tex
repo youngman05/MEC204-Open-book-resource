@@ -1,0 +1,353 @@
+\chapter{Topic 8：齿轮}
+
+\section{题型识别}
+
+\sourcepage{Topic 8, pages 15--17, 55--73；Past papers 2022--23 Q3, 2024--25 Q2}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item spur gear、gear train、pinion、idler gear；
+  \item module、number of teeth、pitch diameter、circular pitch；
+  \item speed ratio、center distance、compound gear train；
+  \item pitch-line velocity、transmitted load、tangential force；
+  \item pressure angle、radial force、gear FBD。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 8 的关键词通常告诉你先做几何、速度比，还是齿轮受力。齿轮题不要一开始就画轴承反力，先确定节圆和转速关系。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{spur gear}
+& 直齿轮
+& 无轴向力；主要算切向力 $W_t$ 和径向力 $W_r=W_t\tan\phi$。\\
+\textit{pinion}
+& 小齿轮 / 主动小齿轮
+& 常作为输入齿轮；用它的齿数、直径和转速算第一步速度/扭矩。\\
+\textit{idler gear}
+& 惰轮
+& 通常只改变旋转方向，不改变总传动比大小；不要把惰轮齿数误乘进总比值。\\
+\textit{module}
+& 模数
+& 用 $d=mN$；啮合齿轮 module 必须相同。\\
+\textit{number of teeth}
+& 齿数
+& 用于速度比 $n_1/n_2=N_2/N_1$ 和节圆直径 $d=mN$。\\
+\textit{pitch diameter}
+& 节圆直径
+& 齿轮几何和力臂都用它；由 $d=mN$ 算，或题目直接给。\\
+\textit{circular pitch}
+& 圆周齿距
+& 用 $p=\pi m=\pi d/N$；多为几何小问。\\
+\textit{train value} / \textit{gear train}
+& 轮系传动值 / 齿轮系
+& 从输入到输出逐级相乘；注意 driver/driven 的齿数位置。\\
+\textit{transmitted load} / \textit{tangential force}
+& 传递载荷 / 切向力
+& 用功率或扭矩求 $W_t$；这是齿轮传递功率的主要力。\\
+\textit{pressure angle}
+& 压力角
+& 直齿轮常见 $20^\circ$；用 $W_r=W_t\tan\phi$ 求径向分力。\\
+\textit{gear FBD}
+& 齿轮自由体图
+& 先画 $W_t,W_r$，再把这些力传到轴和轴承反力计算中。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+齿轮题常同时出现 SI 和英制公式，先判断题目单位，不要把两套公式混着用。
+
+\begin{itemize}
+  \item SI 几何通常用 mm：$m,d,p$ 都用 mm，齿数 $N$ 无单位。
+  \item 若用 $W_t=60000H/(\pi dn)$，则 $H$ 用 kW，$d$ 用 mm，$n$ 用 rev/min，算出的 $W_t$ 用 kN；需要进入受力/应力时再换成 N。
+  \item 若先用 $T=H/\omega$，确认 $H$ 是 W 还是 kW；得到 N\,m 后，若要除以 mm 半径求力，要换成 N\,mm。
+  \item 英制公式 $W_t=33000H/V$ 中 $H$ 用 hp，$V$ 用 ft/min，$W_t$ 用 lbf；不要和 SI 的 kW/mm 公式混用。
+\end{itemize}
+
+\section{Topic 8 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$m$ & 模数/module & 题目给；或由 $d/N$ 计算。\textcolor{blue}{求值见公式 (10.1)} & 齿轮尺寸基本量，啮合齿轮必须相同 \\
+$N$ & 齿数/number of teeth & 题目给；或由传动比反推。\textcolor{blue}{速度关系见公式 (10.4)/(10.5)} & 节圆直径、速度比、轮系 \\
+$d$ & 节圆直径/pitch diameter & 题目给；或由 $d=mN$ 算。\textcolor{blue}{求值见公式 (10.1)} & 几何尺寸、扭矩转切向力 \\
+$p$ & 圆周齿距/circular pitch & 由 $p=\pi m$ 或 $p=\pi d/N$ 算。\textcolor{blue}{求值见公式 (10.2)} & 几何概念/计算题 \\
+$P$ & 径节/diametral pitch，注意不是功率 & 英制题给或由 $P=N/d$ 算。\textcolor{blue}{见 10.3 小节英制式} & 英制齿轮几何 \\
+$C$ & 中心距/center distance & 由两个节圆直径或齿数算。\textcolor{blue}{求值见公式 (10.3)} & 齿轮对几何 \\
+$n_1,n_2,\ldots$ & 各齿轮转速 & 题目给输入转速，按传动比传递。\textcolor{blue}{求值见公式 (10.4)/(10.5)} & speed ratio / train value \\
+$e$ & 轮系传动值/train value & 由输入输出转速比或齿数比算。\textcolor{blue}{求值见公式 (10.5)} & 轮系概念和计算 \\
+$T$ & 扭矩/torque & 题目给；或由功率和角速度算。\textcolor{blue}{见公式 (10.6)} & 求齿轮切向力 \\
+$H$ 或 $P_{\text{power}}$ & 功率/power & 题目给，注意单位 kW/W/hp。\textcolor{blue}{转 $W_t$ 见公式 (10.7)/(10.8)} & 求 $W_t$ 或扭矩 \\
+$\omega$ & 角速度/angular speed & 由 rpm 换算。\textcolor{blue}{用于公式 (10.6)} & $H=T\omega$ \\
+$W_t$ & 切向载荷/transmitted tangential load & 由功率、扭矩和节圆直径算。\textcolor{blue}{求值见公式 (10.6)/(10.7)/(10.8)} & 齿轮 FBD、轴受力、弯矩 \\
+$W_r$ & 径向分力/radial load & 由 $W_r=W_t\tan\phi$ 算。\textcolor{blue}{求值见公式 (10.9)} & 齿轮 FBD、轴承反力 \\
+$\phi$ & 压力角/pressure angle & 题目给；直齿轮常见 $20^\circ$；\textcolor{red}{压力角（$20^\circ$）永远是总推力 $F$ 与切向力 $W_t$ 之间的夹角。} & 径向力公式 \\
+$V$ & 节线速度/pitch-line velocity & 由 $V=\omega d/2=\pi dn/60$ 算。\textcolor{blue}{英制 $W_t$ 用公式 (10.8)} & 功率-载荷换算、带/齿轮速度 \\
+idler gear & 惰轮 & 题目结构给出 & 改变旋转方向，通常不改变总传动比大小 \\
+\bottomrule
+\end{longtable}
+
+\section*{计算题主流程：齿轮几何、速度与受力}
+
+\noindent\examtag{总原则}
+齿轮题通常不是只算一个速度比。做题顺序应是先定几何，再传速度/扭矩，最后把齿轮啮合力放进 FBD。
+
+\begin{enumerate}
+  \item \textbf{先算几何。}
+  \[
+  d=mN,\qquad p=\pi m,\qquad C=\frac{d_1+d_2}{2}.
+  \]
+  啮合齿轮的 module 必须相同。
+
+  \item \textbf{再算速度比/轮系。}
+  一对啮合齿轮：
+  \[
+  \frac{n_1}{n_2}=\frac{N_2}{N_1}=\frac{d_2}{d_1}.
+  \]
+  多级轮系从输入到输出逐级相乘；idler gear 通常只改方向，不改传动比大小。
+
+  \item \textbf{由功率和转速求扭矩或切向力。}
+  \[
+  P=T\omega,\qquad W_t=\frac{2T}{d}.
+  \]
+  若用课件 SI 快捷式：
+  \[
+  W_t=\frac{60000H}{\pi dn}.
+  \]
+
+  \item \textbf{由压力角分解径向力。}
+  \[
+  W_r=W_t\tan\phi.
+  \]
+  直齿轮常见 $\phi=20^\circ$；方向由 FBD 判断。
+
+  \item \textbf{最后画齿轮/轴承 FBD。}
+  在齿轮啮合点放 $W_t$ 和 $W_r$，再把它们传给轴和轴承反力计算。若题目问 shaft/bearing reactions，不能停在 $W_t,W_r$。
+\end{enumerate}
+
+\section{基本几何关系}
+
+\sourcepage{Topic 8, pages 15--17}
+
+\keyformula{
+  m=\frac{d}{N},\qquad d=mN
+}{
+模数、节圆直径、齿数之间的关系。相互啮合的齿轮模数必须相同。
+}
+\symbolnote{$m$：模数；$d$：节圆直径；$N$：齿数。}
+
+\keyformula{
+  p=\pi m=\frac{\pi d}{N}
+}{
+circular pitch 齿距；2024--25 Q2 直接考过 circular pitch。
+}
+\symbolnote{$p$：圆周齿距，即节圆上相邻齿对应点之间的弧长。}
+
+英制径节：
+
+\[
+P=\frac{N}{d},\qquad p=\frac{\pi}{P}.
+\]
+\symbolnote{$P$：径节，单位 teeth/in；$N$：齿数；$d$：节圆直径；$p$：圆周齿距。}
+
+一对外啮合直齿轮的中心距：
+
+\keyformula{
+  C=\frac{d_1+d_2}{2}=\frac{m(N_1+N_2)}{2}
+}{
+由模数和齿数求中心距。
+}
+\symbolnote{$C$：两齿轮中心距；$d_1,d_2$：两个齿轮节圆直径；$N_1,N_2$：两个齿轮齿数。}
+
+\section{速度比与轮系}
+
+\sourcepage{Topic 8, pages 55--58}
+
+一对齿轮：
+
+\keyformula{
+  \frac{n_2}{n_3}=\frac{N_3}{N_2}=\frac{d_3}{d_2},\qquad
+  n_3=\frac{N_2}{N_3}n_2
+}{
+由主动轮转速求从动轮转速。外啮合方向相反，计算大小时可先取绝对值。
+}
+\symbolnote{$n_2,n_3$：齿轮 2 和齿轮 3 的转速；$N_2,N_3$：齿数；$d_2,d_3$：节圆直径。}
+
+\noindent\examtag{通用性}
+这个速度比公式不只适用于平行轴直齿轮。只要两齿轮正常啮合，平行啮合、垂直啮合或空间交错啮合都按同一个反比关系计算：
+\[
+  \frac{n_{\text{输入}}}{n_{\text{输出}}}
+  =
+  \frac{N_{\text{输出}}}{N_{\text{输入}}}
+  =
+  \frac{d_{\text{输出}}}{d_{\text{输入}}}.
+\]
+原因是齿轮传动的本质是共轭啮合：主动轮转过多少个齿，从动轮就必须对应啮合多少个齿，所以转速大小由齿数或节圆直径决定，而不是由齿轮在空间里怎么摆放决定。PPT 中也强调，这个关系适用于 spur、helical、bevel 和 worm gearset。空间方向只会影响旋转方向、受力方向和力的分解方式；不会改变速度比公式本身。若题目是蜗杆传动，把蜗杆的头数/starts 当作输入端的有效齿数来做速度比。
+
+复合轮系：
+
+\keyformula{
+  e=\frac{\text{主动齿轮齿数乘积}}{\text{从动齿轮齿数乘积}},\qquad
+  n_L=e\,n_F
+}{
+多级齿轮传动的速度比。中间惰轮通常只改变方向，不改变总速度比大小。
+}
+\symbolnote{$e$：轮系传动值；$n_F$：第一个齿轮转速；$n_L$：最后一个齿轮转速。}
+
+经验：单级齿轮可做到约 $10:1$，更大传动比通常用复合轮系。
+
+\section{直齿轮受力分析图怎么读}
+
+\sourcepage{Topic 8, pages 69--70}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 8 p.69：一对直齿轮的自由体受力图。}
+\end{figure}
+
+这张图的核心不是背箭头方向，而是看懂“谁对谁施力”和“斜向啮合力如何分解”。考试里遇到 gear FBD、spur gear force analysis 或 gear bearing load，先按下面顺序读图。
+
+\noindent\examtag{下标规则}
+图中 $a,b$ 表示两根轴，齿轮编号通常为 $2,3$。力的双下标按“前者施力给后者”读：
+\[
+  F_{32}=\text{gear 3 acting on gear 2},\qquad
+  F_{23}=\text{gear 2 acting on gear 3}.
+\]
+根据牛顿第三定律，$F_{32}$ 与 $F_{23}$ 大小相等、方向相反。若只分析齿轮 2，就画齿轮 3 施加在齿轮 2 上的 $F_{32}$；若分析齿轮 3，就反过来画 $F_{23}$。
+
+\noindent\examtag{啮合力分解}
+直齿轮齿面接触力沿压力线作用，方向不是纯切向。为了做计算，把 $F_{32}$ 分解为：
+\[
+  W_t=F_{32}^{t},\qquad F_{32}^{r}=F_{32}^{t}\tan\phi=W_t\tan\phi.
+\]
+\symbolnote{$F_{32}^{t}$：齿轮 3 对齿轮 2 的切向分力；$F_{32}^{r}$：径向分力；$W_t$：传递载荷/transmitted load；$\phi$：压力角。}
+
+\begin{itemize}
+  \item \textbf{切向分力 $F_{32}^{t}$ / $W_t$}：真正传递扭矩和功率的有效分力。它与节圆半径相乘给出扭矩：
+  \[
+    T=\frac{d}{2}W_t.
+  \]
+  \item \textbf{径向分力 $F_{32}^{r}$ / $W_r$}：由压力角带来的副作用，方向大致沿两齿轮中心连线，作用是把两根轴互相撑开：
+  \[
+    W_r=W_t\tan\phi.
+  \]
+\end{itemize}
+
+\noindent\examtag{轴和轴承承担什么}
+齿轮边缘受到切向力和径向力后，轴心必须提供反方向支撑力使齿轮满足 $\sum F_x=0,\sum F_y=0$。图里的 $F_{a2}$ 表示轴 $a$ 对齿轮 2 的支撑反力；它本质上就是啮合力传到轴和轴承后的载荷来源。后续做轴承题时，齿轮的 $W_t$ 和 $W_r$ 会进入轴的受力分析，进一步求支座反力和轴承径向载荷。
+
+\noindent\examtag{考场结论}
+直齿轮没有轴向力；主要载荷就是切向 $W_t$ 和径向 $W_r$。做题流程是：先由功率/扭矩求 $W_t$，再用 $W_r=W_t\tan\phi$ 求径向力，最后把 $W_t,W_r$ 放到齿轮所在轴的 FBD 中求轴承反力。
+
+\section{齿轮传力与功率}
+
+\sourcepage{Topic 8, pages 69--73}
+
+切向力是传递扭矩和功率的有效力：
+
+\keyformula{
+  T=\frac{d}{2}W_t,\qquad H=T\omega
+}{
+由功率/扭矩求齿轮齿面切向力。
+}
+\symbolnote{$T$：扭矩；$W_t$：切向传递载荷；$H$：功率；$\omega$：角速度。}
+
+SI 单位常用形式：若 $H$ 用 kW，$d$ 用 mm，$n$ 用 rev/min，$W_t$ 用 kN：
+
+\keyformula{
+  W_t=\frac{60000H}{\pi d n}
+}{
+齿轮 FBD 题快速求切向力；2024--25 Q2 的齿轮受力题相关。
+}
+\symbolnote{SI 制：$H$ 用 kW，$d$ 用 mm，$n$ 用 rev/min，算出的 $W_t$ 用 kN。}
+
+\textcolor{red}{考场提醒：看到 $W_t=\dfrac{60000H}{\pi d n}$ 时，心里默念“谁的转速，就配谁的直径（齿数）”。如果题目给主动轮（pinion 2）的转速和齿数，就用主动轮的数据先算 $d$ 和 $n$；中间惰轮（gear 3）的齿数不要混进这个公式。这样不会把不同齿轮的转速、直径或齿数混用。}
+
+英制单位常用形式：若 $H$ 用 hp，$V$ 用 ft/min，$W_t$ 用 lbf：
+
+\keyformula{
+  W_t=\frac{33000H}{V}
+}{
+英制功率--切向力换算；题目给 hp 和英寸尺寸时使用。
+}
+\symbolnote{英制：$H$ 用 hp；$V$ 是节线速度，单位 ft/min；算出的 $W_t$ 用 lbf。}
+
+若题目没有直接给 $V$，且节圆直径 $d$ 用 in、转速 $n$ 用 rev/min：
+\[
+  V=\frac{\pi d n}{12}.
+\]
+\symbolnote{$d$：节圆直径，单位 in；除以 $12$ 是把 inch/min 换成 ft/min。合并后也可写 $W_t=396000H/(\pi d n)$，此时 $H$ 用 hp、$d$ 用 in、$n$ 用 rev/min、$W_t$ 用 lbf。}
+
+径向力：
+
+\keyformula{
+  W_r=W_t\tan\phi
+}{
+直齿轮压力角为 $\phi$ 时，由切向力求径向分力。
+}
+\symbolnote{$W_r$：径向分力；$\phi$：压力角，直齿轮常见为 $20^\circ$。}
+
+节线速度：
+
+\[
+V=\frac{d}{2}\omega=\frac{\pi dn}{60}
+\]
+\symbolnote{$V$：节线速度；$d$：节圆直径；$\omega$：角速度；$n$：转速。若 $d$ 用 m，$V$ 为 m/s。}
+
+其中 $d$ 用 m 时 $V$ 为 m/s。
+
+\section{直齿轮 FBD 步骤}
+
+\begin{enumerate}
+  \item 由 $m$ 和 $N$ 求节圆直径 $d$。
+  \item 由 $H,n,d$ 求 $W_t$。
+  \item 由压力角求 $W_r=W_t\tan\phi$。
+  \item 在齿轮中心画扭矩，在啮合点画切向力和径向力。
+  \item 惰轮题：惰轮受两个啮合处的力，方向要分别根据接触齿轮判断。
+\end{enumerate}
+
+\section{齿轮类型概念}
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+类型 & 特点 \\
+\midrule
+直齿轮 & 平行轴，结构简单，受力有切向和径向分力，无轴向力 \\
+斜齿轮 & 啮合平稳、承载能力较高，但产生轴向力 \\
+锥齿轮 & 用于相交轴传动，可改变轴线方向 \\
+蜗杆蜗轮 & 可获得很大传动比，滑动摩擦显著，效率和润滑重要 \\
+\bottomrule
+\end{tabularx}
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{模数、节圆直径、齿数、齿距的基本关系。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{直齿轮由功率和转速求切向载荷的公式。}
+\end{figure}

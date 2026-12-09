@@ -1,0 +1,108 @@
+\chapter{Topic 0：课程结构与考试范围}
+
+\section{课程主线}
+
+\sourcepage{Topic 0, pages 3--4}
+
+MEC204 的内容可以粗略分成三层：
+
+\begin{enumerate}
+  \item \textbf{基础分析}：力分析、应力分析、材料性质、失效与疲劳。
+  \item \textbf{机械元件设计}：轴、轴上零件、轴承、齿轮、带传动、弹簧、螺纹与紧固件。
+  \item \textbf{制造与设计约束}：制造工艺、装配、加工可行性。
+\end{enumerate}
+
+从前三年试卷看，考试更偏向第 1 层和第 2 层：先用力学分析得到载荷，再用材料/失效/元件公式做尺寸或安全系数计算。
+
+\section*{题干关键词速译与触发动作}
+
+Topic 0 不对应某一道计算题，主要用来帮你把英文题干快速分流到正确章节。看到下面这些词，先判断该翻哪一个 Topic。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{force analysis} / \textit{FBD}
+& 受力分析 / 自由体图
+& 先翻 Topic 1，画 FBD，列 $\sum F=0,\sum M=0$，求支座反力或齿轮/轴承载荷。\\
+\textit{stress analysis} / \textit{torsion} / \textit{bending}
+& 应力分析 / 扭转 / 弯曲
+& 翻 Topic 2；把 $M,T,P,V$ 换成应力，注意 N--mm--MPa 单位。\\
+\textit{ductile} / \textit{brittle} / \textit{stress-strain}
+& 延性/脆性材料 / 应力--应变图
+& 翻 Topic 3 或 Topic 4；概念题通常要画图并标 $E,S_y,S_{ut}$。\\
+\textit{failure criteria} / \textit{von Mises} / \textit{Tresca}
+& 失效准则 / von Mises / Tresca
+& 翻 Topic 4；先算主应力或等效应力，再和强度除以安全系数比较。\\
+\textit{fatigue} / \textit{Goodman} / \textit{endurance limit}
+& 疲劳 / Goodman / 耐久极限
+& 翻 Topic 5；先分交变/中值应力，再算 $S_e$，最后用疲劳准则。\\
+\textit{shaft} / \textit{bearing} / \textit{gear}
+& 轴 / 轴承 / 齿轮
+& 翻 Topic 6--8；通常先受力，再进入轴强度、轴承寿命或齿轮受力。\\
+\textit{belt} / \textit{spring} / \textit{bolt}
+& 带传动 / 弹簧 / 螺栓
+& 分别翻 Topic 9、10、11；这些题通常有专门表格和固定计算流程。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+本资料默认优先使用机械设计题最常见的组合：\textbf{N--mm--MPa}。也就是长度用 mm，力用 N，应力和强度用 MPa，因为
+\[
+1\ \mathrm{MPa}=1\ \mathrm{N/mm^2}.
+\]
+
+\begin{itemize}
+  \item 题目给 kN，先换成 N；题目给 GPa，若几何量用 mm，则换成 MPa。
+  \item 题目给扭矩/弯矩为 N\,m，进入应力公式前换成 N\,mm：$1\ \mathrm{N\,m}=1000\ \mathrm{N\,mm}$。
+  \item 题目给功率和转速时，先按对应章节公式求扭矩，再确认扭矩单位是否已经是 N\,mm。
+  \item 只有当所有长度都改用 m、应力都改用 Pa 时，才使用 SI 基本单位；考试中通常不推荐这样做，太容易混。
+\end{itemize}
+
+\section{Topic 0 符号与数值速查表}
+
+Topic 0 主要是课程结构，不是计算章节；这里把后续章节反复出现的“全局类符号”先列出来，方便看到题目时判断应该翻哪一章。
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+FBD & Free Body Diagram，自由体图 & 题目给结构和外载，自己画 & Topic 1 力分析、齿轮/轴/轴承受力起手式 \\
+$F$ 或 $P$ & 外力/载荷的通用写法 & 题目给；或由功率、压力、质量等换算 & 后续所有应力、疲劳、弹簧、螺栓题 \\
+$M$ & 弯矩/bending moment & 由 Topic 1 平衡方程和剪力弯矩图求 & Topic 2 应力、Topic 5/6 疲劳与轴设计 \\
+$T$ & 扭矩/torque & 题目给；或由功率和转速换算 & Topic 2 扭转、Topic 6 轴、Topic 8 齿轮 \\
+$d$ & 直径，常是危险截面尺寸 & 题目给；或作为设计未知量求出 & 轴、齿轮、弹簧、螺栓、轴承选型 \\
+$S_y$ & 屈服强度/yield strength & 材料表或题目给 & 静强度、屈服、Langer first-cycle yield \\
+$S_{ut}$ 或 $S_u$ & 极限抗拉强度/ultimate tensile strength & 材料表或题目给 & 材料性能、疲劳耐久极限、Goodman 准则 \\
+$n$ & 安全系数/factor of safety & 题目要求；或最后要求你求 & 几乎所有设计校核题 \\
+$C_{10}$ & 轴承额定动载荷 & 由 Topic 7 公式算，再查目录。\textcolor{blue}{求值见公式 (9.2)/(9.3)} & Bearing selection 大题 \\
+\bottomrule
+\end{longtable}
+
+\section{本资料的整理原则}
+
+\begin{itemize}
+  \item 公式优先级高于概念段落；只保留能帮助做题的定义。
+  \item 对图片只保留帮助理解考点的图示；详细图解请参阅课程官方讲义。
+  \item 凡是往年题直接出现的概念，在本资料中优先放在章节开头。
+\end{itemize}
+
+\section{总览页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{MEC204 修订后的课程内容结构。}
+\end{figure}

@@ -1,0 +1,49 @@
+# LaTeX build products
+build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.nav
+*.snm
+
+# Only the reviewed release PDF is tracked; ignore source and intermediate PDFs.
+*.pdf
+!MEC204-Exam-Review.pdf
+
+# Local inputs, extraction output, and print experiments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+raw_pptx/
+past_papers/
+extracted/
+print_slides/
+
+# Local editor, analysis, and session state
+.vscode/
+.idea/
+.serena/
+.claude/
+.codex/
+work/
+outputs/
+task_plan.md
+findings.md
+progress.md
+.DS_Store
+Thumbs.db

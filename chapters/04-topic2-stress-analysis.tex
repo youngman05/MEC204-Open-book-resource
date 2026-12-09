@@ -1,0 +1,276 @@
+\chapter{Topic 2：应力分析}
+
+\section{题型识别}
+
+\sourcepage{Topic 2, pages 3--5}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item normal stress、shear stress、strain、bearing stress；
+  \item axial loading、bending stress、torsion；
+  \item bending stress、section modulus、beam deflection；
+  \item torsion、solid shaft、hollow shaft、polar moment of inertia；
+  \item angle of twist、torsional deformation、shaft deformation；
+  \item internal torque diagram、method of section、multiple gears on a shaft；
+  \item principal stress、von Mises stress。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 2 的关键词主要告诉你“载荷如何变成应力”。先判断是轴向、剪切、弯曲、扭转，还是组合应力。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{normal stress} / \textit{axial loading}
+& 正应力 / 轴向载荷
+& 用 $\sigma=P/A$；若后面和强度比较，统一成 MPa。\\
+\textit{shear stress} / \textit{single shear} / \textit{double shear}
+& 剪应力 / 单剪 / 双剪
+& 用 $\tau=V/A_{\text{shear}}$；double shear 有两个剪切面，面积要乘 $2$。\\
+\textit{bearing stress}
+& 承压应力 / 孔壁压应力
+& 用投影面积 $A_b=td$，即 $\sigma_b=F/(td)$；不要用圆孔完整面积。\\
+\textit{bending stress} / \textit{maximum bending moment}
+& 弯曲应力 / 最大弯矩
+& 先由 Topic 1 找最大 $M$，再用 $\sigma=Mc/I$ 或 $\sigma=M/S$。\\
+\textit{torsion} / \textit{solid shaft} / \textit{hollow shaft}
+& 扭转 / 实心轴 / 空心轴
+& 用 $\tau=Tc/J$；实心轴 $J=\pi d^4/32$，空心轴 $J=\pi(d_o^4-d_i^4)/32$。\\
+\textit{angle of twist} / \textit{torsional deformation}
+& 扭转角 / 扭转变形
+& 用 $\phi=TL/(GJ)$；结果是 rad，若要角度最后再换。\\
+\textit{internal torque diagram}
+& 内扭矩图
+& 多个齿轮/带轮在同一轴上时，先按截面法求每段内部扭矩，再取危险段。\\
+\textit{principal stress}
+& 主应力
+& 由平面应力公式或 Mohr 圆求 $\sigma_1,\sigma_2$，再进入失效准则。\\
+\textit{von Mises stress}
+& von Mises 等效应力
+& 组合正应力/剪应力时先算 $\sigma'$，再和 $S_y/n$ 或疲劳准则比较。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+应力分析最推荐使用 \textbf{N--mm--MPa}，这样公式直接输出 MPa：
+
+\begin{itemize}
+  \item 载荷 $P,V$ 用 N；面积 $A$ 用 $\mathrm{mm^2}$，则 $\sigma=P/A$、$\tau=V/A$ 的单位是 MPa。
+  \item 弯矩 $M$ 和扭矩 $T$ 用 N\,mm；$I$ 用 $\mathrm{mm^4}$，$J$ 用 $\mathrm{mm^4}$，则弯曲/扭转应力直接是 MPa。
+  \item 材料模量 $E,G$ 若题目给 GPa，配合 mm 公式时换成 MPa：$1\ \mathrm{GPa}=1000\ \mathrm{MPa}$。
+  \item 功率转扭矩后若得到 N\,m，代入 $\tau=Tc/J$ 前要换成 N\,mm。
+\end{itemize}
+
+\section{Topic 2 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$\sigma$ & 正应力/normal stress & 由 $P/A$、弯曲公式或应力状态给出。\textcolor{blue}{拉压见公式 (4.1)，弯曲见 (4.3)} & 拉压、弯曲、von Mises \\
+$\tau$ & 剪应力/shear stress & 由 $V/A$、扭转公式或应力状态给出。\textcolor{blue}{平均剪应力见公式 (4.1)，扭转见 (4.4)} & 剪切、扭转、von Mises \\
+$P$ & 轴向拉/压力 & 题目给；或由平衡分析求。\textcolor{blue}{求应力见公式 (4.1)} & $\sigma=P/A$ \\
+$V$ & 剪力/shear force & Topic 1 梁内力或题目给。\textcolor{blue}{求平均剪应力见公式 (4.1)} & $\tau=V/A$ 的平均剪应力 \\
+$A$ & 受力截面积 & 由截面几何计算或题目给 & 拉压、剪切、承压应力 \\
+$\epsilon$ & 工程应变/strain & 由伸长量除以原长，或应力除以 $E$。\textcolor{blue}{求值见公式 (4.2)} & 材料线弹性计算 \\
+$\Delta L,L_0$ & 长度变化量、原始长度 & 题目给或量测数据。\textcolor{blue}{代入公式 (4.2)} & $\epsilon=\Delta L/L_0$ \\
+$E$ & 杨氏模量/Young's modulus & 材料表或题目给。\textcolor{blue}{用于公式 (4.2)/(4.6)} & $\sigma=E\epsilon$ \\
+$M$ & 截面弯矩 & Topic 1 梁分析求得。\textcolor{blue}{求弯曲应力见公式 (4.3)} & $\sigma_b=Mc/I$ \\
+$I$ & 截面二次矩/area moment of inertia & 截面表查或几何公式算 & 弯曲应力、梁挠度 \\
+$y,c$ & 到中性轴距离、最外纤维距离 & 截面几何得到 & $\sigma_b=My/I$，最大值用 $c$ \\
+$S=I/c$ & 截面模量/section modulus & 由 $I,c$ 计算或表查。\textcolor{blue}{用于公式 (4.3)} & $\sigma_{\max}=M/S$ \\
+$T$ & 扭矩/torque & 题目给；或由功率转速换算。\textcolor{blue}{剪应力见公式 (4.4)，扭转角见 (4.6)} & 圆轴扭转剪应力、扭转角 \\
+$J$ 或 $J_O$ & 极惯性矩/polar moment of inertia & 圆轴几何公式计算。\textcolor{blue}{用于公式 (4.4)/(4.5)/(4.6)} & $\tau=Tc/J$，$\phi=TL/(GJ)$ \\
+$\rho,c$ & 任意半径位置、外半径 & 轴截面几何 & 扭转应力沿半径变化 \\
+$G$ & 剪切模量/shear modulus & 材料表或题目给 & 扭转角公式 \\
+$L$ & 轴段长度 & 题目几何给定。\textcolor{blue}{用于公式 (4.5)/(4.6)} & $\phi=TL/(GJ)$ \\
+$\phi,\theta$ & 扭转角/angle of twist & 公式计算，单位通常 rad。\textcolor{blue}{求值见公式 (4.6)} & 轴扭转变形校核 \\
+$P_{\text{power}}$ & 功率/power & 题目给，注意不要和轴向力 $P$ 混淆。\textcolor{blue}{转扭矩见 4.5 小节} & 由功率求扭矩 \\
+$\omega,n,N$ & 角速度、转速 & 题目给 rpm；或由速度关系求。\textcolor{blue}{用于 4.5 小节功率--扭矩式} & $P=T\omega$，$\omega=2\pi n/60$ \\
+$\sigma'$ & von Mises 等效应力 & 由正应力和剪应力合成。\textcolor{blue}{求值见公式 (4.7)} & 静态屈服校核 \\
+$S_y,n$ & 屈服强度、安全系数 & 材料表/题目给，或要求求 $n$ & $\sigma'\le S_y/n$ \\
+\bottomrule
+\end{longtable}
+
+\section{基本应力与应变}
+
+\keyformula{
+  \sigma = \frac{P}{A},\qquad
+  \tau = \frac{V}{A}
+}{
+轴向正应力和平均剪应力；连接件、销、铆钉、拉压杆初步计算。
+}
+\symbolnote{$\sigma$：正应力；$\tau$：剪应力；$P$：轴向力；$V$：剪力；$A$：受力截面积。}
+
+\keyformula{
+  \epsilon=\frac{\Delta L}{L_0},\qquad
+  \sigma=E\epsilon
+}{
+线弹性阶段；由伸长量、杨氏模量和应力应变关系互相求解。
+}
+\symbolnote{$\epsilon$：工程应变；$\Delta L$：长度变化量；$L_0$：原始长度；$E$：杨氏模量。}
+
+注意单位：应力常用 MPa，$1\ \text{MPa}=1\ \text{N/mm}^2$。
+
+\section{弯曲应力}
+
+\sourcepage{Topic 2, pages 29--31}
+
+\keyformula{
+  \sigma_b=-\frac{My}{I},\qquad
+  \sigma_{\max}=\frac{M_{\max}c}{I}=\frac{M_{\max}}{S}
+}{
+梁在弯矩作用下的最大正应力；由许用应力反推截面尺寸时使用。
+}
+\symbolnote{$\sigma_b$：弯曲正应力；$M$：截面弯矩；$y$：距中性轴距离；$I$：截面二次矩；$c$：最外纤维到中性轴距离；$S=I/c$：截面模量。}
+
+\[
+S=\frac{I}{c}
+\]
+\symbolnote{$S$：截面模量；$I$：截面二次矩；$c$：截面最外缘到中性轴的距离。}
+
+常见截面：
+
+\begin{tabularx}{\textwidth}{@{}lll@{}}
+\toprule
+截面 & 惯性矩 & 截面模量 \\
+\midrule
+矩形 $b\times h$ & $I=\dfrac{bh^3}{12}$ & $S=\dfrac{bh^2}{6}$ \\
+实心圆半径 $R$ & $I=\dfrac{\pi R^4}{4}$ & $S=\dfrac{\pi R^3}{4}$ \\
+\bottomrule
+\end{tabularx}
+
+\section{圆轴扭转}
+
+\sourcepage{Topic 2, pages 54--63}
+
+\keyformula{
+  \tau(\rho)=\frac{T\rho}{J},\qquad
+  \tau_{\max}=\frac{Tc}{J}
+}{
+圆轴扭转剪应力；2023--24 Q2 类型的传递功率求轴径题。
+}
+\symbolnote{$T$：扭矩；$\rho$：到轴心的半径位置；$c$：外半径；$J$：极惯性矩。}
+
+\subsection*{多段轴的内部扭矩图}
+
+\sourcepage{Topic 2, pages 59--62；Past papers: 2022--23 Q3, 2024--25 Q2 间接涉及齿轮扭矩传递}
+
+如果轴上有多个齿轮、皮带轮或离合器，不能随便拿一个外部扭矩代入。应先用截面法求每一段的内部扭矩。
+
+\[
+\sum M_x=0,\qquad
+T_{\text{int},i}=-\sum T_{\text{external,on one side}}
+\]
+\symbolnote{$T_{\text{int},i}$：第 $i$ 段内部扭矩；$\sum T_{\text{external,on one side}}$：截面一侧所有外部扭矩的代数和；$x$：轴线方向。}
+
+做题步骤：
+
+\begin{enumerate}
+  \item 在相邻两个施加扭矩的位置之间切开轴。
+  \item 任选截面左侧或右侧为研究对象，列 $\sum M_x=0$。
+  \item 每两个外部扭矩之间，内部扭矩为常数。
+  \item 画 internal torque diagram，取绝对值最大的段作为扭转应力危险段。
+\end{enumerate}
+
+若各段截面相同，通常直接取 $|T|_{\max}$；若直径或截面不同，要逐段比较：
+
+\[
+\tau_{\max,i}=\frac{|T_i|c_i}{J_i}.
+\]
+\symbolnote{$T_i$：第 $i$ 段内部扭矩；$c_i$：第 $i$ 段外半径；$J_i$：第 $i$ 段极惯性矩。}
+
+\keyformula{
+  \frac{T}{J}=\frac{\tau}{\rho}=\frac{G\theta}{L}
+}{
+同时涉及扭矩、剪应力、转角和轴长时使用。
+}
+\symbolnote{$G$：剪切模量；$\theta$：扭转角，单位通常为 rad；$L$：轴长。}
+
+扭转变形（angle of twist）单独写成：
+
+\keyformula{
+  \phi=\theta=\frac{TL}{GJ}
+}{
+圆轴在恒定扭矩下的扭转角；题目出现 angle of twist、torsional deformation、shaft deformation 时使用。
+}
+\symbolnote{$\phi,\theta$：扭转角，单位 rad；$T$：该轴段内扭矩；$L$：轴段长度；$G$：剪切模量；$J$ 或 $J_O$：截面极惯性矩。}
+
+如果轴由多段组成，分别算每段后求和：
+
+\[
+\phi_{\text{total}}=\sum_i \frac{T_iL_i}{G_iJ_i}.
+\]
+\symbolnote{$i$：第 $i$ 段轴；$T_i,L_i,G_i,J_i$：该段对应的内扭矩、长度、剪切模量和极惯性矩。}
+
+注意：公式算出的角度是 rad，不是 degree；若题目要角度，最后用 $\phi_{\deg}=\phi_{\text{rad}}\times 180/\pi$。
+
+极惯性矩：
+
+\[
+J_{\text{solid}}=\frac{\pi R^4}{2}=\frac{\pi d^4}{32},\qquad
+J_{\text{hollow}}=\frac{\pi}{2}(R_o^4-R_i^4)=\frac{\pi}{32}(d_o^4-d_i^4).
+\]
+\symbolnote{$J_{\text{solid}}$：实心圆轴极惯性矩；$J_{\text{hollow}}$：空心圆轴极惯性矩；$R,R_o,R_i$：实心/外/内半径；$d,d_o,d_i$：实心/外/内直径。}
+
+功率和扭矩换算：
+
+\[
+P=T\omega,\qquad
+\omega=\frac{2\pi N}{60}.
+\]
+\symbolnote{$P$：功率；$T$：扭矩；$\omega$：角速度，单位 rad/s；$N$：转速，单位 rev/min。}
+
+因此：
+
+\[
+T=\frac{P}{\omega}.
+\]
+\symbolnote{$T$：扭矩；$P$：功率；$\omega$：角速度。}
+
+\section{von Mises 等效应力}
+
+轴和复合载荷题常把弯曲正应力与扭转剪应力合成：
+
+\keyformula{
+  \sigma'=\sqrt{\sigma^2+3\tau^2}
+}{
+延性材料静强度校核；题目出现 von Mises yield criterion 时使用。
+}
+\symbolnote{$\sigma'$：von Mises 等效应力；$\sigma$：该点正应力；$\tau$：该点剪应力。}
+
+设计判断通常为：
+
+\[
+\sigma' \le \frac{S_y}{n}.
+\]
+\symbolnote{$S_y$：屈服强度；$n$：安全系数；$\sigma'$：计算得到的等效应力。}
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{实心圆轴扭转中剪应力随半径线性变化。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{圆轴扭转变形与扭转角 $\phi=TL/(GJ)$。}
+\end{figure}

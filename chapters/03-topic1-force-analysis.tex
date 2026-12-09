@@ -1,0 +1,210 @@
+\chapter{Topic 1：力分析}
+
+\section{题型识别}
+
+\sourcepage{Topic 1, pages 3, 14--15, 58--91}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item \term{Free Body Diagram}{FBD，自由体图}、support reaction、pin、roller、fixed support；
+  \item truss、two-force member、method of joints、method of sections；
+  \item beam、normal force、shear force、bending moment、internal force；
+  \item distributed load、overhanging beam、cantilever beam。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 1 题干关键词主要告诉你“该画什么自由体、该列哪些平衡方程”。先把支座、载荷和要求的内力类型圈出来。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{free body diagram} / \textit{FBD}
+& 自由体图
+& 先画研究对象、全部外力、支座反力和坐标方向；后面所有平衡方程都从图来。\\
+\textit{pin support} / \textit{roller support} / \textit{fixed support}
+& 铰支座 / 滚支座 / 固定端
+& pin 给两个反力，roller 通常给一个法向反力，fixed support 给反力和固定端力矩。\\
+\textit{support reaction}
+& 支座反力
+& 设未知反力，优先选能消去多个未知量的点取矩，再列 $\sum F_x=0,\sum F_y=0,\sum M=0$。\\
+\textit{distributed load}
+& 分布载荷
+& 先等效成合力：大小为载荷图面积，作用点在载荷图形心。\\
+\textit{normal force} / \textit{shear force} / \textit{bending moment}
+& 轴力 / 剪力 / 弯矩
+& 用截面法切开构件，在截面上标 $N,V,M$，再对一侧自由体列平衡。\\
+\textit{shear force diagram} / \textit{bending moment diagram}
+& 剪力图 / 弯矩图
+& 先求支座反力；用 $dV/dx=-w$、$dM/dx=V$ 或分段截面法画图。\\
+\textit{truss} / \textit{method of joints}
+& 桁架 / 节点法
+& 从未知数少的节点开始；杆件力沿杆轴线，拉力通常先假设远离节点。\\
+\textit{method of sections}
+& 截面法
+& 要某几根杆力时直接切过目标杆，选取矩点消去不想求的杆力。\\
+\textit{two-force member}
+& 二力杆
+& 构件两端受力且无其他外载时，力一定沿两端连线，大小相等方向相反。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+本章是受力分析，平衡方程本身只要求单位一致；但算出来的力和弯矩通常要交给 Topic 2/6 做应力，所以建议一开始就整理成 \textbf{N--mm}。
+
+\begin{itemize}
+  \item 力：kN 先换 N，或全程用 kN 也可以，但进入应力公式前必须换 N。
+  \item 长度：梁和轴题常给 m 或 mm；若后面要算 MPa，应把长度统一到 mm。
+  \item 分布载荷：$1\ \mathrm{kN/m}=1\ \mathrm{N/mm}$，这个换算很常用。
+  \item 弯矩/力矩：若用 N 和 mm，结果是 N\,mm；若先算出 kN\,m，进入应力公式前用 $1\ \mathrm{kN\,m}=10^6\ \mathrm{N\,mm}$。
+\end{itemize}
+
+\section{Topic 1 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$F_x,F_y,F_z$ & 力在三个坐标方向的分量 & 把题目给的斜力/空间力分解得到。\textcolor{blue}{代入公式 (3.1)} & 平衡方程 $\sum F=0$ \\
+$M_O$ & 力对点 $O$ 的力矩 & 自己选取取矩点并计算力臂。\textcolor{blue}{代入公式 (3.1)} & 求支座反力，减少未知数 \\
+$M_x,M_y,M_z$ & 三维力矩分量 & 空间力系题由位置矢量和力计算。\textcolor{blue}{代入 3.3 小节三维平衡式} & 3D 平衡方程 \\
+$R_x,R_y,R_z$ & 支座反力分量 & 由支座类型设未知量，再用平衡方程求。\textcolor{blue}{求值见公式 (3.1)} & 梁、轴、机构受力分析 \\
+$A_x,A_y,B_y$ 等 & 具体支座点反力 & 题目结构决定符号；自己在 FBD 上标 & 考试解题过程必须写清楚 \\
+$N$ & 轴力/normal force，沿杆件轴线的内力 & 截面法或节点法求 & 梁内力、杆件拉压判断 \\
+$Q$ 或 $V$ & 剪力/shear force & 截面法求；也可由载荷图积分得到。\textcolor{blue}{图形关系见公式 (3.2)} & 剪力图、弯矩图、后续弯曲应力 \\
+$M$ & 弯矩/bending moment & 截面法求；或由剪力图积分得到。\textcolor{blue}{图形关系见公式 (3.2)} & 弯矩图、Topic 2/6 弯曲应力 \\
+$w(x)$ & 分布载荷强度 & 题目图中给出，单位常为 N/m 或 kN/m & 梁载荷、剪力图和弯矩图 \\
+$x$ & 沿梁长的位置坐标 & 自己建立坐标原点和方向 & 写 $Q(x),M(x)$ 或积分关系 \\
+$\frac{dM}{dx}=Q$ & 弯矩图斜率等于剪力 & 公式记忆。\textcolor{blue}{见公式 (3.2)} & 快速画剪力弯矩图 \\
+$\frac{dQ}{dx}=-w(x)$ & 剪力图斜率等于负分布载荷 & 公式记忆。\textcolor{blue}{见公式 (3.2)} & 从载荷图推剪力图 \\
+$F_{AB}$ & 杆件 AB 的内力 & 桁架节点法/截面法求 & 判断拉杆或压杆 \\
+正号/负号 & 内力符号约定 & 自己在解题开头约定 & 常用：杆力正为拉，负为压 \\
+\bottomrule
+\end{longtable}
+
+\section{静力平衡方程}
+
+\keyformula{
+  \sum F_x = 0,\qquad \sum F_y = 0,\qquad \sum M_O = 0
+}{
+二维刚体平衡；求支反力、梁内力、桁架节点力时第一步使用。
+}
+\symbolnote{$F_x,F_y$：沿 $x,y$ 方向的力；$M_O$：绕点 $O$ 的力矩。}
+
+三维问题使用六个平衡条件：
+
+\[
+\sum F_x=\sum F_y=\sum F_z=0,\qquad
+\sum M_x=\sum M_y=\sum M_z=0.
+\]
+\symbolnote{$F_x,F_y,F_z$：三个坐标方向的力；$M_x,M_y,M_z$：绕三个坐标轴的力矩。}
+
+做题顺序：
+
+\begin{enumerate}
+  \item 画整体 FBD，先把外部支反力求出来。
+  \item 对指定截面或节点单独切开，画局部 FBD。
+  \item 对局部对象列平衡方程，求轴力、剪力、弯矩或杆力。
+\end{enumerate}
+
+\section{支座反力速查}
+
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+支座类型 & 约束效果 & 典型未知量 \\
+\midrule
+滚子/光滑接触 & 只沿接触法线方向给反力 & 1 个反力 \\
+铰支座/销连接 & 约束两个平移方向，不约束转动 & $A_x,A_y$ \\
+固定端 & 约束平移和转动 & $A_x,A_y,M_A$ \\
+光滑轴承/球铰 & 三维题中按实际约束方向给反力 & 依题图判断 \\
+\bottomrule
+\end{tabularx}
+
+\section{二力杆与三力构件}
+
+\sourcepage{Topic 1, pages 27--31}
+
+\begin{itemize}
+  \item \textbf{二力杆}：构件只受两个外力且处于平衡，则两个力必须等大、反向、共线。桁架杆件通常按二力杆处理。
+  \item \textbf{三力构件}：构件只受三个外力且处于平衡，三个力的作用线必须相交于一点或彼此平行。
+\end{itemize}
+
+这两个原则的用途是减少未知量，尤其适合快速判断力的方向。
+
+\section{梁内力：轴力、剪力、弯矩}
+
+\sourcepage{Topic 1, pages 59--66}
+
+梁题一般分三步：
+
+\begin{enumerate}
+  \item 求支反力。
+  \item 按载荷变化位置分段。
+  \item 在每一段切开，列 $\sum F_x=0$、$\sum F_y=0$、$\sum M=0$。
+\end{enumerate}
+
+内力符号常见对应：
+
+\begin{itemize}
+  \item $L(x)$：轴向力或法向力；
+  \item $Q(x)$：剪力；
+  \item $M(x)$：弯矩。
+\end{itemize}
+
+\section{剪力图与弯矩图关系}
+
+\keyformula{
+  \frac{dM}{dx}=Q,\qquad \frac{dQ}{dx}=-w(x)
+}{
+画剪力图和弯矩图；由分布载荷判断斜率和极值。
+}
+\symbolnote{$M$：弯矩；$Q$：剪力；$w(x)$：沿梁长分布载荷；$x$：梁上的位置坐标。}
+
+判断技巧：
+
+\begin{itemize}
+  \item 剪力图为零的位置，常对应弯矩极大或极小。
+  \item 集中力使剪力图跳变；集中力矩使弯矩图跳变。
+  \item 均布载荷下剪力图为斜线，弯矩图为二次曲线。
+\end{itemize}
+
+\section{桁架分析}
+
+\sourcepage{Topic 1, pages 37--50}
+
+桁架题默认假设：
+
+\begin{itemize}
+  \item 杆件在节点用光滑销连接；
+  \item 外载荷作用在节点；
+  \item 每根杆是二力杆，只承受拉力或压力。
+\end{itemize}
+
+解题选择：
+
+\begin{itemize}
+  \item \textbf{节点法}：逐个节点列 $\sum F_x=0,\sum F_y=0$，适合求全部杆力。
+  \item \textbf{截面法}：切开不超过 3 个未知杆力，适合只求某几根杆力。
+\end{itemize}
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{梁题先求支反力的典型 FBD 和平衡方程。}
+\end{figure}

@@ -1,0 +1,346 @@
+\chapter{Topic 10：机械弹簧}
+
+\section{题型识别}
+
+\sourcepage{Topic 10, pages 13--18, 29--35；Past papers 2023--24 Q3/Q5, 2024--25 Q4}
+
+看到以下关键词，优先使用本章：
+
+\begin{itemize}
+  \item helical compression spring、coil spring、spring index；
+  \item Wahl factor、Bergsträsser factor、maximum shear stress；
+  \item spring rate、deflection、active coils、solid height；
+  \item pitch、solid force、closure、buckling、factor of safety。
+\end{itemize}
+
+\section*{题干关键词速译与触发动作}
+
+Topic 10 的关键词最容易影响 $N_a,N_t,L_s,L_0$ 的选择。读题时先圈出端部形式、total/active coils、材料和是否 set removed。
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.24\textwidth}p{0.42\textwidth}@{}}
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endfirsthead
+\toprule
+题干关键词 & 中文速译 & 看到后立刻想到 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{helical compression spring} / \textit{coil spring}
+& 螺旋压缩弹簧 / 圈簧
+& 进入 Topic 10；先确定端部形式和圈数，再算几何、刚度、应力和安全系数。\\
+\textit{squared and ground} / \textit{plain and ground}
+& 并紧磨平 / 普通磨平端
+& 端部形式决定 $N_t,N_a,L_s,L_0,p$；直接看 Topic 10 p.11 Table 10--1。\\
+\textit{total coils}
+& 总圈数
+& 对应 $N_t$，不能直接当 $N_a$；按端部形式换算 active coils。\\
+\textit{active coils}
+& 有效圈数
+& 对应 $N_a$；刚度、挠度、pitch 等公式通常用 $N_a$。\\
+\textit{spring index}
+& 弹簧指数
+& 用 $C=D/d$；再由 $C$ 算 Wahl 或 Bergsträsser 修正因子。\\
+\textit{solid height} / \textit{solid length}
+& 压并高度 / 压并长度
+& 对应 $L_s$；闭合挠度 $y_s=L_0-L_s$，闭合力 $F_s=ky_s$。\\
+\textit{solid force} / \textit{closure}
+& 闭合力 / 压并
+& 用 $F_s=k(L_0-L_s)$，再算闭合时最大剪应力和安全系数。\\
+\textit{spring rate}
+& 弹簧刚度
+& 常规用近似式 $k=Gd^4/(8D^3N_a)$；若题目说 exact/approximate，需算精确修正式。\\
+\textit{Wahl factor} / \textit{Bergsträsser factor}
+& Wahl / Bergsträsser 修正因子
+& 由 $C$ 算，应力公式里修正曲率和直接剪切影响；不要混用符号。\\
+\textit{OQ\&T} / \textit{oil-tempered} / \textit{music wire}
+& 油淬回火 / 油回火 / 琴钢丝
+& 查 Topic 10 p.26 Table 10--4 的材料行，读 $A,m$，算 $S_{ut}=A/d^m$。\\
+\textit{set removed} / \textit{presetting}
+& 预压去除永久变形
+& 查 Topic 10 p.28 Table 10--6 时选 After Set Removed；没写就默认 Before Set Removed。\\
+\textit{factor of safety at solid}
+& 压并安全系数
+& 先算闭合力和闭合应力 $\tau_s$，再用 $n_s=S_{sy}/\tau_s$。\\
+\end{longtable}
+
+\section*{单位系统速查}
+
+弹簧题强烈建议使用 \textbf{N--mm--MPa}。不要把所有长度强行换成 m；课件和真题里的弹簧几何通常就是按 mm 使用。
+
+\begin{itemize}
+  \item $d,D,D_o,D_i,L_0,L_s,y,p$ 用 mm；载荷 $F,F_s$ 用 N。
+  \item 剪切模量 $G$ 若题目给 GPa，配合 mm 公式时换成 MPa：例如 $77.2\ \mathrm{GPa}=77200\ \mathrm{MPa}=77200\ \mathrm{N/mm^2}$。
+  \item 刚度 $k=Gd^4/(8D^3N_a)$ 在上述单位下输出 N/mm；再用 $F=ky$ 时，$y$ 用 mm，$F$ 就是 N。
+  \item 弹簧剪应力公式输出 MPa，可直接和 $S_{sy}$、许用剪应力等 MPa 数值比较。
+\end{itemize}
+
+\section{Topic 10 符号与数值速查表}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.31\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endfirsthead
+\toprule
+符号/数值 & 是什么 & 一般从哪里来 & 用在哪里 \\
+\midrule
+\endhead
+$d$ & 弹簧丝直径/wire diameter & 题目给；或作为设计变量选 & 应力、刚度、闭合高度 \\
+$D$ & 平均圈径/mean coil diameter & 由 $D=D_o-d=D_i+d$ 算；或题目给 & 弹簧指数、应力、刚度 \\
+$D_o,D_i$ & 外径、内径 & 题目给或由 $D\pm d$ 算 & 几何校核和装配空间 \\
+$C$ & 弹簧指数/spring index & $C=D/d$；推荐常见范围 $4$--$12$。\textcolor{blue}{求值见公式 (12.1)} & 修正因子、制造合理性 \\
+$N_a$ & 有效圈数/active coils & 题目给；或看本章 Topic 10 p.11 的 Table 10--1 表页 & 挠度和刚度 \\
+$N_t$ & 总圈数/total coils & 题目给；或看本章 Topic 10 p.11 的 Table 10--1 表页 & 闭合高度 \\
+$F$ & 轴向弹簧载荷 & 题目给；或由刚度和挠度算 & 剪应力、挠度 \\
+$\tau$ 或 $\tau_{\max}$ & 弹簧丝最大剪应力 & 由载荷和几何公式计算。\textcolor{blue}{求值见公式 (12.7)} & 强度校核 \\
+$K_s$ & 直接剪切修正因子 & 由弹簧指数公式算。\textcolor{blue}{见剪应力小节未编号式} & 简化剪应力修正 \\
+$K_W$ & Wahl 修正因子 & 由 $C$ 公式算。\textcolor{blue}{求值见公式 (12.5)} & 曲率+直接剪切修正 \\
+$K_B$ & Bergsträsser 修正因子 & 由 $C$ 公式算。\textcolor{blue}{求值见公式 (12.6)} & 课件常用最大剪应力公式 \\
+$G$ & 剪切模量/shear modulus & 材料表或题目给 & 挠度和刚度 \\
+$y$ & 轴向挠度/deflection & 由公式算；或题目给要求。\textcolor{blue}{求值见公式 (12.2)} & 刚度、工作变形 \\
+$k$ & 弹簧刚度/spring rate & 常规题用 $k_{\text{approx}}$。\textcolor{blue}{求值见公式 (12.3)}；若题目要求 exact/compare，见刚度小节 & 载荷--变形关系 \\
+$L_0$ 或 $L_f$ & 自由长度/free length & 题目给；或看本章 Topic 10 p.11 的 Table 10--1 表页 & 闭合挠度、节距 \\
+$L_s$ 或 $H_s$ & 压并长度/solid length/solid height & 题目给；或看本章 Topic 10 p.11 的 Table 10--1 表页 & 是否压并、闭合力 \\
+$y_s$ & 闭合挠度/deflection to solid & $y_s=L_0-L_s$ & 计算闭合力 \\
+$F_s$ & 闭合力/solid force & $F_s=k(L_0-L_s)$。\textcolor{blue}{求值见公式 (12.4)} & 闭合时应力和安全系数 \\
+$S_{ut}$ & 弹簧丝抗拉强度 & 看本章 Topic 10 p.26 的 Table 10--4 查 $A,m$ 后用 $S_{ut}=A/d^m$ 算 & 求 $S_{sy}$ \\
+$S_{sy}$ & 剪切屈服强度 & 看本章 Topic 10 p.28 的 Table 10--6 查百分比后由 $S_{ut}$ 折算 & 闭合安全系数 \\
+$n_s$ & 闭合安全系数 & 由 $S_{sy}/\tau_s$ 算；或题目要求 & solid condition safety check \\
+\bottomrule
+\end{longtable}
+
+\section{端部形式、圈数与长度}
+
+\sourcepage{Topic 10, pages 7--11；Past papers 2023--24 Q5, 2024--25 Q4}
+
+弹簧题先看题目给的端部形式（type of spring ends），再用下面这页 PPT 的 Table 10--1 确定 $N_a,N_t,L_0,L_s,p$ 的关系。若题目已经直接给出某个数值，就直接用题目值；没有直接给时，就看这张表。
+\lookuptip{看下面 Topic 10 p.11 的 Table 10--1：先按题目给的 Type of spring ends 找列（plain、plain and ground、squared、squared and ground），再在该列读 $N_t$ 与 $N_a$ 的关系、$L_s$、$L_0$、pitch $p$ 的公式。这张表就是本章后面 $N_a,N_t,L_0,L_s,p$ 的来源。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 10 p.11：Table 10--1，按端部形式查 $N_a,N_t,L_0,L_s,p$。}
+\end{figure}
+
+\noindent\examtag{考场避坑} 题目写 \textbf{total coils} 时，对应的是总圈数 $N_t$，不能直接当作有效圈数 $N_a$ 代入刚度、挠度或节距公式。先看端部形式，再用 Table 10--1 把 $N_t$ 和 $N_a$ 换算清楚。
+
+\[
+\text{squared and ground:}\qquad N_t=N_a+2.
+\]
+
+例如 2024--25 Q4 给出 \textit{squared and ground} 且 $32$ total coils，所以
+\[
+N_a=N_t-2=32-2=30.
+\]
+
+后面计算节距 $p$、刚度 $k=Gd^4/(8D^3N_a)$、挠度和闭合力时，分母里用的是 $N_a=30$，不是题目原文的 $32$。这一步错了，后面的 $k,F_s,\tau_s,n_s$ 会一起偏掉。
+
+\section{基本几何量}
+
+\[
+D=D_o-d=D_i+d.
+\]
+\symbolnote{$D$：平均圈径；$D_o$：外径；$D_i$：内径；$d$：弹簧丝直径。}
+
+\keyformula{
+  C=\frac{D}{d}
+}{
+弹簧指数；指数太小难制造，太大容易缠绕和失稳。
+}
+\symbolnote{$C$：弹簧指数；$D$：平均圈径；$d$：弹簧丝直径。}
+
+\section{闭合挠度、刚度与闭合力}
+
+\sourcepage{Topic 10, pages 11, 18, 24--25, 29--35}
+
+从 Table 10--1 或题目条件得到自由长度 $L_0$ 和压并长度 $L_s$ 后，先求压到闭合的挠度：
+
+\[
+y_s=L_0-L_s.
+\]
+\symbolnote{$y_s$：压到闭合时的挠度；$L_0$：自由长度/free length；$L_s$：压并长度/solid length。}
+
+普通工作载荷下的挠度。这里先写的是课件和常规大题最常用的近似式，即只考虑弹簧丝的扭转变形，忽略直接剪切带来的很小修正：
+
+\keyformula{
+  y_{\text{approx}}\approx\frac{8FD^3N_a}{Gd^4}
+}{
+压缩螺旋弹簧轴向变形近似式；常用于由载荷和变形求刚度或圈数。
+}
+\symbolnote{$y$：轴向挠度/压缩量；$N_a$：有效圈数；$G$：剪切模量；其余符号同上。}
+
+\keyformula{
+  k_{\text{approx}}=\frac{F}{y_{\text{approx}}}=\frac{Gd^4}{8D^3N_a}
+}{
+弹簧刚度近似式；这是常规弹簧设计题默认使用的 spring rate 公式。
+}
+\symbolnote{$k$：弹簧刚度；$F$：载荷；$y$：变形量；$G,D,d,N_a$ 同上。}
+
+\noindent\examtag{近似 vs 精确} 24--25 Q4 第 7 小问这类题会明确要求比较 \textit{exact formulation} 和 \textit{approximate formulation}。精确式把扭转变形和直接剪切变形都计入；近似式只保留主要的扭转变形。
+
+\[
+y_{\text{exact}}=\frac{8FD^3N_a}{Gd^4}\left(1+\frac{1}{2C^2}\right)
+\]
+\[
+k_{\text{exact}}=
+\frac{Gd^4}{8D^3N_a\left(1+\dfrac{1}{2C^2}\right)}.
+\]
+\symbolnote{$y_{\text{exact}}$：精确挠度；$k_{\text{exact}}$：精确刚度；括号项 $1/(2C^2)$ 是直接剪切修正；其余符号同刚度公式。}
+
+\noindent\examtag{考场规则} 常规弹簧大题默认用 $k_{\text{approx}}=Gd^4/(8D^3N_a)$。只有题目明确写 \textit{exact}、\textit{approximate}、\textit{compare} 或要求比较误差时，才同时计算 $k_{\text{exact}}$ 和 $k_{\text{approx}}$。
+
+通常 $C$ 在正常范围内时，$\frac{1}{2C^2}$ 很小。例如 $C=9$ 时，
+\[
+1+\frac{1}{2C^2}=1+\frac{1}{162}\approx1.006,
+\]
+直接剪切只带来约 $0.6\%$ 的修正，所以常规设计题可以使用近似式。
+
+若题目要求比较百分比差异，可写：
+\[
+\%\ \text{difference}=
+\frac{k_{\text{approx}}-k_{\text{exact}}}{k_{\text{exact}}}\times100\%.
+\]
+
+\noindent\examtag{答题句} The difference is very small because the direct shear effect $\left(1/(2C^2)\right)$ is negligible for a normal spring index $C$.
+
+闭合力：
+
+\keyformula{
+  F_s=k(L_0-L_s)=ky_s
+}{
+由自由长度和压并长度求 solid force。
+}
+\symbolnote{$F_s$：闭合力；$L_0$：自由长度；$L_s$：压并长度；$k$：弹簧刚度；$y_s$：闭合挠度。}
+
+\section{螺旋压缩弹簧最大剪应力}
+
+\sourcepage{Topic 10, pages 13--17}
+
+算出工作力 $F$ 或闭合力 $F_s$ 后，再进入应力校核。未考虑曲率时：
+
+\[
+\tau=K_s\frac{8FD}{\pi d^3},\qquad
+K_s=\frac{2C+1}{2C}.
+\]
+\symbolnote{$\tau$：剪应力；$K_s$：直接剪切修正因子；$F$：轴向力；$D$：平均圈径；$d$：丝径；$C$：弹簧指数。}
+
+考虑曲率的常用修正：
+
+\keyformula{
+  K_W=\frac{4C-1}{4C-4}+\frac{0.615}{C}
+}{
+Wahl factor；用于估算最大剪应力。
+}
+\symbolnote{$K_W$：Wahl 修正因子；$C$：弹簧指数。}
+
+\keyformula{
+  K_B=\frac{4C+2}{4C-3}
+}{
+Bergsträsser factor；课件指出参考书中常用该因子预测最大剪应力。
+}
+\symbolnote{$K_B$：Bergsträsser 修正因子；$C$：弹簧指数。}
+
+最大剪应力：
+
+\keyformula{
+  \tau_{\max}=K_B\frac{8FD}{\pi d^3}
+}{
+静载压缩螺旋弹簧剪应力校核；2024--25 Q4 相关。
+}
+\symbolnote{$\tau_{\max}$：最大剪应力；$F$：轴向载荷；$D$：平均圈径；$d$：丝径；$K_B$：曲率/剪切修正因子。}
+
+若题目指定 Wahl factor，就用 $K_W$ 替代 $K_B$。闭合状态校核时，把 $F$ 换成 $F_s$。
+
+\section{如何求 \texorpdfstring{$S_{sy}$}{Ssy}}
+
+\sourcepage{Topic 10, pages 25--28；2024--25 Q4}
+
+闭合安全系数 $n_s$ 需要剪切屈服强度 $S_{sy}$。如果题目没有直接给 $S_{sy}$，按下面两步查表计算。
+
+\subsection*{第一步：由材料和丝径求 \texorpdfstring{$S_{ut}$}{Sut}}
+
+\[
+S_{ut}=\frac{A}{d^m}.
+\]
+
+\symbolnote{$S_{ut}$：弹簧丝抗拉强度；$A,m$：由下面 Topic 10 p.26 的 Table 10--4 按材料查；$d$：线径。若 $d$ 用 mm，必须选 $A$ 的 MPa$\cdot$mm$^m$ 列。}
+\lookuptip{看下面 Topic 10 p.26 的 Table 10--4 查 $A,m$。按材料名称找行（例如 Oil-tempered / OQ\&T wire、Music wire、Hard-drawn wire），同一行读指数 $m$；再按线径单位选择 $A$ 列：$d$ 用 mm 就读 MPa$\cdot$mm$^m$ 列，$d$ 用 inch 才读 kpsi$\cdot$in$^m$ 列。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 10 p.26：Table 10--4，由材料和线径查 $A,m$ 后计算 $S_{ut}=A/d^m$。}
+\end{figure}
+
+\noindent\examtag{单位提醒} 如果线径 $d$ 用 mm，就查右侧 $A$ 的 MPa$\cdot$mm$^m$ 列；不要拿 kpsi$\cdot$in$^m$ 的 $A$ 和 mm 混用。
+
+\subsection*{第二步：由 \texorpdfstring{$S_{ut}$}{Sut} 折算 \texorpdfstring{$S_{sy}$}{Ssy}}
+
+用下面 Topic 10 p.28 的 Table 10--6 查最大许用扭转应力占抗拉强度的百分比：
+
+\[
+S_{sy}=\alpha S_{ut}.
+\]
+
+\symbolnote{$\alpha$：Table 10--6 中的百分比，如 $45\%$、$50\%$；$S_{sy}$：许用屈服剪应力/剪切屈服强度。}
+\lookuptip{看下面 Topic 10 p.28 的 Table 10--6 查 $\alpha$。先按材料类别找行；再看题目是否明确写 set removed / presetting。没有明确说明时，用 Before Set Removed 列；查到百分比后代入 $S_{sy}=\alpha S_{ut}$。}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{Topic 10 p.28：Table 10--6，由材料类别和 set removed 状态查 $S_{sy}$ 占 $S_{ut}$ 的百分比。}
+\end{figure}
+
+\noindent\examtag{默认规则} 题目没有明确说做了 \textit{set removed / presetting} 时，用 \textbf{Before Set Removed} 这一列。Oil-tempered / OQ\&T wire 属于 hardened and tempered carbon and low-alloy steel，常用 $\alpha=50\%$。
+
+\noindent\examtag{24--25 Q4 例子} 题目给 Oil-tempered wire，$d=3\,\mathrm{mm}$。由上面的 Topic 10 p.26 Table 10--4 查 OQ\&T wire：
+\[
+m=0.187,\qquad A=1855\ \mathrm{MPa\cdot mm^m}.
+\]
+所以
+\[
+S_{ut}=\frac{1855}{3^{0.187}}\approx1510.6\ \mathrm{MPa}.
+\]
+再由上面的 Topic 10 p.28 Table 10--6，未说明 set removed，取 Before Set Removed 的 $50\%$：
+\[
+S_{sy}=0.50S_{ut}\approx0.50(1510.6)=755.3\ \mathrm{MPa}.
+\]
+
+\section{闭合安全校核}
+
+先用闭合力 $F_s$ 算闭合剪应力，再用上一步得到的 $S_{sy}$ 求安全系数：
+
+\[
+\tau_s=K_B\frac{8F_sD}{\pi d^3},\qquad
+n_s=\frac{S_{sy}}{\tau_s}.
+\]
+\symbolnote{$\tau_s$：闭合时剪应力；$F_s$：闭合力；$S_{sy}$：剪切屈服强度；$n_s$：闭合安全系数。}
+
+\section{弹簧题通用步骤}
+
+\begin{enumerate}
+  \item 看端部形式，用本章前面的 Topic 10 p.11 Table 10--1 表页确定 $N_a,N_t,L_0,L_s,p$ 的关系；若题目给 total coils，先把 $N_t$ 换成 $N_a$。
+  \item 由外径/内径和丝径求平均圈径 $D$，再求 $C=D/d$。
+  \item 先求闭合挠度 $y_s=L_0-L_s$；若题目问 pitch，也在这一步从 Topic 10 p.11 Table 10--1 求 $p$。
+  \item 计算刚度。常规题用 $k_{\text{approx}}=Gd^4/(8D^3N_a)$，再用 $F=ky$ 或 $y=F/k$ 处理工作载荷；若题目要求 exact/approximate/compare，则同时算 $k_{\text{exact}}$ 和 $k_{\text{approx}}$ 并比较百分比差异。
+  \item 用 $F_s=ky_s$ 求闭合力。
+  \item 用 $K_B$ 或 $K_W$ 计算工作状态或闭合状态的最大剪应力。
+  \item 检查闭合剪应力、安全系数和失稳。
+\end{enumerate}
+
+\section{关键图页}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{螺旋弹簧最大剪应力与 Wahl/Bergsträsser 修正因子。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\ReviewSlideOmitted
+  \caption{螺旋弹簧挠度与刚度公式。}
+\end{figure}

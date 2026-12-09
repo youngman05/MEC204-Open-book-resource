@@ -1,0 +1,59 @@
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Final Review 概念速答页}
+\section*{Final Review 概念速答页}
+
+\begingroup
+\scriptsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.18em}
+\setlength{\columnsep}{1.1em}
+\raggedcolumns
+
+\sourcepage{Final Review page 5；Topic 3, 4, 6, 8, 9}
+
+\vspace{0.15em}
+\noindent 这一页只回答 Final Review 第 5 页左侧的 concept 考点。考试作答时先写中文理解，再补英文术语或英文句子。
+
+\newcommand{\reviewconcept}[3]{%
+  \textbf{#1}\par
+  \textbf{中文：}#2\par
+  {\textcolor{gray}{\textbf{English:} #3}}\par
+  \vspace{0.35em}
+}
+
+\vspace{0.25em}
+\begin{multicols}{2}
+\reviewconcept{Stress--strain curve of brittle and ductile materials}
+{应力--应变图纵轴为应力 $\sigma$，横轴为应变 $\epsilon$。韧性材料先经历线弹性段，然后屈服并产生明显塑性变形，常出现 necking，最高点是 ultimate tensile strength，最后断裂。脆性材料几乎没有塑性变形和 necking，达到强度极限附近会突然断裂。}
+{Ductile materials show yielding, plastic deformation and necking before fracture; brittle materials fracture suddenly with little plastic deformation. The initial slope is Young's modulus, and the maximum engineering stress is ultimate tensile strength.}
+
+\reviewconcept{Mechanical properties of materials}
+{常考机械性能包括：$E$ 表示刚度；$S_y$ 表示开始塑性变形的屈服强度；$S_{ut}$ 表示最大工程拉应力；resilience 是弹性范围内可恢复吸能；toughness 是断裂前总吸能；hardness 是抵抗压入、划伤和磨损的能力。}
+{Key mechanical properties include stiffness, yield strength, ultimate tensile strength, resilience, toughness, hardness and ductility.}
+
+\reviewconcept{Failure criteria}
+{选失效准则先看材料和载荷。延性材料静载屈服通常用 von Mises / distortion-energy criterion 或 Tresca / maximum-shear-stress criterion；脆性材料通常用 maximum-normal-stress theory、Coulomb--Mohr 或 modified Mohr；疲劳题再转 Goodman、Gerber、Soderberg 或 ASME-elliptic。}
+{For ductile static yielding use von Mises or Tresca; for brittle materials use maximum normal stress or Mohr-type criteria; for fatigue use Goodman/Gerber/Soderberg/ASME.}
+
+\reviewconcept{Failure phenomena}
+{延性断裂有明显塑性变形和 necking；脆性断裂几乎无明显变形，裂纹扩展快；疲劳失效由循环载荷下裂纹逐步扩展导致；蠕变是高温或长期载荷下随时间增加的变形；腐蚀和磨损也会降低构件承载能力。}
+{Ductile fracture shows plastic deformation; brittle fracture has rapid crack propagation with little deformation; fatigue is progressive crack growth under cyclic loading; creep is time-dependent deformation.}
+
+\reviewconcept{Fit types and calculation}
+{三类配合：clearance fit 间隙配合，$d_{\text{shaft}}<d_{\text{hole}}$，允许运动；transition fit 过渡配合，用于定位；interference fit 过盈配合，$d_{\text{shaft}}>d_{\text{hole}}$，可传递扭矩。计算时先查 IT 公差等级和基本偏差，再用基本尺寸加上下偏差得到孔/轴的最大最小尺寸。H 制孔中孔下偏差为 0。}
+{Clearance fit allows movement, transition fit is for location, and interference fit can transmit torque. Limits are found from basic size plus upper/lower deviations.}
+
+\reviewconcept{Train value}
+{轮系由两个或多个啮合齿轮组成，用来在旋转轴之间传递运动和功率。train value 为主动齿轮齿数乘积除以从动齿轮齿数乘积，$e=\prod N_{\text{driver}}/\prod N_{\text{driven}}$，末轮转速 $n_L=e n_F$。惰轮通常只改变方向，不改变总传动比大小。}
+{A gear train transmits power and motion between shafts. The train value is the product of driving tooth numbers divided by the product of driven tooth numbers. Idlers mainly change direction.}
+
+\reviewconcept{Gear types and their applications}
+{直齿轮用于平行轴，结构简单但噪声和冲击较明显；斜齿轮用于平行轴，啮合更平稳、承载能力较高，但产生轴向力；锥齿轮用于相交轴，常用于改变传动方向；蜗杆蜗轮用于大减速比，滑动摩擦明显，效率和润滑重要。}
+{Spur gears are for parallel shafts; helical gears run smoother but create axial thrust; bevel gears transmit motion between intersecting shafts; worm gears give large reduction ratios.}
+
+\reviewconcept{Features of flexible drives}
+{柔性传动包括 belts、chains、ropes，适合长中心距传动，成本低，中心距可调，对不对中更宽容，并能吸振缓冲。缺点是没有齿轮紧凑，功率/速度/寿命有限，带传动可能打滑且需要张紧，初张力会增加轴和轴承载荷。常见带型有 flat belt、round belt、V-belt、timing belt。}
+{Flexible drives are cheaper and suitable for long shaft distances, adjustable centers and shock absorption, but they are less compact, have power/speed limits, finite life and possible slip.}
+\end{multicols}
+\endgroup

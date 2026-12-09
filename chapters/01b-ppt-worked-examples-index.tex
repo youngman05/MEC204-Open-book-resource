@@ -1,0 +1,240 @@
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{PPT 例题分类索引}
+\section*{PPT 例题分类索引}
+
+\sourcepage{Final Review page 5；Topic 5, 6, 7, 8, 10, 11 worked examples}
+
+Final Review 第 5 页右侧的 calculation 范围是：shaft fatigue analysis、force analysis of gears、bearing selection（ball bearing / tapered roller bearing）、spring design、fasteners design。本章只做一件事：把这些范围内 PPT 里出现过的计算例题按题型归类，并写清楚题干页和解法页，方便考试前直接回翻原 PPT。
+
+\noindent\textcolor{blue}{\textbf{押题优先级：如果今年老师直接从 PPT 例题抽题或轻微改数，先看下面这几道。}}
+
+\begin{itemize}
+  \item \textcolor{blue}{\textbf{1. Topic 6 p.51：shaft static yield and fatigue design。}最像 15--20 分完整大题：旋转实心钢轴、齿轮载荷、压力角 $20^\circ$、传递扭矩，给 $S_y,S_{ut}$ 和安全系数，分别按 static yield 和 fatigue-failure analysis 求最小轴径。}
+  \item \textcolor{blue}{\textbf{2. Topic 7 Bearing 1 p.80--86：constrained housing tapered roller bearing。}两个 direct-mounted tapered roller bearings 抵抗外部轴向力 $F_{ae}$，给转速、寿命、可靠性、应用系数和预计轴径，选 A/B 两个圆锥滚子轴承并检查可靠性。}
+  \item \textcolor{blue}{\textbf{3. Topic 10 p.29--32：helical compression spring check。}给 wire diameter、outside diameter、end type 和总圈数，求 spring rate、闭合力、free length、solid compression stress 和 buckling，是最完整、最容易直接改数字的弹簧流程。}
+  \item \textcolor{blue}{\textbf{4. Topic 11 p.65：pressure-vessel bolted joint。}压力容器分离力、螺栓数量、$k_b,k_m,C$、overload factor、yielding factor 和 joint-separation factor；比单纯螺纹几何更像 Final Review 里的 fasteners design 大题。}
+  \item \textcolor{blue}{\textbf{5. Topic 8 p.73：spur gear FBD。}pinion 传功率给 idler gear，给转速、功率、pressure angle 和 module，画 gear FBD 并标出所有力；适合出成短计算/FBD 题。}
+  \item \textcolor{blue}{\textbf{6. Topic 7 Bearing 1 p.46--47 或 p.52--62：ball bearing selection。}若今年轴承从 tapered roller 换成 ball bearing，重点就是 $F_a/C_0$ 查 $e,Y_2$、判断 $F_a/(VF_r)>e$、求 $F_e$ 和 $C_{10}/L_{10}$。}
+\end{itemize}
+
+\noindent\examtag{使用方法}
+先按题目类型找到下面对应分类；再看“题干页”确认是不是同一类原题；如果要看完整步骤，直接翻“解法页”。这里保留题干核心信息，不替代后面各 Topic 的公式整理。
+
+\begingroup
+\scriptsize
+\setlength{\LTpre}{0.35em}
+\setlength{\LTpost}{0.35em}
+\renewcommand{\arraystretch}{1.16}
+
+\subsection*{Shaft fatigue analysis：轴疲劳与疲劳寿命}
+
+\noindent\textbf{对应 PPT：} \texttt{Topic 5-Fatigue Analysis-update26.pdf}；\texttt{Topic 6-Shafts update26.pdf}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endfirsthead
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Topic 5 p.34，High-cycle S--N life
+& Given a 1050 HR steel, estimate: (a) the rotating-beam endurance limit at $10^6$ cycles; (b) the endurance strength of a polished rotating-beam specimen corresponding to $10^4$ cycles to failure; (c) the expected life of a polished rotating-beam specimen under a completely reversed stress of 379 MPa. Given $S_{ut}=620$ MPa.
+& 题干 p.34；解法 p.35--36 \\
+Topic 5 p.57，fatigue stress concentration factor
+& A steel shaft in bending has $S_{ut}=690$ MPa and a shoulder with a fillet radius of 3 mm connecting a 32-mm diameter with a 38-mm diameter. Estimate $K_f$ using two approaches: chart lookup plus notch sensitivity, and Neuber equation.
+& 题干 p.57；解法 p.58--59 \\
+Topic 5 p.60，rotating shaft life
+& A rotating shaft is simply supported in ball bearings at A and D and loaded by a nonrotating force $F=6.8$ kN. All fillets are 3-mm radius; the shaft is machined from AISI 1050 cold-drawn steel. Using ASTM minimum strengths, estimate the life of the part.
+& 题干 p.60；解法 p.61--67 \\
+Topic 5 p.79，fatigue factor of safety
+& For the shown part, the 76-mm diameter end is firmly clamped. A force $F$ is repeatedly applied until the tip touches the rigid stop, then released. The part is AISI 4130, quenched and tempered to about 250 HB. Estimate the fatigue factor of safety for infinite life using Goodman and Gerber criteria.
+& 题干 p.79；解法 p.80 \\
+Topic 5 p.85，fluctuating stress life
+& A steel bar undergoes cyclic loading with $\sigma_{\max}=60$ kpsi and $\sigma_{\min}=-20$ kpsi. Given $S_{ut}=80$ kpsi, $S_y=65$ kpsi, corrected $S_e=40$ kpsi, and $f=0.9$, estimate cycles to fatigue failure using Modified Goodman and Gerber.
+& 题干 p.85；解法 p.86--88 \\
+Topic 5 p.93，combined bending and torsion fatigue
+& A steel bar has $S_e=276$ MPa, $S_y=413$ MPa, and $S_{ut}=551$ MPa. It is subjected to steady torsional stress of 103 MPa and alternating bending stress of 172 MPa. Find static safety factor and fatigue safety factor or expected life using Modified Goodman, Gerber, and ASME-elliptic criteria.
+& 题干 p.93；解法 p.94--95 \\
+Topic 6 p.51，shaft static yield and fatigue design
+& A rotating solid steel shaft is supported by bearings at B and C and driven by a spur gear at D with 150-mm pitch diameter. The gear force acts at pressure angle $20^\circ$; the shaft transmits $T_A=340$ N m. Given $S_y=420$ MPa, $S_{ut}=560$ MPa, and factor of safety 2.5, determine the minimum diameter of the 250-mm shaft section based on (a) static yield using distortion-energy theory and (b) fatigue-failure analysis.
+& 题干 p.51；解法 p.52--56 \\
+\end{longtable}
+
+\noindent\examtag{优先级}
+若期末直接考 PPT 原题，最像大题的是 Topic 6 p.51 和 Topic 5 p.93；前者是完整轴径设计，后者是组合应力先 von Mises 再 Goodman/Gerber/ASME 的典型流程。
+
+\subsection*{Force analysis of gears：齿轮几何、传动与受力}
+
+\noindent\textbf{对应 PPT：} \texttt{Topic 8-Gear-update26.pdf}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endfirsthead
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Topic 8 p.29，basic gear dimensions
+& Given a diametral pitch $P=2$, calculate addendum, dedendum, clearance, module, circular pitch, and tooth thickness. This is the one-slide basic gear-dimension calculation before the larger gear geometry example.
+& 题干/解法 p.29 \\
+Topic 8 p.31，gear geometry
+& A 16-tooth pinion drives a 40-tooth gear. The module is 12 mm, addendum is $1m$, dedendum is $1.25m$, and pressure angle is $20^\circ$. Compute circular pitch, center distance, and base-circle radii. If the mounted center distance is 6 mm too large, compute the new pressure angle and pitch-circle diameters.
+& 题干/解法 p.31 \\
+Topic 8 p.59，gearbox speed increase
+& A gearbox is needed to provide a $30:1$ ($\pm 1\%$) increase in speed while minimizing overall gearbox size. Specify appropriate tooth numbers using the minimum pinion teeth without interference.
+& 题干/解法 p.59--60 \\
+Topic 8 p.61，exact $30:1$ gear ratio
+& A gearbox is needed to provide an exact $30:1$ increase in speed while minimizing overall gearbox size. Specify appropriate tooth numbers; the slide uses the split $30=6\times5$ and checks minimum pinion teeth for both stages.
+& 题干/解法 p.61--62 \\
+Topic 8 p.66，planetary gear train
+& In the shown planetary gear train, the sun gear is the input and is driven clockwise at 100 rev/min. The ring gear is held stationary by the frame. Find the rev/min and direction of rotation of the arm and gear 4.
+& 题干/解法 p.66 \\
+Topic 8 p.73，spur gear FBD
+& Pinion 2 runs at 1750 rev/min and transmits 2.5 kW to idler gear 3. The teeth are 20-degree full-depth with module $m=2.5$ mm. Draw a free-body diagram of gear 3 and show all forces acting on it.
+& 题干 p.73；解法 p.74 \\
+Topic 8 p.77，bevel gear bearing forces
+& The bevel pinion rotates at 600 rev/min and transmits 5 hp to the gear. Bearing locations, mounting distances, and average pitch radii are shown. Bearings A and C should take thrust loads. Find the bearing forces on the gear shaft.
+& 题干 p.77；相关公式 p.78--79 \\
+Topic 8 p.80，helical pinion forces
+& An electric motor transmits 1 hp at 1800 rev/min. An 18-tooth helical pinion has normal pressure angle $20^\circ$, helix angle $30^\circ$, and normal diametral pitch 12 teeth/in. Sketch the motor shaft and pinion in 3D and show pinion forces and bearing reactions at A and B; thrust is taken at A.
+& 题干 p.80；相关公式 p.78--80 \\
+Topic 8 p.86，worm gear forces
+& A 2-tooth right-hand worm transmits 1 hp at 1200 rev/min to a 30-tooth worm gear. Given transverse diametral pitch, face widths, worm pitch diameter, normal pressure angle, and friction curve. Find axial pitch, center distance, lead, lead angle, bearing forces on the worm-gear shaft, and output torque.
+& 题干 p.86；课件未展开完整解法 \\
+\end{longtable}
+
+\noindent\examtag{考场连接}
+Final Review 写的是 force analysis of gears，但近年题也会混入 gear geometry、train value 和 FBD。因此本表把 Topic 8 的几何/轮系例题也放进来；真正的受力大题优先看 p.73、p.77、p.80、p.86。
+
+\subsection*{Bearing selection：ball bearing / cylindrical roller bearing}
+
+\noindent\textbf{对应 PPT：} \texttt{Topic 7-Bearing1-update2026 (2).pdf}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endfirsthead
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Topic 7 Bearing 1 p.30，basic $C_{10}$
+& SKF rates its bearings for 1 million revolutions. Desired life is 5000 h at 1725 rev/min under a 400 lbf load with 90\% reliability. What catalog rating should be searched for in an SKF catalog?
+& 题干/解法 p.30 \\
+Topic 7 Bearing 1 p.37，deep-groove bearing reliability
+& The design load on a ball bearing is 1837 N, application factor is 1.2, speed is 300 rev/min, life is 30 kh, and reliability is 0.99. What $C_{10}$ catalog entry should be sought for a deep-groove bearing based on $10^6$ revolutions rating life? Weibull parameters are given.
+& 题干/解法 p.37 \\
+Topic 7 Bearing 1 p.46，angular-contact ball bearing life
+& An SKF 6210 angular-contact ball bearing has axial load $F_a=1779$ N and radial load $F_r=2224$ N, with outer ring stationary. Given $C_0=19793$ N and $C_{10}=35139$ N, estimate the $L_{10}$ life at 720 rev/min.
+& 题干 p.46；解法 p.47 \\
+Topic 7 Bearing 1 p.52，ball and cylindrical roller selection
+& The second shaft of a 25-hp foundry crane speed reducer has a helical gear. Gear-force components and bearing reactions at C and D are shown. Select a cylindrical roller bearing at D and an angular-contact ball bearing at C. Life goal is 10 kh; system reliability for four bearings should be at least 0.96; Weibull parameters and application factor 1.2 are given.
+& 题干 p.52；解法 p.53--62 \\
+\end{longtable}
+
+\noindent\examtag{必看点}
+球轴承类原题最容易考 $F_a/C_0$ 查 $e,Y_2$、判断 $F_a/(VF_r)>e$，再迭代 $C_{10}$。Topic 7 p.46--47 和 p.52--62 是最接近考试查表题的两组。
+
+\subsection*{Bearing selection：tapered roller bearing}
+
+\noindent\textbf{对应 PPT：} \texttt{Topic 7-Bearing1-update2026 (2).pdf}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endfirsthead
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Topic 7 Bearing 1 p.73，single-row Timken selection
+& A shaft carries a helical gear with tangential force 3980 N, radial force 1770 N, and thrust force 1690 N at the pitch cylinder. Pitch diameter is 200 mm, speed is 800 rev/min, direct-mounted bearing span is 150 mm, design life is 5000 h, application factor is 1, and bearing-set reliability is 0.99. Select suitable single-row tapered-roller Timken bearings.
+& 题干 p.73；解法 p.74--79 \\
+Topic 7 Bearing 1 p.80，constrained housing
+& A constrained housing uses two direct-mounted tapered roller bearings resisting external thrust $F_{ae}=8000$ N. Shaft speed is 950 rev/min, desired life is 10000 h, expected shaft diameter is about 1 in, reliability goal is 0.95, and application factor is 1. Choose suitable tapered roller bearings for A and B, then find $R_A$, $R_B$, and total reliability $R$.
+& 题干 p.80；解法/公式 p.81--86 \\
+\end{longtable}
+
+\noindent\examtag{必看点}
+圆锥滚子轴承题通常从轴/齿轮受力开始，先求 $F_{rA},F_{rB}$，再算 induced thrust $F_i=0.47F_r/K$，判断哪侧承担净轴向力，最后分别求 $F_{eA},F_{eB}$ 和 $C_{10,A},C_{10,B}$。
+
+\subsection*{Spring design：压缩螺旋弹簧}
+
+\noindent\textbf{对应 PPT：} \texttt{Topic 10-Springs-update26.pdf}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endfirsthead
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Topic 10 p.29，helical compression spring check
+& A helical compression spring is wound using 2.5-mm music wire. The outside diameter is 31 mm, ends are plain ground, and total coils are 14. Estimate spring rate; find the force needed to compress to closure; determine free length so solid compression stress does not exceed yield strength; check whether buckling is possible.
+& 题干 p.29；解法 p.30--32 \\
+Topic 10 p.33，solid-safe assignment
+& Five squared-and-ground helical compression springs are listed with $d$, outside diameter, free length, total coils, and material. Investigate whether they are solid-safe. If not, find the largest free length to which they can be wound using $n_s=1.2$.
+& 题干/提示 p.33 \\
+Topic 10 p.42，static spring design
+& A music-wire helical compression spring must support a 90 N load after being compressed 50 mm. Solid height cannot exceed 1 in and free length cannot exceed 100 mm. Design the spring. This is marked as Example 10-2 for static loading.
+& 题干 p.42；课件未展开完整解法 \\
+Topic 10 p.42，fatigue spring design
+& A music-wire helical compression spring with infinite life must resist a dynamic load varying from 22 N to 90 N at 50 Hz while deflection varies from 12 mm to 50 mm. Solid height cannot exceed 27 mm and free length cannot exceed 100 mm. Available wire sizes are 1.75, 1.8, 2, 2.15, 2.3, 2.4, 2.7, and 2.8 mm. This is marked as Example 10-5 for fatigue loading.
+& 题干 p.42；课件未展开完整解法 \\
+\end{longtable}
+
+\noindent\examtag{必看点}
+弹簧题最容易从 $C=D/d$、$N_a$、$k=Gd^4/(8D^3N_a)$、$L_s=dN_t$、$F_s=k(L_0-L_s)$、$\tau=K_B 8FD/(\pi d^3)$ 串起来。Topic 10 p.29--32 是完整可照抄流程。
+
+\subsection*{Fasteners design：螺纹、动力螺杆与螺栓连接}
+
+\noindent\textbf{对应 PPT：} \texttt{Topic 11-Screws-update26.pdf}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endfirsthead
+\toprule
+来源 & PPT 例题题干 & 解法/翻页范围 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Topic 11 p.14，thread geometry
+& A power screw is 25 mm in diameter and has a thread pitch of 5 mm. Find thread depth, thread width, mean diameter, root diameter, and lead for square threads; repeat for Acme threads.
+& 题干/解法 p.14 \\
+Topic 11 p.24，power screw mechanics
+& A square-thread power screw has major diameter 32 mm and pitch 4 mm with double threads. Given $f=f_c=0.08$, collar diameter $d_c=40$ mm, and load $F=6.4$ kN per screw. Find geometry, torque to raise/lower the load, lifting efficiency, body stresses, bearing stress, and thread bending stress.
+& 题干 p.24；后续 p.25--26 \\
+Topic 11 p.52，member and bolt stiffness
+& Two plates are clamped by washer-faced grade 5 bolts with a standard steel washer. Determine member spring rate $k_m$ for steel/cast-iron plates; determine $k_m$ using conical frusta for both steel plates; compare with Equation (8--23); determine bolt spring rate $k_b$.
+& 题干 p.52；解法 p.53--54 \\
+Topic 11 p.65，pressure-vessel bolted joint
+& A grade 25 cast-iron pressure vessel uses $N$ bolts to resist a separating force of 160 kN. Determine $k_b$, $k_m$, and joint constant $C$; find the number of bolts for load factor 2 when bolts may be reused; with that number of bolts, determine realized overload factor, yielding factor of safety, and joint-separation load factor.
+& 题干 p.65；相关公式 p.71--72 \\
+\end{longtable}
+
+\noindent\examtag{必看点}
+Final Review 的 fasteners design 更接近 Topic 11 后半的 tension-loaded bolted joints，而不是只考螺纹几何。若看到 pressure vessel、separating force、preload、joint separation，优先回看 Topic 11 p.52 和 p.65 这两组例题。
+
+\endgroup
