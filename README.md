@@ -1,4 +1,17 @@
-# MEC204 Open-Book Exam Review
+<div align="center">
+
+# 📘 MEC204 Open-Book Exam Review
+
+**XJTLU Mechanical Engineering Design · 开卷考试复习资料与课件合集**
+
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](./LICENSE)
+[![Typeset](https://img.shields.io/badge/LaTeX-XeLaTeX-008080?logo=latex&logoColor=white)](./main.tex)
+[![Topics](https://img.shields.io/badge/Topics-1%E2%80%9311_(918_Slides)-blue.svg)](./slides/README.md)
+[![PDF](https://img.shields.io/badge/Download-Exam_Review_PDF-red.svg?logo=adobeacrobatreader&logoColor=white)](./MEC204-Exam-Review.pdf)
+
+[English](#-mec204-open-book-exam-review) | [简体中文](#-mec204-开卷考试复习资料)
+
+</div>
 
 An independently prepared, Chinese-language mechanical engineering design exam review. It organizes key concepts, equations, problem-solving steps, and exam lookup notes across force analysis, stress, material properties, failure criteria, fatigue, shafts, bearings, gears, belts, springs, and screws.
 
@@ -6,7 +19,7 @@ An independently prepared, Chinese-language mechanical engineering design exam r
 
 [Download the companion lecture-slide booklet](MEC204-Lecture-Slides.pdf) · [Slide page lookup and booklet build instructions](slides/README.md)
 
-## What's included
+## 📦 What's included
 
 - The compiled review PDF and its editable XeLaTeX source.
 - Fifteen topical review chapters and the shared typesetting preamble.
@@ -18,7 +31,7 @@ Use both PDFs together. References such as `Topic 6 p.51` in the review refer to
 
 Individual source-deck PDFs, past exam papers and solutions, unrelated PDFs, local environment files, old booklet exports, and intermediate build products are excluded. The complete Topic 1–11 slide content is available in the companion booklet.
 
-## Build the PDF
+## 🛠️ Build the PDF
 
 Install a TeX distribution with XeLaTeX, `latexmk`, `makeindex`, `ctex`, and the packages used in `preamble.tex`.
 
@@ -38,7 +51,7 @@ latexmk -xelatex -outdir=build -interaction=nonstopmode -file-line-error main.te
 cp build/main.pdf MEC204-Exam-Review.pdf
 ```
 
-## Scope and attribution
+## ⚖️ Scope and attribution
 
 This is a student-created study aid. It is not affiliated with or endorsed by the University of Liverpool or Xi'an Jiaotong-Liverpool University. The lecture-slide booklet and selected lecture-slide images remain subject to the rights of their respective owners and are not covered by this repository's CC BY 4.0 license.
 
@@ -46,7 +59,7 @@ The original notes and source files in this repository are offered under [CC BY 
 
 ---
 
-# MEC204 开卷考试复习资料
+# 📚 MEC204 开卷考试复习资料
 
 这是一份独立整理的中文机械工程设计复习资料，归纳了受力分析、应力、材料性质、失效准则、疲劳、轴、轴承、齿轮、带传动、弹簧和螺纹紧固件等主题。
 
